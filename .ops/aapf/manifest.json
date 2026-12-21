@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "framework_version": "2.0.0",
+  "created_at": "2026-12-21T07:41:00+00:00",
+  "initialization_status": "INITIALIZING",
+  "document_materialization": "complete",
+  "full_source_consumed_at": "2026-12-21T07:42:21+00:00",
+  "read_evidence": "All 2583 source lines read by initialization coordinator; archive digest ddf50621acb986a7ba19853028026ac44626d2f186b0bc7274269e31b01be1e5; matching across both projects.",
+  "current_step": "phase_6_native_hook_trust",
+  "project_ready": false,
+  "automation_activated": true,
+  "full_source_line_count": 2583,
+  "files": {
+    "archive/FULL.md": {
+      "sha256": "ddf50621acb986a7ba19853028026ac44626d2f186b0bc7274269e31b01be1e5"
+    },
+    "SOURCE_MAP.json": {
+      "sha256": "f760811725991f10b29b40577ea6a387f803011b9ccc664819920fa6f7b3d4b0"
+    },
+    "START.md": {
+      "sha256": "bfb661f286e330a655148e811be6a2e0d5f8ca143cbb4f9ed15ee2bcc104ec89"
+    },
+    "INDEX.md": {
+      "sha256": "e88c02c9ce2d02b0a56379e38da22040a5f8c258773a9efaeb7f4e9c3d7230bf"
+    },
+    "runtime/00.md": {
+      "sha256": "0fd6a27c90ea7482bcc0c041480410b978551749cdd5291edda7d9df001b5bbc"
+    },
+    "runtime/01.md": {
+      "sha256": "ed2f9c040c6793082662e082c864a51aac096da2f110f3aa0284bc2edb144092"
+    },
+    "runtime/02.md": {
+      "sha256": "b1a831e731c3931de8d3c9a86b1a26f2673d07062d6d7b3b605c573d3f1f5ca7"
+    },
+    "runtime/03.md": {
+      "sha256": "cde885f0fdf52a4e7c5f8a8545da2fc7b3ee851d6394fd9f897c9c6f5d53d8a6"
+    },
+    "runtime/04.md": {
+      "sha256": "c0aa638bfb29e37441b4551ef40ee0f5892ed64206b1121c20233df8ae6f85e3"
+    },
+    "runtime/05.md": {
+      "sha256": "de20563203d9ec80998cab3818f0da312ace1c0ef1e2f00bf05da950bc3cd91d"
+    },
+    "runtime/06.md": {
+      "sha256": "35239d5849afd464828d31472359e4e7dc07ba66e368dfa1846ace8f3e0b4a0f"
+    },
+    "runtime/07.md": {
+      "sha256": "9bd3e99f1d2a33f6e9a27d05023b4538171a7f1ed98cc995bc88bccc4bc6eadd"
+    },
+    "runtime/08.md": {
+      "sha256": "cdfca380266245e2561522d3b48ea9324f9e06f106f1983c0db1db1c0a0a68ad"
+    },
+    "runtime/09.md": {
+      "sha256": "389c5c7baec80ab181b737653094362cb52aa08abe11b060de04200a561144f0"
+    },
+    "runtime/10.md": {
+      "sha256": "c2acda7f6d49b626ea942c28901cc076505decbb45fe264e943c1599d416913d"
+    },
+    "runtime/11.md": {
+      "sha256": "4cbe0f28f70bcede4b3ef0f160061b648a2827ef8fbea251b133500e6486a510"
+    },
+    "runtime/12.md": {
+      "sha256": "9fad779a6cd511f0c023fa3704d178397be1a19ab07b5c88158a2f3a90a52348"
+    },
+    "runtime/13.md": {
+      "sha256": "8d59b33291515cc6cad50801f1e71981c69837159b63561bd476f7c3dccc6941"
+    },
+    "runtime/14.md": {
+      "sha256": "e88e6d156cb6f0350348269835d789904ecd38624e8d7200291ab3267939cbb1"
+    },
+    "runtime/15.md": {
+      "sha256": "f36c79586cfde608ada4035b442bc87fc82458bcc149f916fb0f3659eb3f5d5e"
+    },
+    "runtime/15-A.md": {
+      "sha256": "632c363780e26a6ebddcdf080968dfeea84af92eb83176c667717f11f79388d1"
+    },
+    "runtime/16.md": {
+      "sha256": "f98827c1394fd304ede00215316b94fa8452dcb1565029b7259ac8c962e03a6e"
+    },
+    "runtime/17.md": {
+      "sha256": "cacda28b45a4a2d5c8516c5d9a3199bc2f5c8c220ad1fbce222b7377eff7f3bb"
+    },
+    "runtime/18.md": {
+      "sha256": "f605258140bd631b813bfe98e1e6ca7b39c14270a8208929163711b62bfe4e5e"
+    },
+    "runtime/19.md": {
+      "sha256": "129a65f473b0060b13ad4ca91bb2e56fe4a8b7c5cad8b74be3d2fd939314d38f"
+    },
+    "runtime/20.md": {
+      "sha256": "4acd330f5eed2a6ce0d211fbae2fde71c5704d891cf4d1fa75a4873b51550bd7"
+    },
+    "runtime/hooks/00_header.md": {
+      "sha256": "fcd7b3eacac1c2a9d4e69a3909964198dfe64e4f2152875a93f7b0ad84a42bea"
+    },
+    "runtime/hooks/01.md": {
+      "sha256": "f47046a7632c14ab67b69ab468285c445d60e778eb5e1be5d80cdf0219f0a766"
+    },
+    "runtime/hooks/02.md": {
+      "sha256": "89315ef8b26f850300302abdf8d282eb644a45d1a8c2bf2c601e3d9f20dff8ee"
+    },
+    "runtime/hooks/03.md": {
+      "sha256": "79ad12cdce73b64cf2efae651ab2813875b3f8b3ec26f169a8180c99701aeb07"
+    },
+    "runtime/hooks/04.md": {
+      "sha256": "987a112cc304801209c29dac88befe8f48ea3a1fbbf1df9e07d2ac0246cfec16"
+    },
+    "runtime/hooks/05.md": {
+      "sha256": "63d18426c0d672737494e4273c4f050b009de4cdec4853b5113eb9bed00d5a68"
+    },
+    "runtime/hooks/06.md": {
+      "sha256": "f82c6bd93930f693678bfcfa9acda89b1acb3d0693e75b6d990e1d596cf4102c"
+    },
+    "runtime/hooks/07.md": {
+      "sha256": "c013548ded920243ea6fe00e31d90c7302d79f41538daf34a971e7fca8006222"
+    },
+    "runtime/hooks/08.md": {
+      "sha256": "4afb692c603b3d082d6772cafaf3f68d4f7be47daf406de15c0e3783ffbd6fd6"
+    },
+    "runtime/hooks/09.md": {
+      "sha256": "5f70ce7bf1f1985aaf06960f0b385bf6191deb46b1dec692f0aee80481798ec2"
+    },
+    "runtime/hooks/10.md": {
+      "sha256": "f5d89d4c628fc2cb4be9da73054b0aebb3427109618b2345a131474c0fe0452d"
+    },
+    "runtime/hooks/11.md": {
+      "sha256": "a7195e71eff2349cff09a329e71082cce5a74d99edbd1ef4a5556d6dc6d7a65a"
+    },
+    "runtime/hooks/12.md": {
+      "sha256": "ad69387401d8698012838e61288ea8bea34474cf76bff81684cf6a6502fba699"
+    },
+    "runtime/hooks/13.md": {
+      "sha256": "40478703c2de7b2e9576a6fa798ba4ffee9894ecfa6453af1141cafac5dc57b4"
+    },
+    "runtime/hooks/14.md": {
+      "sha256": "9653aabcc19ce2f395bcb5351c423f7d693692b726529ff6241ad75f0c6b682f"
+    },
+    "runtime/hooks/15.md": {
+      "sha256": "0fb70e85cae184a10778ba285a2f878fee809d75b7a51b67db01db8cc633721d"
+    },
+    "runtime/hooks/events/00_header.md": {
+      "sha256": "8a1655b8259835415cab2ba4817222a1c33dc6d3d4e5f1f465c1250d9c68185b"
+    },
+    "runtime/hooks/events/A.md": {
+      "sha256": "fab5189b1c4ecaab1f3a7805d3a9b0f44472fe7f1c4e161186d0cf6f4ed1487d"
+    },
+    "runtime/hooks/events/B.md": {
+      "sha256": "dfcde13f44c4e93e6c07553dff88a50cf60cb0e31b4102c27e7c1db4fbf730f5"
+    },
+    "runtime/hooks/events/C.md": {
+      "sha256": "9857c46b5dace2ecaf6599a35bd57caf861da8ea0659663a477e0cd06546831d"
+    },
+    "runtime/hooks/events/D.md": {
+      "sha256": "29cd89f998333581471aac70211cd9ef08c521d08f375af3875aab3a73473afa"
+    },
+    "runtime/hooks/events/E.md": {
+      "sha256": "22f24e5caef15691c517e37bedd1c30aa9fca42ca70e730c9f02d5d838f2a0d5"
+    },
+    "runtime/hooks/events/F.md": {
+      "sha256": "7594fc1945ceed5af169438519382eb2a0529d701875e838c67e337917a06da0"
+    },
+    "runtime/hooks/events/G.md": {
+      "sha256": "1904f18ecd17030709ea7cebe93e4c355e0ec6a7698e816150b0e52ece616d5f"
+    },
+    "runtime/hooks/events/H.md": {
+      "sha256": "d3ec4a9ae1905bd8b3a78d432d751375f7066b652516bed764bf975e14669d90"
+    },
+    "runtime/hooks/events/I.md": {
+      "sha256": "24b76187e36a8a1c62e5d4e1814df7e35dad4ff13c0d35dcf2bb8f06a9e9f053"
+    },
+    "runtime/hooks/events/J.md": {
+      "sha256": "5cfef13baf42b5109310c30f48bbec000cabac4dff5fc9c4941d192520befa80"
+    },
+    "runtime/hooks/events/K.md": {
+      "sha256": "352ec90577bef56be4a9c26b082ccdbe9974a2c5814c873a16a05dc901dba14c"
+    },
+    "runtime/hooks/events/L.md": {
+      "sha256": "be0ba1a5810811a9ecfebfffb6456fdade740b8d9191cc98eecdbb5cd87880ad"
+    },
+    "runtime/hooks/events/M.md": {
+      "sha256": "a38a3419804ef7b08eef254c5b70ef20f781ada3f209fd38cab217c676593fbd"
+    },
+    "templates/AGENTS.md": {
+      "sha256": "6c7e722ff190e4b782e01a015a328efff4754cf306ca8c572350d6d94235a28a"
+    },
+    "templates/CLAUDE.md": {
+      "sha256": "6c7e722ff190e4b782e01a015a328efff4754cf306ca8c572350d6d94235a28a"
+    },
+    "templates/STATE.md": {
+      "sha256": "e6c446798aa182631923c476a7370dfd3ae544f9b1022ba18eddc63bb326452c"
+    },
+    "templates/TASKS.md": {
+      "sha256": "ec4129495349c55833aa4c445949be61ea4dbe5bba75246690b24bc8fc8bf785"
+    },
+    "templates/INTENT.md": {
+      "sha256": "31a906169758e333d515df34f1f05014eaa12e595813c8c4e4eb2c0c8cbdc6f6"
+    },
+    "templates/SPEC.md": {
+      "sha256": "62688905d1c94daa2994455d3fed804dc5a2bfb1f6cd260514581a338208d663"
+    },
+    "templates/PLAN.md": {
+      "sha256": "7e343c207457f73e8570c2482d9e6bf762162f0a5f7c4a3b8318bf957e7f0d71"
+    },
+    "templates/DECISIONS.md": {
+      "sha256": "ac4f09290f82f6a7e5768803788ecd1acef17163e5379fb6c6dd1482c2580a5b"
+    },
+    "templates/HANDOFF.md": {
+      "sha256": "06868ff2591d98110997e121e991625100aec9cf8a2f89583ce6dd9e9e5a6f56"
+    },
+    "templates/ARCHITECTURE.md": {
+      "sha256": "fd99c55ffec2141a60d11d5c9056dbffc196dd441e77e5a6810889a9ce36794d"
+    },
+    "templates/SOURCES.md": {
+      "sha256": "f195289369f4f2eae063326a33103dbcd5148f0ea613c063d9c2a4c97ec63d0f"
+    },
+    "templates/EVALUATION.md": {
+      "sha256": "2e5dd86f36662fcc809ac643ed177a679ff96b789ff7902719cbfcc5698cb77c"
+    },
+    "templates/USAGE.md": {
+      "sha256": "5811dc03bbb8283c76cb1671d85e4e843c6bd2656eaa134d5bd24d6b3bc22ca7"
+    },
+    "templates/REVIEW.md": {
+      "sha256": "61123704506140eb819e32af4018c6ba3925e64d60279f4800db0896406cd5e4"
+    },
+    "templates/SKILL_REGISTRY.md": {
+      "sha256": "ea69bcb11830cf92ebf955acb6366048f15013e270ad506a5300e7a29fdbddd0"
+    }
+  },
+  "full_source_read_checkpoint": {
+    "source_sha256": "ddf50621acb986a7ba19853028026ac44626d2f186b0bc7274269e31b01be1e5",
+    "last_read_line": 2583,
+    "evidence": "Initializing QA read preserved source ranges 1–390, 391–790, 791–1220, 1221–1665, 1666–2120, 2121–2583; verified complete archive digest and terminator.",
+    "updated_at": "2026-12-21T07:42:21+00:00"
+  },
+  "next_action": "Review and trust the nine project Hook definitions through Codex /hooks, then verify native event execution."
+}

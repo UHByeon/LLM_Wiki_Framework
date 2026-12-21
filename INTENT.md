@@ -1,10 +1,31 @@
-# Intent
+# Intent · Framework
 
-| ID | Intent |
-|---|---|
-| I1 | Build a reusable, independently versioned framework for Wiki operations. |
-| I2 | Keep user knowledge, sources, project records and operational evidence in a separate Vault. |
-| I3 | Preserve the reasoning behind intake, role separation, local search and rollback. |
-| I4 | Make a clean Vault reproducible and allow existing Vaults to be assessed without writes. |
+- Intent ID `FW-INIT-01`
+- 작성 역할 초기화 QA
+- 기록일 2026-12-21
+- 버전 1.0
+- 상태 Approved. 기존 요청의 목적·범위·제약과 사용자 후속 선택을 반영했다.
 
-Reusable workflow provenance comes from the recorded design and verified behavior. See the [design decisions](docs/DECISIONS.md).
+## 문제와 결과
+
+재사용 가능한 위키 운영 코드와 Vault 표준을 개발·개선한다.
+
+## 대상과 범위
+
+프레임워크 사용자, 개발·검증 담당자, 공개 Framework 저장소.을 운영 범위로 삼는다. 운영 방법론의 연구·개선, 스킬과 템플릿 배포, 지식 저장·검색·활용의 개선, 버전 관리 및 복구.
+
+## 범위 밖과 제약
+
+공개용 산출물은 구조 명세, 범용 절차, 코드, 가상 표본만 포함한다. 개인 자료·인증정보·대화와 실행 기록은 별도 저장한다. 다른 프로젝트, 공용 스킬과 기존 Git 이력을 보호한다. AAPF와 Wiki 기능 중복의 역할 확정은 별도 논의로 남긴다. 새 역할은 프로젝트별 QA와 MAIN 각 하나부터 운용하고 상시 백그라운드 에이전트는 별도 요구가 없으면 추가하지 않는다.
+
+## 성공 기준과 우선순위
+
+템플릿과 구조 계약 테스트, 공개 파일 검사, 원격 파일·SHA 확인. 초기화에서는 승인 범위와 데이터 경계, 재현 가능한 검증을 먼저 확인하고 실제 운영 지표와 관측 제한을 남긴다.
+
+## 미확정 항목과 위험
+
+두 프로젝트의 주간·월간 QA는 Orca에서 읽기 전용으로 예약한다. 등록·실행 상태는 별도 검증한다. 공유 계정 한도와 외부 원본 권한은 실제 관측 및 사용자 승인 범위에서 관리한다. 자동화가 편집·배포까지 하도록 확장하거나 향후 연구 주제를 정하는 일은 이번 합의 대상에서 제외한다.
+
+## 승인 근거
+
+요청에 명시된 두 프로젝트 목적, 별도 QA·GUI MAIN, 기존 등록 정리 및 자료 보존, 각 저장소 게시 범위를 반영했다. 후속 인터뷰에서 운영자가 두 프로젝트의 Orca 읽기 전용 주간·월간 검토를 선택했다.

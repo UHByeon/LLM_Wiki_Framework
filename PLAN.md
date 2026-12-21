@@ -1,9 +1,11 @@
 # Plan
 
-1. Inspect the source checkout, pending bootstrap changes, runtime bindings and recorded design. Keep hash and recovery evidence locally.
-2. Extract generic procedures, package a clean starter, define the structure contract and test creation and validation.
-3. Review the entire public publishing set. Publish a new Git history and verify its remote tip and tree.
-4. Preserve the private Git ancestry and original data, pin the published framework, and remove verified duplicate full guides through reference pages.
-5. Check local tools and bindings in the new Vault. Keep old sessions and a rollback point until a later, explicit retirement.
+1. 기존 이력·자료·비공개 설정의 복구 지점과 실제 원격을 확인한다.
+2. 설치된 프로젝트 도구의 AAPF 참조를 생성·검증하고 원문을 읽는다. GUI QA가 환경과 공식 스킬 지원을 확인한다.
+3. 기존 합의와 미확정 자동 검토 방식을 구분해 `FW-INIT-01`에 승인 내용을 남긴다.
+4. 프로젝트 라우터, Hook/사용량 수집, 로컬 복구·품질 게이트 및 읽기 전용 정기 검토를 구성한다.
+5. GUI MAIN에 [인수인계](HANDOFF.md)를 전달해 같은 Git 루트와 역할을 확인한다. 별도 상시 워커는 기본 구성에 포함하지 않는다.
+6. QA가 실제 검증하고 준비ㆍ미검증 상태를 기록한다. 선택한 추적 파일만 PR로 게시하고 원격 SHA를 대조한다.
+7. 두 신규 프로젝트에 실행 책임이 연결된 뒤 이전 Orca 전용 등록만 정리한다.
 
-The split uses the existing operator with read-only review. Future release work follows the [release checklist](templates/vault/system/wiki-release.md).
+서로 다른 프로젝트의 환경 검증은 병렬로 확인한다. 산출물과 공유 상태의 작성은 코디네이터가 순서대로 처리한다. 예상 사용량은 초기 측정값이 확보될 때까지 잠정이며 수용 단계별로 중복을 제거한다. 복구는 각 직전 Git SHA와 로컬 보존본을 사용한다.

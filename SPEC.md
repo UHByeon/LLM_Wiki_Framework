@@ -1,10 +1,12 @@
 # Specification
 
-| Requirement | Contract and evidence |
-|---|---|
-| I1 | Common guides, prompts, validation tools and platform skill entry points ship with the framework. The public Git history starts with reviewed framework files. |
-| I2 | Profile, sources and project journals belong to the user's Vault. Indexes, UI state, external original libraries and authorization remain local. |
-| I3 | MAIN approves accepted evidence and release changes, Liaison handles scoped queries and submissions, QA verifies grounding, migration and rollback. Retain commit IDs, source references and outcomes in the appropriate private evidence. |
-| I4 | A structure version and explicit path classes drive read-only validation. Create mode requires a new directory. The template supplies empty or fictional data. |
+Intent `FW-INIT-01`. 공개 프레임워크의 표준·템플릿·스킬을 개선하고 공개 무결성과 데이터 경계를 검증한다.
 
-Acceptance requires a clean template creation, refusal on an existing target, valid relative links, raw-intake scope and SHA-256 tests, and a public disclosure review. Semantic search and optional citation applications have separate device checks.
+|요구|설계와 수용 기준|
+|---|---|
+|독립 경계와 증거 보존|Git 루트와 원격, Orca 등록을 식별한다. 기존 자료와 체크포인트는 바이트를 대조한다. 공개 기록에서 실제 Vault 데이터와 계정 정보를 제외한다.|
+|역할과 작업 흐름|GUI 기반 QA와 MAIN 각 하나, 동일 프로젝트 경로를 확인한다. MAIN 단독 일반 처리, 고위험 변경에 QA 독립 검증. 초기 역할은 Codex의 현재 프로젝트 설정으로 생성한다.|
+|AAPF 검증|공식 참조 71개 무결성, 원문 읽기, 공식 스킬과 그릴 인터뷰 승인, 실행 역할과 수동 복구, Hook과 사용량 확인.|
+|정기 검토|Orca에서 주간·월간 읽기 전용으로 실행한다. 호스트가 권한을 강제할 수 있는지 검사하고 실제 실행 수준을 보고한다. 편집·Git 변경·외부 게시가 포함된 검토는 별도 승인 범위다.|
+
+성공은 [평가](EVALUATION.md)의 증거로 판정한다. [AAPF·Wiki 중복](docs/AAPF_OVERLAP.md)은 별도 논의 대상이다.

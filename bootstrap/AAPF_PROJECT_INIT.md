@@ -1,0 +1,3 @@
+# AAPF project-init prompt
+
+Copy into a project QA chat. Confirm the project root, existing files, approval scope, installed AAPF version and its current manifest. Read the intact source once, then use its section index. In order, verify environment and telemetry, review current official references and interview skills, confirm unresolved intent with the operator, design roles and measured operations, hand off to a separate MAIN, and test recovery, hooks and review. Mark each phase based on evidence. Escalate project-trust or external authority gates to the operator. Keep host-specific paths, logs, secrets and outputs local. Use the installed `aapf-project-init` skill and [.ops/aapf/START.md](../.ops/aapf/START.md) where provided.
