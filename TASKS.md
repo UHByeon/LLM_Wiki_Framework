@@ -1,8 +1,10 @@
-# Tasks
+# 초기화 작업
 
-- [x] Extract reusable operations and existing role prompts.
-- [x] Specify, create and validate a blank Vault.
-- [x] Document architecture, split boundaries and release verification.
-- [ ] Evaluate with a substantive, approved source batch.
-- [ ] Validate optional Zotero connector, PDF conversion, semantic retrieval and graph backends on the intended host when needed.
-- [ ] Initialize AAPF and assign new project agents if separately authorized.
+|단계|상태|책임|증거|
+|---|---|---|---|
+|1 환경 초기화|검증|QA|Git 루트와 GUI QA, 유효 컨텍스트와 토큰·주간 한도 관측|
+|2 공식 근거와 스킬|검증|QA|공식 자료와 두 인터뷰 스킬의 해시, 기존 find-skills 재사용|
+|3 기획 인터뷰|승인|사용자와 QA|[INTENT](INTENT.md), Orca 읽기 전용 주간·월간 검토 선택|
+|4 운영 설계|적용|초기화 코디네이터|[SPEC](SPEC.md), [PLAN](PLAN.md), [Hook 정책](docs/AAPF_HOOKS.md)|
+|5 GUI MAIN|검증|QA와 MAIN|[인수인계](HANDOFF.md)와 실제 작업 공간 확인|
+|6 운영 검증|부분 검증 · 네이티브 Hook 신뢰 대기|QA|[평가](EVALUATION.md), 신뢰 게이트 및 예약 실행 권한 확인|

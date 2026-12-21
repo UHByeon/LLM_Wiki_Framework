@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "network": false,
+  "events": {
+    "SessionStart": "restore",
+    "UserPromptSubmit": "task_start",
+    "PreToolUse": "workspace_guard",
+    "PostToolUse": "tool_outcome",
+    "PermissionRequest": "permission_observation",
+    "SubagentStart": "delegate_start",
+    "SubagentStop": "delegate_end",
+    "Stop": "turn_end",
+    "Interrupt": "interrupt"
+  }
+}
