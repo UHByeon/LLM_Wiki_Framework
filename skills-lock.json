@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "wiki-ingest",
+      "version": "1.0.0",
+      "source": "templates/vault/.agents/skills/wiki-ingest/SKILL.md",
+      "platforms": [
+        "codex",
+        "claude"
+      ]
+    },
+    {
+      "name": "wiki-query",
+      "version": "1.0.0",
+      "source": "templates/vault/.agents/skills/wiki-query/SKILL.md",
+      "platforms": [
+        "codex",
+        "claude"
+      ]
+    },
+    {
+      "name": "wiki-lint",
+      "version": "1.0.0",
+      "source": "templates/vault/.agents/skills/wiki-lint/SKILL.md",
+      "platforms": [
+        "codex",
+        "claude"
+      ]
+    }
+  ]
+}

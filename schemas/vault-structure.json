@@ -1,0 +1,82 @@
+{
+  "structure_version": "1.0.0",
+  "required_directories": [
+    "llm_wiki_knowledge",
+    "llm_wiki_knowledge/raw",
+    "llm_wiki_knowledge/wiki",
+    "llm_wiki_knowledge/project",
+    "llm_wiki_project",
+    "llm_wiki_project/raw",
+    "llm_wiki_project/wiki",
+    "llm_wiki_project/project",
+    "system",
+    "archive"
+  ],
+  "required_files": [
+    ".gitignore",
+    "AGENTS.md",
+    "whoami.md",
+    "log.md",
+    "system/vault-structure-version.txt",
+    "system/projects.json",
+    "llm_wiki_project/project/index.md"
+  ],
+  "optional_directories": [
+    "bootstrap",
+    ".agents/skills",
+    ".claude/skills",
+    "system/templates",
+    "system/tools",
+    "system/logs",
+    "system/open-questions",
+    "llm_wiki_knowledge/system",
+    "llm_wiki_knowledge/archive",
+    "llm_wiki_project/system",
+    "llm_wiki_project/archive"
+  ],
+  "optional_files": [
+    "README.md",
+    "CLAUDE.md",
+    "system/framework.json",
+    "system/state.md",
+    "system/wiki-version.txt"
+  ],
+  "git_excludes": [
+    ".DS_Store",
+    ".obsidian/",
+    ".qmd/",
+    ".graphify/",
+    "graphify-out/",
+    ".wiki-runtime/",
+    ".local/",
+    "__pycache__/",
+    "*.sqlite",
+    "*.sqlite3",
+    "*.db",
+    "*.pdf",
+    ".env",
+    ".env.*"
+  ],
+  "local_only_paths": [
+    ".obsidian",
+    ".qmd",
+    ".graphify",
+    "graphify-out",
+    ".wiki-runtime",
+    ".local"
+  ],
+  "user_extension_directories": [
+    "archive",
+    "system",
+    "llm_wiki_knowledge/raw",
+    "llm_wiki_knowledge/wiki",
+    "llm_wiki_knowledge/project",
+    "llm_wiki_knowledge/system",
+    "llm_wiki_knowledge/archive",
+    "llm_wiki_project/raw",
+    "llm_wiki_project/wiki",
+    "llm_wiki_project/project",
+    "llm_wiki_project/system",
+    "llm_wiki_project/archive"
+  ]
+}

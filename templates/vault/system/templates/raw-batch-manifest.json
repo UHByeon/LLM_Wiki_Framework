@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project": "example-project",
+  "batch_id": "replace-with-batch-id",
+  "source": {
+    "locator": "replace-with-source-repo-or-document-reference",
+    "revision": "replace-with-source-commit-or-document-version"
+  },
+  "request_id": null,
+  "supersedes": null,
+  "files": {
+    "project-structure.md": "replace-with-sha256-of-committed-file"
+  }
+}
