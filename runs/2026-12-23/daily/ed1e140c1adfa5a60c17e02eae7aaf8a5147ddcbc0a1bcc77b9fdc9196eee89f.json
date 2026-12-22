@@ -1,17 +1,50 @@
 {
   "attempt": 1,
   "checked_scope": [
+    "instructions",
     "references"
   ],
   "checks": {
+    "instructions": "passed",
     "references": "passed"
   },
   "completed_at": null,
   "error": null,
   "execution_environment": "local",
-  "expires_at": "2026-12-22T18:20:16.785763+00:00",
-  "heartbeat_at": "2026-12-22T18:00:16.785763+00:00",
-  "instruction_metrics": {},
+  "expires_at": "2026-12-22T18:20:20.392602+00:00",
+  "heartbeat_at": "2026-12-22T18:00:20.392602+00:00",
+  "instruction_metrics": {
+    "framework": {
+      "blank": 5,
+      "bytes": 2067,
+      "detail": 1,
+      "duplicate": 0,
+      "examples": 2,
+      "headings": 2,
+      "instructions": 1,
+      "lines": 26,
+      "navigation_fraction": 0.789,
+      "recommendation": "현재 구조 유지 권장",
+      "references": 6,
+      "tokens": null,
+      "tree": 9
+    },
+    "vault_template": {
+      "blank": 5,
+      "bytes": 1885,
+      "detail": 1,
+      "duplicate": 0,
+      "examples": 2,
+      "headings": 2,
+      "instructions": 0,
+      "lines": 24,
+      "navigation_fraction": 0.824,
+      "recommendation": "현재 구조 유지 권장",
+      "references": 6,
+      "tokens": null,
+      "tree": 8
+    }
+  },
   "next_action": "리스가 만료되거나 실행이 완료될 때까지 기다린다.",
   "project_id": "llm-wiki-framework",
   "result_commit": null,
@@ -26,7 +59,6 @@
   "unchecked_scope": [
     "device_search",
     "framework_tests",
-    "instructions",
     "live_connectors",
     "native_automation",
     "private_vault",
