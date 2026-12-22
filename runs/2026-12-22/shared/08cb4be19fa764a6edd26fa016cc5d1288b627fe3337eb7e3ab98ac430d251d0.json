@@ -1,0 +1,33 @@
+{
+  "attempt": 1,
+  "checked_scope": [],
+  "checks": {},
+  "completed_at": null,
+  "error": null,
+  "execution_environment": "local",
+  "expires_at": "2026-12-22T18:02:16.733323+00:00",
+  "heartbeat_at": "2026-12-22T17:42:16.733323+00:00",
+  "instruction_metrics": {},
+  "next_action": "리스가 만료되거나 실행이 완료될 때까지 기다린다.",
+  "project_id": "llm-wiki-framework",
+  "result_commit": null,
+  "run_id": "237a142845cf5c4152b80bfbf822a91e",
+  "schedule_type": "daily",
+  "scheduled_at": "2026-12-22T03:00:00+09:00",
+  "source_commit": "649db2017e94250fde6e6a870ca5446128e2445b",
+  "source_tree": "b24b3149098f3515aea8e633ea17561aac3899a9",
+  "started_at": "2026-12-22T17:42:16.733323+00:00",
+  "status": "running",
+  "task_id": "framework-static-v1",
+  "unchecked_scope": [
+    "device_search",
+    "framework_tests",
+    "instructions",
+    "live_connectors",
+    "native_automation",
+    "private_vault",
+    "references",
+    "semantic_review",
+    "starter_tests"
+  ]
+}
