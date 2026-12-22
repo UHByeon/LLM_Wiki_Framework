@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 import os
 from pathlib import Path
 import re
@@ -27,6 +28,7 @@ NEXT = {"계획된 다음 회차를 기다린다.", "미검사 항목을 허용�
         "실패 항목을 다시 검사한다.", "리스가 만료되거나 실행이 완료될 때까지 기다린다."}
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:[+-]\d{2}:\d{2}|Z)")
 KEY = re.compile(r"runs/\d{4}-\d{2}-\d{2}/(?:daily|weekly|monthly|shared)/[a-f0-9]{64}\.json")
+CLOUD_KEY = re.compile(r"cloud-observations/(\d{4}-\d{2}-\d{2})/(daily|weekly|monthly|trial)/([a-f0-9]{40}(?:[a-f0-9]{24})?)\.json")
 
 
 class JournalError(RuntimeError):
@@ -190,6 +192,49 @@ class GitJournal:
                 if include_commits:
                     record["result_commit"] = git_text(self.root, "log", "-1", "--format=%H", head, "--", key)
                 results.append(record)
+        return results
+
+    def cloud_observations(self):
+        head = self.head()
+        if head is None:
+            return []
+        paths = git(self.root, "ls-tree", "-rz", "--name-only", head, "--", "cloud-observations/").stdout.decode().split("\0")
+        results = []
+        for key in sorted(paths, reverse=True):
+            match = CLOUD_KEY.fullmatch(key)
+            if not match:
+                continue
+            day, period, source = match.groups()
+            content = git(self.root, "cat-file", "blob", f"{head}:{key}", check=False).stdout
+            if len(content) > 32768:
+                continue
+            try:
+                record = json.loads(content)
+                completed, scheduled = record["completed_at"], record["scheduled_at"]
+                checked, unchecked = record["checked_scope"], record["unchecked_scope"]
+                tree = record["source_tree"]
+                if (record["source_commit"] != source or record["schedule_type"] != period
+                        or record["execution_environment"] != "chatgpt-cloud"
+                        or record["status"] not in ("completed", "failed")
+                        or not DATE.fullmatch(completed) or not DATE.fullmatch(scheduled)
+                        or not scheduled.startswith(day) or not OID.fullmatch(tree)
+                        or not isinstance(checked, dict) or set(checked) != CHECKS
+                        or any(value not in ("passed", "failed", "timeout") for value in checked.values())
+                        or record["status"] == "completed" and set(checked.values()) != {"passed"}
+                        or not isinstance(unchecked, list) or not set(unchecked) <= UNOBSERVED):
+                    continue
+                datetime.fromisoformat(completed.replace("Z", "+00:00"))
+                datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
+            except (ValueError, TypeError, KeyError):
+                continue
+            allowed = ("source_commit", "source_tree", "schedule_type", "execution_environment", "status",
+                       "scheduled_at", "completed_at", "checked_scope", "unchecked_scope")
+            result = {field: record[field] for field in allowed}
+            result["project_id"] = "llm-wiki-framework"
+            result["result_commit"] = git_text(self.root, "log", "-1", "--format=%H", head, "--", key)
+            results.append(result)
+            if len(results) == 40:
+                break
         return results
 
     def update(self, key, transform):

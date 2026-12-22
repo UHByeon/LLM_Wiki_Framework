@@ -137,6 +137,28 @@ class ScheduledReviewTests(unittest.TestCase):
                              checks=successful)
             self.assertEqual(result["status"], "completed")
 
+    def test_reads_cloud_observation_without_promoting_it_to_authoritative_run(self):
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            remote = base / "remote.git"
+            local = base / "local"
+            git(base, "init", "--bare", str(remote))
+            git(base, "clone", str(remote), str(local))
+            journal = GitJournal(local, verify_origin=False)
+            key = f"cloud-observations/{MONDAY.date()}/weekly/{COMMIT}.json"
+            record = dict(source_commit=COMMIT, source_tree=TREE, schedule_type="weekly",
+                          execution_environment="chatgpt-cloud", status="completed",
+                          scheduled_at=MONDAY.isoformat(), completed_at=MONDAY.isoformat(),
+                          checked_scope=dict.fromkeys(CHECKS, "passed"), unchecked_scope=["private_vault"],
+                          excluded="/private/fixture")
+            oid = journal.commit(None, key, record)
+            git(local, "push", "origin", f"{oid}:{REF}")
+            self.assertEqual(journal.records(), [])
+            rows = journal.cloud_observations()
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["result_commit"], oid)
+            self.assertNotIn("excluded", rows[0])
+
     def test_snapshot_and_reconcile_preserve_dirty_and_moved_files(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

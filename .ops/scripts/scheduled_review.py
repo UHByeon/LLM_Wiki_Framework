@@ -291,12 +291,16 @@ def main():
         if args.reconcile:
             result = reconcile(ROOT, args.publish)
             if args.publish:
-                rows = GitJournal(ROOT).records(include_commits=True)
+                journal = GitJournal(ROOT)
+                rows = journal.records(include_commits=True)
                 result["recent_public_runs"] = sorted(rows, key=lambda row: row["scheduled_at"], reverse=True)[:12]
+                result["recent_cloud_observations"] = journal.cloud_observations()[:12]
         elif args.history:
             journal = GitJournal(ROOT) if args.publish else LocalJournal(ROOT / ".wiki-runtime")
             rows = journal.records(include_commits=True) if args.publish else journal.records()
             result = {"records": rows}
+            if args.publish:
+                result["cloud_observations"] = journal.cloud_observations()
         else:
             commit, tree = assert_source(ROOT, args.revision)
             slot = due(args.period, now())

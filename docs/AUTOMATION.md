@@ -22,4 +22,6 @@ python3 -B .ops/scripts/scheduled_review.py --reconcile --publish
 
 격리된 `release/framework-cloud-rehearsal` 브랜치의 푸시에서는 작업 브랜치의 고정 SHA로 같은 클라우드 기록 경로를 시험한다. 실제 기본 브랜치의 반복 일정과 구분해 기록한다.
 
+ChatGPT 보완 점검에서 실행한 공개 정적 검사는 결과 전용 브랜치의 `cloud-observations/`에 기록할 수 있다. `--history --publish`와 재시작 대조는 이 기록을 읽고 리비전·tree·검사 범위를 표시한다. ChatGPT 관측은 GitHub Actions와 로컬 실행기가 공유하는 정식 리스 및 완료 기록과 구분된다.
+
 PC 재실행 시 대조 명령의 HEAD·tree·파일 차이와 마지막 검사 범위를 읽는다. 서로 다른 파일은 공통 기준을 찾고 사용자 변경을 보존한 상태로 복구한다. 충돌과 삭제는 별도 확인이 필요하다. 강제 푸시와 덮어쓰기 대신 검증된 리비전으로 별도 브랜치 및 테스트를 사용한다.

@@ -57,12 +57,15 @@ def schedule_report_rows(report: Path | None) -> list[dict]:
     fields = ("schedule_type", "scheduled_at", "completed_at", "status", "execution_environment",
               "source_commit", "result_commit")
     rows = []
-    for row in raw["records"][:1000]:
+    observations = raw.get("cloud_observations", [])
+    if not isinstance(observations, list):
+        raise ValueError("Framework 클라우드 관측 기록은 배열이어야 합니다.")
+    for row in raw["records"][:1000] + observations[:40]:
         if not isinstance(row, dict) or row.get("project_id") != "llm-wiki-framework":
             continue
-        if (row.get("schedule_type") not in ("daily", "weekly", "monthly")
+        if (row.get("schedule_type") not in ("daily", "weekly", "monthly", "trial")
                 or row.get("status") not in ("completed", "failed", "running", "waiting")
-                or row.get("execution_environment") not in ("local", "github-actions")
+                or row.get("execution_environment") not in ("local", "github-actions", "chatgpt-cloud")
                 or not report_time(row.get("scheduled_at"))):
             continue
         completed = row.get("completed_at")

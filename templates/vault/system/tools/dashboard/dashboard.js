@@ -363,7 +363,7 @@ async function automation(root) {
   const data = await api("automation");
   const box = panel("예약 실행 상태");
   notice(box, data.status);
-  const periods = {daily: "일간", weekly: "주간", monthly: "월간"};
+  const periods = {daily: "일간", weekly: "주간", monthly: "월간", trial: "시험"};
   if (data.history.length) box.append(table(["회차", "예정 시각(KST)", "실행 환경", "상태", "결과 커밋"],
     data.history.map(run => [periods[run.schedule_type], clock(run.scheduled_at),
       run.execution_environment === "local" ? "로컬" : run.execution_environment,
