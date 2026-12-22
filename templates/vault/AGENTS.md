@@ -9,14 +9,14 @@
 ## 주요 경로
 
 ```text
-├── .agents/              Codex 위키 스킬
-├── .claude/              Claude Code 위키 스킬
-├── archive/              보존 기록
-├── bootstrap/            최초 실행·복원과 역할 연결
-├── llm_wiki_knowledge/   학습 원본·위키·프로젝트
-├── llm_wiki_project/     프로젝트 원본·위키·프로젝트 기록
-├── system/               운영 문서·도구·서식
-└── tests/                합성 데이터 회귀 테스트
+├── .agents/  · Codex 위키 스킬
+├── .claude/  · Claude Code 위키 스킬
+├── archive/  · 보존 기록
+├── bootstrap/  · 최초 실행·복원과 역할 연결
+├── llm_wiki_knowledge/  · 학습 원본·위키·프로젝트
+├── llm_wiki_project/  · 프로젝트 원본·위키·프로젝트 기록
+├── system/  · 운영 문서·도구·서식
+└── tests/  · 합성 데이터 회귀 테스트
 ```
 
 - 접수는 `wiki-ingest`와 [수집 입력](system/review-inputs.md), 조회는 `wiki-query`와 [도구 목차](system/index.md)를 사용한다. 요약 → 관련 문단 → 필요한 원문 순서로 읽는다.

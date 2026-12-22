@@ -10,3 +10,4 @@
 | 원본 접수, 후보·권한 | [wiki_intake.py](tools/wiki_intake.py), [wiki_sources.py](tools/wiki_sources.py), [wiki_candidate.py](tools/wiki_candidate.py), [wiki_store.py](tools/wiki_store.py) |
 | 질의, 뷰와 평가 | [wiki_search.py](tools/wiki_search.py), [wiki_operations.py](tools/wiki_operations.py), [wiki_review.py](tools/wiki_review.py), [wiki_benchmark.py](tools/wiki_benchmark.py) |
 | 대시보드 | [서버](tools/wiki_dashboard.py), [화면 구성](tools/dashboard/index.html) |
+| 운영 버전 | [1.2.0-rc.2](releases/1.2.0-rc.2.md), [구조 1.0.0](releases/1.0.0.md) |

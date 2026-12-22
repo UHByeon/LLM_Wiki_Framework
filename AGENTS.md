@@ -9,15 +9,15 @@ LLM Wiki Framework는 재사용 가능한 위키 운영 규칙과 Vault 템플�
 ## 주요 경로
 
 ```text
-├── .agents/              Codex 스킬
-├── .claude/              Claude Code 스킬
-├── .github/              공개 정적 검사
-├── .ops/                 AAPF, 예약, Hook과 복구
-├── bootstrap/            초기 설치와 업그레이드 인수인계
-├── docs/                 공통 설계·운영 목차
-├── schemas/              Vault 구조 계약
-├── templates/vault/      신규 Vault와 지식 처리 도구
-└── tests/                Framework 회귀 테스트
+├── .agents/  · Codex 스킬
+├── .claude/  · Claude Code 스킬
+├── .github/  · 공개 정적 검사
+├── .ops/  · AAPF, 예약, Hook과 복구
+├── bootstrap/  · 초기 설치와 업그레이드 인수인계
+├── docs/  · 공통 설계·운영 목차
+├── schemas/  · Vault 구조 계약
+├── templates/vault/  · 신규 Vault와 지식 처리 도구
+└── tests/  · Framework 회귀 테스트
 ```
 
 - 설치·복원은 [README](README.md)와 [초기 설정](bootstrap/README.md), 업데이트는 [마이그레이션 안내](docs/MIGRATION.md)를 본다.

@@ -122,6 +122,12 @@ class OperationsTests(unittest.TestCase):
         auth = {"Cookie": cookie, "X-Wiki-CSRF": credentials["csrf"]}
         action = {"id": candidate["id"], "revision": candidate["revision"], "decision": "approve"}
         self.assertEqual(call("/api/decision", action, auth)[0], 400)
+        code, _, commented = call("/api/comment", action | {"comment": "먼저 남긴 검토 의견"}, auth)
+        self.assertEqual(code, 200)
+        self.assertEqual(commented["status"], "pending")
+        self.assertEqual(commented["comments"][0]["body"], "먼저 남긴 검토 의견")
+        self.assertFalse(self.store.approved_documents())
+        action["revision"] = commented["revision"]
         self.assertEqual(call("/api/decision", action | {"comment": "합성 승인"},
                               auth | {"Origin": "https://example.invalid"})[0], 403)
         self.assertEqual(call("/api/decision", action | {"comment": "합성 승인"}, auth)[0], 200)

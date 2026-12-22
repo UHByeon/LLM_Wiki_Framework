@@ -128,12 +128,12 @@ async function inbox(root) {
   else queue.append(table(["후보", "위치", "상태"], data.candidates.map(row => [
     button(row.title, async () => {
       const candidate = await api("candidate?id=" + encodeURIComponent(row.id));
-      detail.replaceChildren(renderCandidate(candidate));
+      detail.replaceChildren(renderCandidate(candidate, detail));
     }, true), row.target, states[row.status] || row.status,
   ])));
   root.append(queue, detail);
 }
-function renderCandidate(candidate) {
+function renderCandidate(candidate, detail) {
   const box = panel(candidate.title);
   notice(box, candidate.target + " · " + (states[candidate.status] || candidate.status));
   notice(box, "원본 " + candidate.source + " · " + candidate.source_hash);
@@ -151,6 +151,10 @@ function renderCandidate(candidate) {
     compares.append(part);
   }
   box.append(compares);
+  if (candidate.comments?.length) {
+    box.append(el("h3", "검토 코멘트"), table(["사용자 코멘트", "시각"],
+      candidate.comments.map(row => [row.body, row.created_at])));
+  }
   if (candidate.decisions?.length) {
     box.append(table(["이전 결정", "사용자 코멘트", "시각"],
       candidate.decisions.map(row => [row.decision, row.reason, row.created_at])));
@@ -159,6 +163,13 @@ function renderCandidate(candidate) {
   const comment = textField("이 지식을 넣거나 결정하는 이유", "comment", true);
   comment.querySelector("textarea").required = true;
   form.append(comment);
+  form.append(button("코멘트만 저장", async () => {
+    const reason = new FormData(form).get("comment").trim();
+    if (!reason) throw new Error("운영자가 작성한 코멘트가 필요합니다.");
+    const updated = await api("comment", {id: candidate.id, revision: candidate.revision, comment: reason});
+    status.textContent = "검토 코멘트를 저장했습니다.";
+    detail.replaceChildren(renderCandidate(updated, detail));
+  }, true));
   const labels = [["approve", "승인 및 반영"], ["hold", "보류"], ["reject", "거절"], ["request_changes", "수정 요청"]];
   for (const [value, label] of candidate.status === "approved" ? [["revoke", "승인 철회"]] : labels) {
     const action = button(label, async () => {

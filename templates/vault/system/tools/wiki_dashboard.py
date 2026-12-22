@@ -214,6 +214,11 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
                     return
                 if self.path == "/api/decision":
                     result = approval_action(store, payload)
+                elif self.path == "/api/comment":
+                    if any(not isinstance(payload.get(key), str) or not payload[key].strip()
+                           for key in ("id", "comment", "revision")):
+                        raise ValueError("후보, 검토 버전과 직접 작성한 코멘트가 필요합니다.")
+                    result = store.add_comment(payload["id"], payload["comment"], payload["revision"])
                 elif self.path == "/api/view":
                     views.save(payload["name"], payload["filters"])
                     result = views.show(payload["name"], refresh=True)

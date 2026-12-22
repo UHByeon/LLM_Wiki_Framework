@@ -31,6 +31,14 @@ class ScheduledReviewTests(unittest.TestCase):
         self.assertEqual(due("monthly", local), datetime(2026, 12, 1, 9, 20, tzinfo=SEOUL))
         self.assertEqual(due("daily", local).hour, 3)
 
+    def test_workflow_monthly_cron_waits_for_grace(self):
+        workflow = (SCRIPTS.parents[1] / ".github/workflows/framework-review.yml").read_text()
+        self.assertIn("cron: '20 1 1 * *'", workflow)
+        self.assertIn("'20 1 1 * *') period=monthly", workflow)
+        instant = datetime(2027, 1, 1, 1, 20, tzinfo=timezone.utc)
+        self.assertEqual(instant.astimezone(SEOUL).hour, 10)
+        self.assertEqual(instant - due("monthly", instant), timedelta(hours=1))
+
     def test_live_lease_completed_reuse_and_next_period(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

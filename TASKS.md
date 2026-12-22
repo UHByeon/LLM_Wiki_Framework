@@ -8,3 +8,5 @@
 |4 운영 설계|적용|초기화 코디네이터|[SPEC](SPEC.md), [PLAN](PLAN.md), [Hook 정책](docs/AAPF_HOOKS.md)|
 |5 GUI MAIN|검증|QA와 MAIN|[인수인계](HANDOFF.md)와 실제 작업 공간 확인|
 |6 운영 검증|부분 검증 · 네이티브 Hook 신뢰 대기|QA|[평가](EVALUATION.md), 신뢰 게이트 및 예약 실행 권한 확인|
+
+차기 검토판의 요구별 구현·부분 검증·후속 확인은 [릴리스 체크리스트](docs/RELEASE_CHECKLIST.md)를 사용한다.
