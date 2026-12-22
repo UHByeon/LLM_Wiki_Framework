@@ -40,6 +40,6 @@ QMD를 쓸 때 Vault 루트에서 `qmd init`을 최초 한 번 실행하고, 현
 
 공식 문서
 
-- [SQLite FTS5](https://www.sqlite.org/fts5.html)
+- [SQLite FTS5 안내](https://www.sqlite.org/fts5.html)
 - [QMD 설치와 명령](https://github.com/tobi/qmd)
 - [Graphify 설치](https://docs.graphify.com/open-source/installation)

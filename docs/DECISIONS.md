@@ -1,13 +1,13 @@
-# Decisions
+# 결정 기록
 
-| Decision | Recorded reason and outcome |
+| 결정 | 근거와 결과 |
 |---|---|
-| Separate the framework and Vault | Reusable operating rules can be shared while user data, cross-project evidence, source and conversation context remain under their existing access controls. |
-| Separate raw, wiki and project records | Original evidence and interpreted notes have different lifecycles. Project-specific reasons and experiments belong with their project, while shared concepts receive their own canonical note. |
-| Keep local SQLite FTS5 as an eligible searcher and use QMD when a conforming searcher is absent | An existing tool can be reused when it handles scope and edit, move and delete. Keyword and exact-path checks were tested. Semantic results remain candidates requiring source review. |
-| Generate Graphify output on a selected scope | A structural run can be verified with a small non-sensitive test and approved Markdown. Semantic processing requires a verified backend and appropriate data handling. |
-| Retain stable logical Vault domains | Numbered roots were changed to descriptive domains. The rename exposed stale absolute and relative index roots. Regenerate from the current path and verify representative notes. |
-| Keep one Orca project per operating Vault | Moving files and adding a second Orca registration previously separated session context from the Vault. Confirm actual workspace binding and preserve history when creating a new registration. |
-| Preserve the immutable source baseline before changing local structure | A clean fast-forward and a reversible archive were validated. Use a normal revert PR for released changes and rebuild runtime artifacts from the selected revision. |
+| 프레임워크와 Vault를 분리한다 | 재사용 가능한 운영 규칙은 공유할 수 있다. 사용자 데이터, 프로젝트 간 근거, 원본 자료, 대화 맥락에는 기존 접근 제어를 적용한다. |
+| 원본, 위키, 프로젝트 기록을 분리한다 | 원문 근거와 이를 해석해 작성한 노트의 관리 주기가 다르다. 프로젝트별 판단 근거와 실험은 해당 프로젝트에 기록하고, 공통 개념은 별도의 대표 노트에 둔다. |
+| 로컬 SQLite FTS5를 검색 도구로 허용하며 요건을 충족하는 검색 도구가 없으면 QMD를 사용한다 | 검색 범위 지정과 편집·이동·삭제 반영이 가능하면 기존 도구를 재사용할 수 있다. 키워드와 정확한 경로 검색을 시험했다. 의미 검색 결과는 원문을 확인할 후보로 취급한다. |
+| 선택한 범위에서 Graphify 결과를 생성한다 | 소규모 비민감 테스트와 승인된 Markdown을 사용해 구조 분석 실행을 검증할 수 있다. 의미 분석에는 검증된 백엔드와 적절한 데이터 처리가 필요하다. |
+| Vault의 논리적 영역을 안정적으로 유지한다 | 번호로 표시하던 최상위 폴더를 용도가 드러나는 이름으로 바꿨다. 이 과정에서 이전 경로를 가리키던 절대·상대 색인 루트를 발견했다. 현재 경로를 기준으로 색인을 재생성하고 대표 노트를 확인한다. |
+| 운영 중인 Vault마다 Orca 프로젝트를 하나씩 둔다 | 이전에 파일을 옮기고 Orca에 두 번째로 등록했을 때 세션 맥락과 Vault의 연결이 끊겼다. 새로 등록할 때 실제 작업 공간 연결을 확인하고 기존 이력을 보존한다. |
+| 로컬 구조를 변경하기 전에 원본 기준 상태를 변경 없이 보존한다 | 충돌 없는 패스트포워드와 복구 가능한 보관본을 검증했다. 이미 배포한 변경을 되돌릴 때는 일반적인 방식으로 되돌리기 PR을 만들고, 선택한 리비전으로 실행 산출물을 재생성한다. |
 
-AAPF concepts that overlap include project documents and skills, QA roles, validation and rollback, handoff and usage/review conventions, plus possible hook automation. Full AAPF integration, automated collection and semantic experiments remain separate work. [Handoff](HANDOFF.md)
+프로젝트 문서와 스킬, QA 역할, 검증과 롤백, 인수인계와 사용량·검토 규칙, 그리고 훅 자동화의 적용 가능성은 AAPF와 겹친다. AAPF 전체 통합, 자동 수집, 의미 분석 실험은 별도 작업으로 다룬다. [인수인계](HANDOFF.md)

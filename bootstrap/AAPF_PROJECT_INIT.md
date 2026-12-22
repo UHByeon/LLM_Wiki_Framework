@@ -1,3 +1,3 @@
-# AAPF project-init prompt
+# AAPF 프로젝트 초기화 프롬프트
 
-Copy into a project QA chat. Confirm the project root, existing files, approval scope, installed AAPF version and its current manifest. Read the intact source once, then use its section index. In order, verify environment and telemetry, review current official references and interview skills, confirm unresolved intent with the operator, design roles and measured operations, hand off to a separate MAIN, and test recovery, hooks and review. Mark each phase based on evidence. Escalate project-trust or external authority gates to the operator. Keep host-specific paths, logs, secrets and outputs local. Use the installed `aapf-project-init` skill and [.ops/aapf/START.md](../.ops/aapf/START.md) where provided.
+이 프롬프트를 프로젝트 QA 채팅에 복사한다. 프로젝트 루트, 기존 파일, 승인 범위, 설치된 AAPF 버전, 현재 매니페스트를 확인한다. 전체 원문을 한 번 읽은 뒤 절별 목차를 사용한다. 환경과 계측을 검증하고, 최신 공식 참조와 인터뷰 스킬을 검토하며, 미확정 의도를 운영자에게 확인한다. 이어서 역할과 계측을 포함한 운영 방식을 설계하고 별도 MAIN에 인계한 뒤, 복구·훅·검토 절차를 시험한다. 각 단계의 상태는 증거에 따라 기록한다. 프로젝트 신뢰나 외부 권한에 대한 결정이 필요하면 운영자에게 요청한다. 호스트별 경로, 로그, 비밀 정보, 출력은 로컬에 보관한다. 설치된 `aapf-project-init` 스킬과 프로젝트에 제공된 경우 [.ops/aapf/START.md](../.ops/aapf/START.md)를 사용한다.

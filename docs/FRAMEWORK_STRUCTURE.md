@@ -1,17 +1,17 @@
-# Framework Structure
+# 프레임워크 구조
 
-AAPF project-init reference 2.0.0, package 1.0.0, section 5.1 defines the operating documents, 5.2 the recommended directories, and 5.3 the short Codex and Claude routers.
+AAPF 초기화 참조 2.0.0과 패키지 1.0.0을 기준으로 5.1절은 운영 문서, 5.2절은 권장 디렉터리, 5.3절은 Codex와 Claude의 간단한 진입점을 정의한다.
 
-| Area | Owner and use |
+| 영역 | 관리 주체와 용도 |
 |---|---|
-| INTENT, SPEC, PLAN, STATE, TASKS, AGENTS, CLAUDE, intent | Framework maintainers record purpose, requirements, execution, current status and agent routing using AAPF document conventions. |
-| docs | Maintainers maintain architecture, decision evidence, evaluation, handoff, sources, structure and skill registry. |
-| .ops | Maintainers record optional metrics, checkpoints, reviews, policies and evaluations. The scripts directory contains the Vault create/check tool. |
-| .agents and .claude | Platform wrappers bind to Wiki procedure sources in the reusable Vault template. Maintainers review provider-specific changes. |
-| bootstrap, templates/vault, schemas and tests | Wiki-specific components under framework review. Keep the template and machine-readable contract aligned. |
-| README, VERSION, CHANGELOG, skills-lock, .gitignore | Maintainers manage entry, release history, skill provenance and device data boundaries. |
+| INTENT, SPEC, PLAN, STATE, TASKS, AGENTS, CLAUDE, intent | 프레임워크 관리자가 AAPF 문서 규칙에 따라 목적, 요구사항, 실행, 현재 상태, 에이전트 진입점을 기록한다. |
+| docs | 관리자가 아키텍처, 결정 근거, 검증, 인수인계, 출처, 구조, 스킬 등록부를 관리한다. |
+| .ops | 관리자가 선택적 지표, 체크포인트, 검토, 정책, 검증을 기록한다. `scripts` 디렉터리에는 Vault 생성 및 검사 도구가 있다. |
+| .agents, .claude | 플랫폼별 진입점을 재사용 가능한 Vault 템플릿의 위키 절차 원문에 연결한다. 관리자가 제공자별 변경을 검토한다. |
+| bootstrap, templates/vault, schemas, tests | 프레임워크에서 검토하는 위키 전용 구성 요소다. 템플릿과 기계 판독용 구조 계약을 일치시킨다. |
+| README, VERSION, CHANGELOG, skills-lock, .gitignore | 관리자가 진입점, 릴리스 이력, 스킬 출처, 기기 데이터 경계를 관리한다. |
 
-## Complete release tree
+## 전체 릴리스 트리
 
 <!-- tree -->
 

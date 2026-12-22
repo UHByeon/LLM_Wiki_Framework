@@ -1,6 +1,6 @@
-# Vault Structure
+# Vault 구조
 
-Structure 1.0.0 uses the two observed knowledge domains, the approved project intake path and the operations split. The root archive is provided from a clean starter even if no records are archived. Validate using the [contract](../schemas/vault-structure.json) and `python3 .ops/scripts/vault_structure.py check PATH`.
+구조 1.0.0은 기존 운영에서 확인한 두 지식 영역, 승인된 프로젝트 자료 접수 경로, 운영 관리 영역의 분리를 반영한다. 초기 템플릿은 보관할 기록이 없어도 루트에 `archive/`를 제공한다. [구조 계약](../schemas/vault-structure.json)과 `python3 .ops/scripts/vault_structure.py check PATH`로 검증한다.
 
 ```text
 KnowledgeVault/
@@ -39,16 +39,16 @@ KnowledgeVault/
 └── archive/
 ```
 
-The schema lists required files and directories. Provider skill directories, `bootstrap/`, `system/` support folders, `framework.json`, and per-domain `system/` or `archive/` are optional. Empty required folders ship with placeholders. Project subdirectories, raw batches, shared records and open questions appear when needed.
+필수 파일과 디렉터리는 스키마에 나열되어 있다. 제공자별 스킬 디렉터리, `bootstrap/`, `system/`의 지원 폴더, `framework.json`, 각 영역의 `system/` 또는 `archive/`는 선택 사항이다. 비어 있는 필수 폴더에는 폴더를 유지할 빈 파일이 들어 있다. 프로젝트 하위 디렉터리, 원본 배치, 공유 기록, 열린 질문은 필요할 때 추가한다.
 
-- Put originals or source references in `raw/`; include locator, revision, evidence and SHA-256 for authorized batches. Keep external PDFs, Zotero and big originals at the approved source and connect by citation key or reference plus original hash.
-- Put cross-domain concepts in `llm_wiki_knowledge/wiki/`. Its `project/` subtree is for learning exercises, reproductions and applied concept records. Project Wiki `project/<slug>/` stores work, decisions, tests and collaboration. Its `wiki/` stores synthesis and cross-project lessons.
-- `system/` contains roles, policies, schema version, configuration pin, verification and release procedures. Root `archive/` retains retired notes or handoffs with date, reason and successor links where available. The validator enforces path types and local-only Git rules; the schema lists approved user extension roots for review.
-- Use lowercase ASCII project slugs separated by hyphens. Batch IDs can also include underscores. Note titles may use the language of the evidence. Avoid path collisions under Unicode normalization and case folding. Decide placement by intended reuse, evidence ownership and project permission, then check for an existing canonical note.
-- Track approved Markdown, safe manifests, source locators, hashes and generic project configuration in the private Vault. Keep Obsidian device state, Zotero databases, caches, generated graphs, indexes, secrets and large external originals on approved storage. See the [ignore policy](../templates/vault/.gitignore).
-- For a migration, record old and new trees, count and hash files, preserve a rollback point, move only authorized files, repair relative links and rebuild indexes. For an existing Vault run `check` first. Use the [blank template](../templates/vault/README.md) to create a new folder.
+- 원본 또는 출처 참조는 `raw/`에 둔다. 승인된 배치에는 자료 위치, 리비전, 근거, SHA-256을 포함한다. 외부 PDF, Zotero 자료, 대용량 원본은 승인된 원본 위치에 보관하고 인용 키 또는 출처 참조와 원본 해시로 연결한다.
+- 여러 영역에서 쓰이는 개념은 `llm_wiki_knowledge/wiki/`에 둔다. 같은 지식 영역의 `project/`에는 학습 실습, 재현, 개념 적용 기록을 둔다. 프로젝트 위키의 `project/<slug>/`에는 작업, 결정, 테스트, 협업을 기록한다. 프로젝트 위키의 `wiki/`에는 종합 내용과 여러 프로젝트에 적용할 교훈을 둔다.
+- `system/`에는 역할, 정책, 스키마 버전, 적용 설정의 버전 고정 정보, 검증 및 릴리스 절차를 둔다. 루트의 `archive/`에는 더 이상 쓰지 않는 노트나 인수인계 문서를 날짜와 사유를 적어 보관한다. 후속 문서가 있으면 링크를 남긴다. 검증기는 경로 유형과 로컬 전용 데이터에 관한 Git 규칙을 적용한다. 스키마에는 검토에 사용할 승인된 사용자 확장의 루트 경로가 나열되어 있다.
+- 프로젝트 슬러그는 소문자 ASCII로 작성하고 단어는 하이픈으로 구분한다. 배치 ID에는 밑줄도 사용할 수 있다. 노트 제목은 근거 자료의 언어로 작성할 수 있다. 유니코드 정규화나 대소문자 통일로 인한 경로 충돌을 피한다. 재사용 목적, 근거의 소유권, 프로젝트 권한에 따라 위치를 정한 뒤 기존 대표 노트가 있는지 확인한다.
+- 비공개 Vault에서 승인된 Markdown, 안전한 매니페스트, 출처 위치, 해시, 범용 프로젝트 설정을 Git으로 추적한다. Obsidian 기기 상태, Zotero 데이터베이스, 캐시, 생성된 그래프와 색인, 비밀 정보, 대용량 외부 원본은 승인된 저장 위치에 둔다. [Git 제외 정책](../templates/vault/.gitignore)을 참조한다.
+- 마이그레이션할 때는 변경 전후 트리를 기록하고 파일 수와 해시를 확인한다. 복구 지점을 보존하고 승인된 파일만 옮긴 뒤 상대 링크를 고치고 색인을 재생성한다. 기존 Vault에는 먼저 `check`를 실행한다. 새 폴더는 [초기 템플릿](../templates/vault/README.md)으로 생성한다.
 
-## Complete starter tree
+## 전체 초기 템플릿 트리
 
 ```text
 KnowledgeVault/
