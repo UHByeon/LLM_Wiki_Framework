@@ -132,17 +132,19 @@ def context_proposals(root: Path, invalid: list[dict], settings: dict):
                 "evidence": "로컬 상대 링크가 확인되지 않았습니다.", "view": None,
                 "estimated_lines": 0, "estimated_tokens": None} for item in invalid]
     router = root / "AGENTS.md"
-    seen = {}
+    rules = defaultdict(list)
     for number, line in enumerate(router.read_text(encoding="utf-8").splitlines(), 1):
         value = re.sub(r"\s+", " ", line.strip())
-        if len(value) < 30 or not value.startswith("-"):
+        if len(value) >= 30 and value.startswith("-"):
+            rules[value].append(number)
+    for value, lines in rules.items():
+        if len(lines) < 2:
             continue
-        if value in seen:
-            options.append({"file": "AGENTS.md", "line": number, "before": line, "after": "",
-                            "evidence": f"AGENTS.md:{seen[value]}에 같은 규칙이 있습니다.", "view": None,
-                            "estimated_lines": 1, "estimated_tokens": None})
-        else:
-            seen[value] = number
+        repeated = lines[1:]
+        options.append({"file": "AGENTS.md", "line": repeated[0], "lines": repeated,
+                        "before": "\n".join([value] * len(repeated)), "after": "",
+                        "evidence": f"AGENTS.md:{lines[0]}에 같은 규칙이 있습니다.", "view": None,
+                        "estimated_lines": len(repeated), "estimated_tokens": None})
     decisions = settings.get("context_decisions", {})
     if not isinstance(decisions, dict):
         raise ValueError("이전 개선 결정은 제안 ID별 객체로 기록하세요.")

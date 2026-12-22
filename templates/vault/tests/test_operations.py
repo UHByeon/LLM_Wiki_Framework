@@ -147,13 +147,20 @@ class OperationsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             schedule_report_rows(path)
 
-    def test_same_instruction_duplicates_have_distinct_ids(self):
+    def test_reduced_duplicate_group_does_not_reuse_an_applied_id(self):
         path = self.root / "AGENTS.md"
         instruction = "- 중복된 운영 원칙은 상위 안내와 하위 목차에서 대조해 확인한다.\n"
         path.write_text("# 운영\n" + instruction * 3)
-        reports = review(self.root)["proposals"]
-        self.assertEqual(len(reports), 2)
-        self.assertEqual(len({report["id"] for report in reports}), 2)
+        original = review(self.root)["proposals"]
+        self.assertEqual(len(original), 1)
+        self.assertEqual(original[0]["lines"], [3, 4])
+        rules = self.root / ".wiki-runtime/review-settings.json"
+        rules.write_text(json.dumps({"context_decisions": {original[0]["id"]: "applied"}}))
+        path.write_text("# 운영\n" + instruction * 2)
+        pending = review(self.root)["proposals"]
+        self.assertEqual(len(pending), 1)
+        self.assertNotEqual(pending[0]["id"], original[0]["id"])
+        self.assertEqual(pending[0]["lines"], [3])
 
     def test_http_decision_requires_session_origin_revision_and_comment(self):
         candidate = self.submit_candidate()
