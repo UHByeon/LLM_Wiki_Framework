@@ -1,12 +1,12 @@
-# Architecture
+# 아키텍처
 
-| Boundary | Responsibilities |
+| 영역 | 책임 |
 |---|---|
-| Framework | Reusable bootstrap policy, ingestion and coverage, search, graph scope, role prompts, tests, templates and the versioned structure contract. |
-| Vault | Private user goals, approved raw material, curated notes, project registration and records, decision evidence, release pin and local configuration. |
-| External libraries | Store large originals and citations at their existing approved location. Raw manifests retain stable IDs, locators, hashes and source versions. |
-| Device | Rebuild QMD or SQLite FTS5 lookup and scoped Graphify output. Obsidian and Zotero state are device-dependent. |
+| 프레임워크 | 재사용할 수 있는 초기 설정 정책, 자료 인제스트와 지식 범위 점검, 검색, 그래프 생성 범위, 역할 프롬프트, 테스트, 템플릿, 버전이 지정된 구조 계약을 제공한다. |
+| Vault | 비공개 사용자 목표, 승인된 원본 자료, 정리된 노트, 프로젝트 등록 정보와 기록, 결정 근거, 적용 릴리스 버전과 로컬 설정을 관리한다. |
+| 외부 라이브러리 | 대용량 원본과 인용 정보를 기존에 승인된 위치에 저장한다. 원본 매니페스트에 고정 식별자, 위치, 해시, 출처 버전을 기록한다. |
+| 기기 | QMD 또는 SQLite FTS5 검색 색인과 지정한 범위의 Graphify 결과를 다시 생성한다. Obsidian과 Zotero 상태는 기기마다 다르다. |
 
-Ingest uses approved raw evidence to update notes. Search returns candidate notes and reopens original evidence. Graphify provides scoped relationship candidates for follow-up. Lint compares sources, duplicates, conflicts, coverage and stale links. [Coverage](../templates/vault/system/coverage.md) · [Raw submission](../templates/vault/system/github-sync.md)
+인제스트는 승인된 원문 근거로 노트를 갱신한다. 검색은 관련 노트 후보를 찾고 원문 근거를 다시 열어 확인한다. Graphify는 지정한 범위에서 후속 검토에 활용할 관계 후보를 제시한다. 위키 점검은 출처, 중복, 충돌, 지식 범위, 최신 상태를 반영하지 못하는 링크를 확인한다. [지식 범위](../templates/vault/system/coverage.md) · [원본 제출](../templates/vault/system/github-sync.md)
 
-MAIN manages acceptance and publishing. Liaison receives scoped questions and prepares approved raw submissions. QA checks reproducibility and rollback. AAPF remains a separate execution and skill development system. [Project roles](../templates/vault/system/project-roles.md)
+MAIN은 접수와 게시를 관리한다. Liaison은 범위가 정해진 질문을 받고 승인된 원본의 제출을 준비한다. QA는 재현성과 롤백을 확인한다. AAPF는 독립된 실행 및 스킬 개발 체계로 운영한다. [프로젝트 역할](../templates/vault/system/project-roles.md)

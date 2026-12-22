@@ -26,7 +26,7 @@ python3 system/tools/doctor.py
 
 ## 3. 사용할 범위 확인
 
-QMD를 쓸 때 Vault 루트에서 `qmd init`을 최초 한 번 실행하고, 현재 컬렉션 이름과 경로를 확인한다. `llm_wiki_knowledge/wiki`, `llm_wiki_project/wiki`, 읽기 권한이 있는 `llm_wiki_knowledge/project`와 `llm_wiki_project/project/<slug>` 중 필요한 Markdown을 컬렉션으로 추가한다. 여러 프로젝트를 한 컬렉션으로 설정한다면 동일한 파일을 중복 등록했는지 확인한다. `qmd collection add <path> --name <name> --mask '**/*.md'` 형식을 사용한다. `system/`과 `archive/`는 별도 요청 시 조회한다. 일반 검색에서는 미해결 질문과 원본 목록 등 운영 파일을 제외하고, 실제 색인된 파일을 확인한다. 별칭·제목·본문 검색 결과에서 파일을 열어 근거를 확인한다.
+통합 검색은 현재 승인 저장소가 반환한 문서와 버전을 적용한다. 기존 QMD 컬렉션은 이름과 경로를 먼저 확인한다. 승인 범위와 버전 검증을 적용할 수 있는 컬렉션만 사용자 조회에 연결한다. 검색 결과는 현재 Markdown의 근거와 승인 상태를 확인한 후 반환한다. 기존 Graphify 그래프에는 같은 조회 경계를 적용한다.
 
 이전 번호 폴더를 사용하던 Mac은 기존 QMD 컬렉션의 이름과 범위는 확인한 상태에서 경로를 새 폴더로 갱신한다. Graphify의 입력 경로도 새 폴더에 맞추고 필요할 때 다시 구축한다. [폴더 변경 안내](./releases/1.0.0.md)
 
@@ -40,6 +40,23 @@ QMD를 쓸 때 Vault 루트에서 `qmd init`을 최초 한 번 실행하고, 현
 
 공식 문서
 
-- [SQLite FTS5](https://www.sqlite.org/fts5.html)
+- [SQLite FTS5 안내](https://www.sqlite.org/fts5.html)
 - [QMD 설치와 명령](https://github.com/tobi/qmd)
 - [Graphify 설치](https://docs.graphify.com/open-source/installation)
+
+
+## 확장 검색 설치와 확인
+
+신규 설치와 기존 기기 업데이트 모두 수행한다. 먼저 OS, CPU, 메모리, 디스크 여유, 패키지 관리자와 기존 가상환경을 확인한다. Mac에서는 SQLite 확장 로딩을 지원하는 Python 3.11 또는 3.12를 우선한다. 필요한 경우 brew install python@3.12 후 해당 인터프리터를 명시한다. SQLite CLI 설치만으로 Python 연동을 판단하지 않는다.
+
+```sh
+python3 system/tools/doctor.py
+python3 system/tools/search_setup.py
+# 위의 확장 검색 검사 실패 시에만 실행
+python3 system/tools/search_setup.py --install
+python3 system/tools/search_setup.py
+```
+
+일반 검사는 모델 다운로드 없이 FTS5/BM25, sqlite-vec 함수, 로컬 BAAI/bge-m3 한영 임베딩을 실제 실행한다. 설치 옵션은 정상 환경을 재사용하고 필요 시 사용자 홈의 .llm-wiki/search-v1 가상환경에서 sqlite-vec, sentence-transformers, PyTorch와 의존성을 설치하고 모델을 받는다. 최초 모델 다운로드에는 네트워크와 수 GB의 여유 공간이 필요하다. 모델에는 합성 문장만 사용한다. 패키지 버전과 모델 리비전을 확인한다. 전역 Python과 기존 환경은 덮어쓰지 않는다.
+
+성공한 JSON의 python 경로를 실제 검색 런타임으로 지정한다. 오류가 남으면 원인과 키워드 대체 가능 여부를 표시한다. Graphify와 기존 검색기도 따로 검사한다. RRF는 애플리케이션 로직이며 선택적 재정렬 모델은 실제 구현과 자원 확인 후 별도로 설치한다. 이 검사는 완성된 통합 검색의 성능 검증을 대신하지 않는다.

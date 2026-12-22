@@ -1,12 +1,16 @@
 # LLM Wiki Framework
 
-LLM Wiki Framework provides repeatable procedures for turning approved sources into linked Markdown knowledge and project records. It includes a starter Obsidian Vault, reusable MAIN, Liaison and QA prompts, intake validation, and local search and graph setup. The framework repository contains the reusable rules and a clean starter. Keep the working Vault in its own repository with access appropriate to its contents.
+LLM Wiki Framework는 사용 승인을 받은 원본을 서로 연결된 Markdown 지식 노트와 프로젝트 기록으로 정리하는 절차를 제공한다. 기본 Obsidian Vault 템플릿, 재사용 가능한 MAIN·위키 연계 에이전트(Liaison)·QA 프롬프트, 원본 접수 검증, 로컬 검색과 그래프 구성 방법을 포함한다. 프레임워크 저장소에는 공통 규칙과 빈 Vault 템플릿을 둔다. 실제로 사용하는 Vault는 별도 저장소에 두고 내용에 맞는 접근 권한을 설정한다.
 
-## Start
+## 시작하기
 
-1. Clone or download this repository and use Python 3.10 or newer.
-2. Run `python3 .ops/scripts/vault_structure.py create ../KnowledgeVault`. Choose a path that does not already exist.
-3. Open the new folder in Obsidian and follow the [Vault first-run guide](templates/vault/bootstrap/FIRST_RUN.md). Use [bootstrap](bootstrap/README.md) to verify dependencies and connect an existing Vault.
-4. Run `python3 .ops/scripts/vault_structure.py check ../KnowledgeVault` to verify a Vault in place. This command reads files without changing them.
+1. 이 저장소를 복제하거나 내려받고 Python 3.10 이상을 사용한다.
+2. `python3 .ops/scripts/vault_structure.py create ../KnowledgeVault`를 실행한다. 생성 경로는 아직 존재하지 않는 곳으로 지정한다.
+3. Obsidian에서 새 폴더를 열고 [Vault 최초 실행 안내](templates/vault/bootstrap/FIRST_RUN.md)를 따른다. 의존성 확인과 기존 Vault 연결은 [초기 구성 안내](bootstrap/README.md)를 참고한다.
+4. `python3 .ops/scripts/vault_structure.py check ../KnowledgeVault`를 실행해 Vault 구조를 확인한다. 이 명령은 파일을 읽기 전용으로 검사한다.
 
-Run `python3 -m unittest discover -s tests` to verify the template, schema and raw-intake behavior. See the [Vault standard](docs/VAULT_STRUCTURE.md), [architecture](docs/ARCHITECTURE.md) and [current version](VERSION).
+`python3 -m unittest discover -s tests`를 실행해 템플릿, 스키마, 원본 접수 동작을 검증한다. [Vault 표준](docs/VAULT_STRUCTURE.md), [아키텍처](docs/ARCHITECTURE.md), [현재 버전](VERSION)을 참고한다.
+
+## 새 검토판
+
+[세컨드브레인 운영](docs/SECOND_BRAIN.md)은 증분 접수, 사용자 승인, 통합 검색, 로컬 Dashboard를 연결한다. 설치된 Vault를 옮기거나 갱신할 때는 [마이그레이션 안내](docs/MIGRATION.md)에서 기존 파일과 승인 기록의 보존 절차를 확인한다. 공개 Framework의 [예약과 클라우드 검증](docs/AUTOMATION.md) 및 [검증 범위](docs/RELEASE_CHECKLIST.md)는 별도로 확인할 수 있다.

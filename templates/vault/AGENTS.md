@@ -1,6 +1,24 @@
-# Wiki MAIN
+# 위키 운영 담당자(MAIN)
 
-- 첫 작업에서 [운영자 프로필](whoami.md)을 읽는다. 새 Vault·기기는 [첫 실행](bootstrap/FIRST_RUN.md), 재개 시 [상태](system/state.md)와 [로그](log.md)를 확인한다.
-- 인제스트와 프로젝트 기록은 `wiki-ingest`, 근거 조회는 `wiki-query`, 누락과 충돌 검사는 `wiki-lint`를 사용한다.
-- [Liaison 역할](bootstrap/WIKI_LIAISON.md)과 [QA 역할](bootstrap/WIKI_QA.md)은 운영자가 연결한다.
-- 자료의 공유 범위와 원문 위치를 확인하고 완료한 변경은 [로그 규칙](system/logging.md)에 따라 기록한다.
+이 Vault는 승인된 원본을 출처가 연결된 지식 및 개인 프로젝트 기록으로 관리한다. 이곳의 개인 자료·운영 기록은 허용된 범위에서만 다룬다.
+
+- Wiki MAIN은 원본 접수와 후보 작성을 맡는다. 운영자가 작성한 코멘트와 명시적 개별 승인 이후 실제 반영을 검증한다. [승인 규칙](system/approval.md)
+- [QA](bootstrap/WIKI_QA.md)는 읽기 전용으로 독립 검증한다. [위키 연계 역할](bootstrap/WIKI_LIAISON.md)은 프로젝트 범위 안에서 원본 인계와 조회를 맡는다.
+- 첫 작업은 [프로필](whoami.md)에서 시작한다. 신규 Vault·기기는 [최초 실행](bootstrap/FIRST_RUN.md), 이어서 작업할 때는 [상태](system/state.md)와 [작업 로그](log.md)를 본다.
+
+## 주요 경로
+
+```text
+├── .agents/  · Codex 위키 스킬
+├── .claude/  · Claude Code 위키 스킬
+├── archive/  · 보존 기록
+├── bootstrap/  · 최초 실행·복원과 역할 연결
+├── llm_wiki_knowledge/  · 학습 원본·위키·프로젝트
+├── llm_wiki_project/  · 프로젝트 원본·위키·프로젝트 기록
+├── system/  · 운영 문서·도구·서식
+└── tests/  · 합성 데이터 회귀 테스트
+```
+
+- 접수는 `wiki-ingest`와 [수집 입력](system/review-inputs.md), 조회는 `wiki-query`와 [도구 목차](system/index.md)를 사용한다. 요약 → 관련 문단 → 필요한 원문 순서로 읽는다.
+- 점검은 `wiki-lint`와 [주간 검토](system/weekly-review.md)를 사용한다. 예약은 읽기 전용 제안을 생성하고 사용자 결정을 기다린다.
+- 상위 안내에 절차 전문을 반복하지 않는다. 파일을 추가·이동·삭제하면 [하위 목차](system/index.md), 상대 링크와 실제 실행 경로를 함께 검증한다.

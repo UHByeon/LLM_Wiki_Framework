@@ -1,15 +1,15 @@
-# Handoff
+# 인수인계
 
-The documented goal is a source-grounded wiki for learning and project decisions. The maintained workflows include purpose-driven intake, evidence-first retrieval, independent QA, tracked project reasoning, and recovery by verified Git revision. The current split retains the established workflows while assigning their reusable definition to the framework.
+문서에 기록된 목표는 학습과 프로젝트 의사결정에 쓰이는, 출처에 근거한 위키를 운영하는 것이다. 활용 목적에 따른 자료 접수, 원문 근거를 우선하는 검색, 독립적인 QA, 프로젝트 판단 근거 기록, 검증된 Git 리비전을 통한 복구 절차를 유지한다. 기존 업무 절차를 유지하면서 재사용 가능한 절차의 정의는 프레임워크에서 관리한다.
 
-| Existing role | Responsibility retained in template |
+| 기존 역할 | 템플릿에 유지되는 책임 |
 |---|---|
-| Wiki MAIN | Triage, accept source batches, curate and index, revise and publish. |
-| Wiki Liaison | Scoped queries, missing-evidence requests, authorized contributor intake. |
-| Wiki QA | Independent validation of sources, links, behavior, release and recovery. |
-| Contributing project MAIN | Choose approved material, retain provenance and communicate outcomes. |
-| AAPF development QA | Evaluate external skill improvements and send evidence to the AAPF owner. |
+| Wiki MAIN | 요청을 분류하고 원본 배치를 접수하며, 노트를 정리·색인하고 수정·게시한다. |
+| Wiki Liaison | 지정된 범위의 질문에 답하고 부족한 근거를 요청하며 승인된 기여자의 자료를 접수한다. |
+| Wiki QA | 출처, 링크, 동작, 릴리스, 복구를 독립적으로 검증한다. |
+| 기여 프로젝트 MAIN | 승인된 자료를 선별하고 출처를 보존하며 결과를 전달한다. |
+| AAPF 개발 QA | 외부 스킬 개선을 평가하고 AAPF 담당자에게 근거를 전달한다. |
 
-Previously verified: private Git restoration, references, FTS5, QMD Korean keyword cases, scoped structural graphs and workspace roles. A stale credential helper was resolved with explicit authenticated Git access. A Vault registered at a parent path was corrected and the exact note was opened afterward. Cases and evidence scope are summarized without copying personal transcripts.
+비공개 Git 저장소 복원, 참조, FTS5, QMD의 한국어 키워드 검색 사례, 지정 범위의 구조 그래프, 작업 공간별 역할을 검증했다. 오래된 자격 증명 도우미 문제는 명시적으로 인증한 Git 접근으로 해결했다. 상위 경로에 등록됐던 Vault를 올바른 경로에 다시 연결한 뒤 대상 노트가 열리는 것을 확인했다. 개인 대화 기록은 제외하고 사례와 증거의 범위를 요약했다.
 
-Actual source submission, Zotero and PDF workflow where no library is configured, semantic tooling, optional alerts, and deeper source evaluation remain open. Role prompts are templates available to operators. [First run](../templates/vault/bootstrap/FIRST_RUN.md) · [Requests](../templates/vault/system/cross-project-wiki.md)
+실제 원본 제출, 라이브러리가 설정되지 않은 환경의 Zotero와 PDF 작업 흐름, 의미 분석 도구, 선택적 알림, 심층 원문 검증은 후속 과제로 남아 있다. 역할 프롬프트는 운영자가 사용할 수 있는 템플릿으로 제공한다. [첫 실행](../templates/vault/bootstrap/FIRST_RUN.md) · [요청 절차](../templates/vault/system/cross-project-wiki.md)

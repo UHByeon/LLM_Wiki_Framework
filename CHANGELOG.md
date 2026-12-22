@@ -1,13 +1,23 @@
-# Changes
+# 변경 이력
+
+## 1.2.0-rc.2
+
+- 승인 근거와 게시 상태를 기록하고, 현재 승인 범위에서 검색·뷰·관계도를 제공한다.
+- 증분 접수, 로컬 대시보드, 운영 지침 측정, 예약 리스와 정적 클라우드 검사 경로를 추가한다.
+- 기존 Vault 보존과 업데이트의 합성 검증을 추가했다. 연결 서비스·클라우드 예약 등 미검증 항목은 검토판에서 추적한다.
+
+## 1.2.0-rc.1
+
+주간 검토 9개 항목, 수집 연계 입력과 증분 중복 제거, 저장 뷰 요약 추출, 사용자 분류 추천, 검색 환경 검사 및 선택적 설치를 추가했다. 자동 예약·실계정 연결·운영 지식 반영은 포함하지 않는다.
 
 ## 1.1.0
 
-- Apply AAPF 2.0.0 operating documents and preserve the reusable Wiki boundary.
-- Add tested local lifecycle adapters and read-only periodic review tooling.
-- Track host-native Hook trust and live event exercise as explicit verification gates.
+- AAPF 2.0.0 운영 문서를 적용하고 재사용 가능한 위키 산출물의 범위를 유지했다.
+- 테스트를 거친 로컬 생명주기 이벤트 어댑터와 읽기 전용 정기 검토 도구를 추가했다.
+- 호스트의 네이티브 Hook 신뢰 여부와 실제 이벤트 실행 여부를 검증 항목으로 기록했다.
 
 ## 1.0.0
 
-- Published the reusable Wiki operations, prompts, local dependency order, and source intake checks.
-- Added a blank Vault template, versioned structure contract, and create/check entry points.
-- Indexed design rationale and established a separate history for the framework.
+- 재사용 가능한 위키 운영 절차, 프롬프트, 로컬 의존성 설치 순서, 원본 접수 검증 절차를 공개했다.
+- 빈 Vault 템플릿, 버전이 명시된 구조 규격, 생성·검사 명령을 추가했다.
+- 설계 근거를 찾아볼 수 있게 정리하고 프레임워크의 변경 이력을 별도로 관리하기 시작했다.

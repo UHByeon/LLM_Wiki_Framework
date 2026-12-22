@@ -1,3 +1,3 @@
-# Review
+# 배포 검토
 
-Run [evaluation](../docs/EVALUATION.md), record the tested commit and review user-data boundaries before each publication. Coordinate developer and independent review as separately authorized.
+게시할 때마다 [평가 절차](../docs/EVALUATION.md)를 실행하고 테스트한 커밋을 기록하며 사용자 자료가 공개 범위에 들어가지 않는지 확인한다. 개발자 검토와 독립 검토는 각각 승인받은 범위에서 조율한다.
