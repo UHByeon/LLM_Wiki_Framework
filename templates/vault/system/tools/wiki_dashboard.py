@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 from getpass import getpass
 from http import HTTPStatus
 from http.cookies import SimpleCookie, CookieError
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 import secrets
 import sqlite3
 import sys
@@ -25,6 +27,7 @@ ASSETS = Path(__file__).resolve().parent / "dashboard"
 PUBLIC = {"/": ("index.html", "text/html"), "/dashboard.css": ("dashboard.css", "text/css"),
           "/dashboard.js": ("dashboard.js", "text/javascript")}
 SESSION_SECONDS = 3600
+COMMIT = re.compile(r"[0-9a-f]{40}(?:[0-9a-f]{24})?")
 
 
 def approval_action(store: Store, payload: dict) -> dict:
@@ -32,6 +35,44 @@ def approval_action(store: Store, payload: dict) -> dict:
     if any(not isinstance(payload.get(key), str) or not payload[key].strip() for key in required):
         raise ValueError("후보, 결정, 작성한 코멘트와 검토 버전이 필요합니다.")
     return store.decide(payload["id"], payload["decision"], payload["comment"], payload["revision"])
+
+
+def report_time(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).utcoffset() is not None
+    except ValueError:
+        return False
+
+
+def schedule_report_rows(report: Path | None) -> list[dict]:
+    if report is None or report.is_symlink() or not report.is_file():
+        return []
+    if report.stat().st_size > 2 * 1024 * 1024:
+        raise ValueError("Framework 예약 보고서가 크기 제한을 초과했습니다.")
+    raw = json.loads(report.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or not isinstance(raw.get("records"), list):
+        raise ValueError("Framework 예약 보고서는 records 배열을 포함해야 합니다.")
+    fields = ("schedule_type", "scheduled_at", "completed_at", "status", "execution_environment",
+              "source_commit", "result_commit")
+    rows = []
+    for row in raw["records"][:1000]:
+        if not isinstance(row, dict) or row.get("project_id") != "llm-wiki-framework":
+            continue
+        if (row.get("schedule_type") not in ("daily", "weekly", "monthly")
+                or row.get("status") not in ("completed", "failed", "running", "waiting")
+                or row.get("execution_environment") not in ("local", "github-actions")
+                or not report_time(row.get("scheduled_at"))):
+            continue
+        completed = row.get("completed_at")
+        source, result = row.get("source_commit"), row.get("result_commit")
+        if (completed is not None and not report_time(completed)
+                or not isinstance(source, str) or not COMMIT.fullmatch(source)
+                or result is not None and (not isinstance(result, str) or not COMMIT.fullmatch(result))):
+            continue
+        rows.append({key: row.get(key) for key in fields})
+    return rows
 
 
 def make_server(root: Path, port: int, operator_password: str, *, vectors: bool = False,
@@ -46,19 +87,6 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
     login_lock = threading.Lock()
     last_failure = 0.0
     search_engine = None
-
-    def schedule_rows():
-        if framework_report is None or framework_report.is_symlink() or not framework_report.is_file():
-            return []
-        if framework_report.stat().st_size > 2 * 1024 * 1024:
-            raise ValueError("Framework 예약 보고서가 크기 제한을 초과했습니다.")
-        raw = json.loads(framework_report.read_text(encoding="utf-8"))
-        fields = ("schedule_type", "scheduled_at", "completed_at", "status", "execution_environment",
-                  "source_commit", "result_commit")
-        return [{key: row.get(key) for key in fields} for row in raw.get("records", [])[:1000]
-                if isinstance(row, dict) and row.get("project_id") == "llm-wiki-framework"
-                and row.get("schedule_type") in {"daily", "weekly", "monthly"}
-                and all(isinstance(row.get(key), str) or row.get(key) is None for key in fields)]
 
     def search():
         nonlocal search_engine
@@ -145,7 +173,10 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
                 candidates = store.candidates()
                 approved = store.approved_documents()
                 observed = intake.state()
-                schedules = sorted(schedule_rows(), key=lambda row: row["scheduled_at"] or "", reverse=True)
+                try:
+                    schedules = sorted(schedule_report_rows(framework_report), key=lambda row: row["scheduled_at"], reverse=True)
+                except (ValueError, OSError):
+                    schedules = []
                 recent = sorted(approved, key=lambda row: row["updated_at"], reverse=True)[:5]
                 return {"approved": len(approved), "candidates": len(candidates),
                         "sources": len({candidate["source"] for candidate in candidates}),
@@ -196,7 +227,7 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
             if path == "/api/qa":
                 return review(root)
             if path == "/api/automation":
-                rows = sorted(schedule_rows(), key=lambda row: row["scheduled_at"] or "", reverse=True)
+                rows = sorted(schedule_report_rows(framework_report), key=lambda row: row["scheduled_at"], reverse=True)
                 return {"history": rows[:50], "status": "선택한 공개 Framework 예약 기록" if rows
                         else "이 Vault의 연결된 예약 실행 기록이 관측되지 않았습니다."}
             if path == "/api/settings":

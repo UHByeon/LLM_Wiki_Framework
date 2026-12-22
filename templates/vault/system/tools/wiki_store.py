@@ -129,6 +129,8 @@ def approved_metadata(row):
                            ("source_location", row["source"]), ("source_revision", row["source_hash"])):
         value = metadata.get(name)
         metadata[name] = value if isinstance(value, str) and value.strip() else fallback
+    if row["intake_id"] is None:
+        metadata["source_revision"] = row["source_hash"]
     confidence = metadata.get("confidence")
     metadata["confidence"] = confidence if type(confidence) in {int, float} and 0 <= confidence <= 1 else None
     metadata.update(

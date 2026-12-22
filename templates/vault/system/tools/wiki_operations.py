@@ -18,6 +18,7 @@ LINKS = re.compile(r"\[[^\]\n]+\]\(([^\s)]+)\)")
 WIKILINKS = re.compile(r"\[\[([^\]|#]+)(?:[^\]]*)\]\]")
 HEADINGS = re.compile(r"^#{1,6}\s")
 VIEW_FILTERS = frozenset(("domain", "project", "source_type", "tag", "entity", "since", "until"))
+SEOUL = timezone(timedelta(hours=9))
 
 
 def instruction_metrics(path: Path, previous: dict | None = None) -> dict:
@@ -143,12 +144,17 @@ def context_proposals(root: Path, invalid: list[dict], settings: dict):
         else:
             seen[value] = number
     decisions = settings.get("context_decisions", {})
+    if not isinstance(decisions, dict):
+        raise ValueError("이전 개선 결정은 제안 ID별 객체로 기록하세요.")
     proposals = []
+    occurrences = Counter()
     for option in options:
-        identity = hashlib.sha256(json.dumps([option[key] for key in ("file", "before", "after")],
+        signature = tuple(option[key] for key in ("file", "before", "after"))
+        occurrences[signature] += 1
+        identity = hashlib.sha256(json.dumps([*signature, occurrences[signature]],
                                              ensure_ascii=False).encode()).hexdigest()
         previous = decisions.get(identity)
-        if previous not in {"applied", "ignored"}:
+        if previous not in ("applied", "ignored"):
             proposals.append(option | {"id": identity, "previous": previous, "decision": "pending"})
     return proposals[:5]
 
@@ -231,16 +237,19 @@ def extract_summary(doc: dict) -> dict:
 
 
 def view_match(doc: dict, filters: dict) -> bool:
-    metadata = doc["metadata"]
+    metadata = doc.get("document_metadata", doc["metadata"])
+    if "since" in filters or "until" in filters:
+        updated = datetime.fromisoformat(doc["updated_at"].replace("Z", "+00:00"))
+        day = updated.astimezone(SEOUL).date().isoformat()
     for key, value in filters.items():
         if key in ("tag", "entity"):
-            if value not in metadata.get("tags" if key == "tag" else "entities", []):
+            if value not in (metadata.get("tags" if key == "tag" else "entities") or []):
                 return False
         elif key == "since":
-            if doc["updated_at"][:10] < value:
+            if day < value:
                 return False
         elif key == "until":
-            if doc["updated_at"][:10] > value:
+            if day > value:
                 return False
         elif metadata.get(key) != value:
             return False
@@ -278,7 +287,8 @@ def review(root: Path, *, now: datetime | None = None, inactive_days=30, view_th
     documents = Store(root, read_only=True).approved_documents()
     aliases = defaultdict(set)
     for doc in documents:
-        for name in (doc["title"], Path(doc["path"]).stem, *doc["metadata"].get("aliases", [])):
+        metadata = doc.get("document_metadata", doc["metadata"])
+        for name in (doc["title"], Path(doc["path"]).stem, *metadata.get("aliases", [])):
             aliases[name.casefold()].add(doc["id"])
     connected = set()
     missing_links = []

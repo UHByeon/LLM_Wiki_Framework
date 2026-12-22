@@ -11,9 +11,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "system/tools"))
 
-from wiki_dashboard import make_server
+from wiki_dashboard import make_server, schedule_report_rows
 from wiki_intake import Intake, RAW, SOURCES
-from wiki_operations import Views, classify, instruction_metrics, review
+from wiki_operations import Views, classify, instruction_metrics, review, view_match
 from wiki_store import Store
 
 
@@ -114,7 +114,8 @@ class OperationsTests(unittest.TestCase):
         self.assertEqual(review(self.root)["proposals"], [])
 
     def test_document_metadata_is_scoped_to_verified_revision(self):
-        first = self.submit_candidate(7)
+        first = self.store.submit(self.raw, "llm_wiki_knowledge/wiki/7.md", "기존 문서", "# 승인 지식",
+                                  {"aliases": None, "source_revision": "caller-claim"})
         self.store.decide(first["id"], "approve", "합성 문서", first["revision"])
         document = self.store.approved_documents()[0]
         metadata = document["document_metadata"]
@@ -123,6 +124,36 @@ class OperationsTests(unittest.TestCase):
         self.assertEqual(metadata["verification_status"], "revision-checked")
         self.assertEqual(metadata["content_hash"], document["hash"])
         self.assertEqual(len(metadata["document_id"]), 64)
+        self.assertEqual(metadata["source_revision"], first["source_hash"])
+        self.assertIsNone(document["metadata"]["aliases"])
+        self.assertIsNone(review(self.root)["score"])
+
+    def test_seoul_view_boundary_and_report_record_validation(self):
+        early_korea = {"updated_at": "2026-12-22T16:00:00+00:00", "metadata": {"tags": None}}
+        self.assertTrue(view_match(early_korea, {"since": "2026-12-23", "until": "2026-12-23"}))
+        self.assertFalse(view_match(early_korea, {"until": "2026-12-22"}))
+        self.assertFalse(view_match(early_korea, {"tag": "sample"}))
+        path = self.root / ".wiki-runtime/schedule.json"
+        row = {"project_id": "llm-wiki-framework", "schedule_type": "daily",
+               "status": "completed", "execution_environment": "local", "source_commit": "1" * 40,
+               "scheduled_at": "2026-12-23T03:00:00+09:00", "completed_at": None, "result_commit": "2" * 40,
+               "private": "합성 제외 속성"}
+        path.write_text(json.dumps({"records": [row, row | {"scheduled_at": "bad"},
+                                                 row | {"result_commit": "bad"}]}))
+        saved = schedule_report_rows(path)
+        self.assertEqual(len(saved), 1)
+        self.assertNotIn("private", saved[0])
+        path.write_text("[]")
+        with self.assertRaises(ValueError):
+            schedule_report_rows(path)
+
+    def test_same_instruction_duplicates_have_distinct_ids(self):
+        path = self.root / "AGENTS.md"
+        instruction = "- 중복된 운영 원칙은 상위 안내와 하위 목차에서 대조해 확인한다.\n"
+        path.write_text("# 운영\n" + instruction * 3)
+        reports = review(self.root)["proposals"]
+        self.assertEqual(len(reports), 2)
+        self.assertEqual(len({report["id"] for report in reports}), 2)
 
     def test_http_decision_requires_session_origin_revision_and_comment(self):
         candidate = self.submit_candidate()
