@@ -12,7 +12,7 @@
     "references": "passed",
     "starter_tests": "passed"
   },
-  "completed_at": null,
+  "completed_at": "2026-12-22T17:52:04.263262+00:00",
   "error": null,
   "execution_environment": "local",
   "expires_at": "2026-12-22T18:12:01.172314+00:00",
@@ -49,7 +49,7 @@
       "tree": 8
     }
   },
-  "next_action": "리스가 만료되거나 실행이 완료될 때까지 기다린다.",
+  "next_action": "미검사 항목을 허용된 환경에서 확인한다.",
   "project_id": "llm-wiki-framework",
   "result_commit": null,
   "run_id": "754ab49e0a4556a35df096778ea40f84",
@@ -58,7 +58,7 @@
   "source_commit": "d7eff3e93afef48b6b687dbee0e557e8e08e5ce2",
   "source_tree": "d6afc605dbf4bbde73cb1e8f8962b64772dacafe",
   "started_at": "2026-12-22T17:51:39.407032+00:00",
-  "status": "running",
+  "status": "completed",
   "task_id": "framework-static-v1",
   "unchecked_scope": [
     "device_search",
