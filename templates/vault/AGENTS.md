@@ -57,6 +57,8 @@
 │   └── wiki/  · 정제된 설명과 공통 교훈
 │       └── .gitkeep  · 빈 폴더 유지
 ├── log.md  · 시간순 작업 기록
+├── tests/  · 회귀 테스트
+│   └── test_review.py  · 승인 범위와 계산 검증
 ├── system/  · 운영 기준과 관리 도구
 │   ├── aapf-wiki-handoff.md  · 프로젝트와 위키의 인계 기준
 │   ├── coverage.md  · 지식 공백 확인과 보완
@@ -79,8 +81,12 @@
 │   │   ├── project-structure.md  · 프로젝트 구조 설명 양식
 │   │   ├── raw-batch-manifest.json  · 원본 배치 파일과 해시 명세
 │   │   └── wiki-request.md  · 지식 보완 요청 양식
+│   ├── weekly-review.md  · 9개 검사와 맥락 개선 제안
+│   ├── review-inputs.md  · 수집·뷰·분류 입력 계약
 │   ├── tools/  · 점검 도구
 │   │   ├── check-raw-intake.py  · 제출 범위와 파일 무결성 검사
+│   │   ├── search_setup.py  · 로컬 검색 환경 검사·설치
+│   │   ├── wiki_review.py  · 접수·요약·추천·점수 계산
 │   │   └── doctor.py  · 설치 환경 진단
 │   ├── vault-structure-version.txt  · 구조 규격 버전
 │   ├── wiki-release.md  · 배포와 복구 절차

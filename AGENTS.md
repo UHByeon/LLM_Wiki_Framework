@@ -96,3 +96,5 @@
     ├── test_aapf_hooks.py  · Hook 동작 검증
     └── test_framework.py  · 템플릿·구조·접수 동작 검증
 ```
+
+새 Vault의 [주간 검토](templates/vault/system/weekly-review.md), [연계 입력](templates/vault/system/review-inputs.md), [검색 환경 설치](templates/vault/system/setup.md)를 변경할 때 배포 템플릿에서 `python3 -m unittest discover -s tests`를 실행한다.
