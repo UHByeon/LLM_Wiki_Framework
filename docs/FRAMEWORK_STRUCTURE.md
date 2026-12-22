@@ -33,6 +33,9 @@ LLM_Wiki_Framework/
 │       │   └── SKILL.md
 │       └── wiki-query/
 │           └── SKILL.md
+├── .github/
+│   └── workflows/
+│       └── framework-review.yml
 ├── .ops/
 │   ├── aapf/
 │   │   ├── archive/
@@ -109,9 +112,9 @@ LLM_Wiki_Framework/
 │   │   │   ├── TASKS.md
 │   │   │   └── USAGE.md
 │   │   ├── INDEX.md
-│   │   ├── manifest.json
 │   │   ├── SOURCE_MAP.json
-│   │   └── START.md
+│   │   ├── START.md
+│   │   └── manifest.json
 │   ├── checkpoints/
 │   │   ├── .gitkeep
 │   │   └── initialization.md
@@ -129,29 +132,39 @@ LLM_Wiki_Framework/
 │   ├── reviews/
 │   │   └── .gitkeep
 │   ├── scripts/
+│   │   ├── qa_journal.py
 │   │   ├── qa_review.py
-│   │   └── vault_structure.py
+│   │   ├── scheduled_review.py
+│   │   ├── vault_structure.py
+│   │   └── vault_update.py
 │   ├── REVIEW.md
 │   └── USAGE.md
 ├── bootstrap/
 │   ├── AAPF_PROJECT_INIT.md
+│   ├── KNOWLEDGEVAULT_UPDATE.md
 │   └── README.md
 ├── docs/
 │   ├── AAPF_HOOKS.md
 │   ├── AAPF_OVERLAP.md
 │   ├── AAPF_SOURCES.md
 │   ├── ARCHITECTURE.md
+│   ├── AUTOMATION.md
 │   ├── DECISIONS.md
 │   ├── EVALUATION.md
 │   ├── FRAMEWORK_STRUCTURE.md
 │   ├── HANDOFF.md
+│   ├── MIGRATION.md
+│   ├── RELEASE_CHECKLIST.md
+│   ├── SECOND_BRAIN.md
 │   ├── SKILL_REGISTRY.md
 │   ├── SOURCES.md
-│   └── VAULT_STRUCTURE.md
+│   ├── VAULT_STRUCTURE.md
+│   └── index.md
 ├── intent/
 │   └── .gitkeep
 ├── schemas/
-│   └── vault-structure.json
+│   ├── vault-structure.json
+│   └── wiki-document.json
 ├── templates/
 │   └── vault/
 │       ├── .agents/
@@ -197,7 +210,8 @@ LLM_Wiki_Framework/
 │       │   ├── logs/
 │       │   │   └── .gitkeep
 │       │   ├── releases/
-│       │   │   └── 1.0.0.md
+│       │   │   ├── 1.0.0.md
+│       │   │   └── 1.2.0-rc.2.md
 │       │   ├── templates/
 │       │   │   ├── project-index.md
 │       │   │   ├── project-record.md
@@ -205,33 +219,61 @@ LLM_Wiki_Framework/
 │       │   │   ├── raw-batch-manifest.json
 │       │   │   └── wiki-request.md
 │       │   ├── tools/
+│       │   │   ├── dashboard/
+│       │   │   │   ├── dashboard.css
+│       │   │   │   ├── dashboard.js
+│       │   │   │   └── index.html
 │       │   │   ├── check-raw-intake.py
-│       │   │   └── doctor.py
+│       │   │   ├── doctor.py
+│       │   │   ├── search_setup.py
+│       │   │   ├── wiki_benchmark.py
+│       │   │   ├── wiki_candidate.py
+│       │   │   ├── wiki_dashboard.py
+│       │   │   ├── wiki_intake.py
+│       │   │   ├── wiki_operations.py
+│       │   │   ├── wiki_profile.py
+│       │   │   ├── wiki_review.py
+│       │   │   ├── wiki_search.py
+│       │   │   ├── wiki_sources.py
+│       │   │   └── wiki_store.py
 │       │   ├── aapf-wiki-handoff.md
+│       │   ├── approval.md
 │       │   ├── coverage.md
 │       │   ├── cross-project-wiki.md
 │       │   ├── github-sync.md
+│       │   ├── index.md
 │       │   ├── layout.md
 │       │   ├── logging.md
 │       │   ├── project-records.md
 │       │   ├── project-roles.md
 │       │   ├── projects.json
+│       │   ├── review-inputs.md
 │       │   ├── setup.md
 │       │   ├── state.md
 │       │   ├── vault-structure-version.txt
+│       │   ├── weekly-review.md
 │       │   ├── wiki-release.md
 │       │   ├── wiki-version.txt
 │       │   ├── 수집 목적 템플릿.md
 │       │   └── 자료 인제스트.md
+│       ├── tests/
+│       │   ├── test_operations.py
+│       │   ├── test_profile.py
+│       │   ├── test_review.py
+│       │   ├── test_search.py
+│       │   ├── test_sources.py
+│       │   └── test_store.py
 │       ├── .gitignore
 │       ├── AGENTS.md
 │       ├── CLAUDE.md
-│       ├── log.md
 │       ├── README.md
+│       ├── log.md
 │       └── whoami.md
 ├── tests/
 │   ├── test_aapf_hooks.py
-│   └── test_framework.py
+│   ├── test_framework.py
+│   ├── test_scheduled_review.py
+│   └── test_vault_update.py
 ├── .gitignore
 ├── AGENTS.md
 ├── ARCHITECTURE.md
@@ -245,11 +287,11 @@ LLM_Wiki_Framework/
 ├── README.md
 ├── REVIEW.md
 ├── SKILL_REGISTRY.md
-├── skills-lock.json
 ├── SOURCES.md
 ├── SPEC.md
 ├── STATE.md
 ├── TASKS.md
 ├── USAGE.md
-└── VERSION
+├── VERSION
+└── skills-lock.json
 ```

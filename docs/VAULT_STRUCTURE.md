@@ -95,7 +95,8 @@ KnowledgeVault/
 │   ├── logs/
 │   │   └── .gitkeep
 │   ├── releases/
-│   │   └── 1.0.0.md
+│   │   ├── 1.0.0.md
+│   │   └── 1.2.0-rc.2.md
 │   ├── templates/
 │   │   ├── project-index.md
 │   │   ├── project-record.md
@@ -103,28 +104,54 @@ KnowledgeVault/
 │   │   ├── raw-batch-manifest.json
 │   │   └── wiki-request.md
 │   ├── tools/
+│   │   ├── dashboard/
+│   │   │   ├── dashboard.css
+│   │   │   ├── dashboard.js
+│   │   │   └── index.html
 │   │   ├── check-raw-intake.py
-│   │   └── doctor.py
+│   │   ├── doctor.py
+│   │   ├── search_setup.py
+│   │   ├── wiki_benchmark.py
+│   │   ├── wiki_candidate.py
+│   │   ├── wiki_dashboard.py
+│   │   ├── wiki_intake.py
+│   │   ├── wiki_operations.py
+│   │   ├── wiki_profile.py
+│   │   ├── wiki_review.py
+│   │   ├── wiki_search.py
+│   │   ├── wiki_sources.py
+│   │   └── wiki_store.py
 │   ├── aapf-wiki-handoff.md
+│   ├── approval.md
 │   ├── coverage.md
 │   ├── cross-project-wiki.md
 │   ├── github-sync.md
+│   ├── index.md
 │   ├── layout.md
 │   ├── logging.md
 │   ├── project-records.md
 │   ├── project-roles.md
 │   ├── projects.json
+│   ├── review-inputs.md
 │   ├── setup.md
 │   ├── state.md
 │   ├── vault-structure-version.txt
+│   ├── weekly-review.md
 │   ├── wiki-release.md
 │   ├── wiki-version.txt
 │   ├── 수집 목적 템플릿.md
 │   └── 자료 인제스트.md
+├── tests/
+│   ├── test_operations.py
+│   ├── test_profile.py
+│   ├── test_review.py
+│   ├── test_search.py
+│   ├── test_sources.py
+│   └── test_store.py
 ├── .gitignore
 ├── AGENTS.md
 ├── CLAUDE.md
-├── log.md
 ├── README.md
+├── log.md
 └── whoami.md
 ```
