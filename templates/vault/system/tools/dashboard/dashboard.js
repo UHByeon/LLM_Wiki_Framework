@@ -19,6 +19,7 @@ const states = {
   pending: "검토 대기", held: "보류", changes_requested: "수정 요청", applying: "반영 중",
   approved: "승인", rejected: "거절", revoked: "철회", stale: "재검토 필요", superseded: "대체됨",
   running: "처리 중", retry: "재시도 대기", dead: "실패", proposed: "후보 생성", duplicate: "동일 자료",
+  completed: "완료", failed: "실패", waiting: "대기",
 };
 async function api(path, data) {
   const options = data === undefined ? {} : {
@@ -94,11 +95,14 @@ function submit(form, action) {
   });
 }
 function pretty(value) { return el("pre", JSON.stringify(value, null, 2)); }
+function clock(value) {
+  return value ? new Date(value).toLocaleString("ko-KR", {timeZone: "Asia/Seoul"}) : "미관측";
+}
 function docButton(row) { return button(row.title, () => showDocument(row.id), true); }
 async function showDocument(id) {
   const data = await api("document?id=" + encodeURIComponent(id));
   const preview = panel(data.title);
-  notice(preview, data.path + " · " + data.updated_at);
+  notice(preview, data.path + " · " + clock(data.updated_at));
   notice(preview, "출처 " + (data.metadata.source_location || data.path) + " · 버전 " + data.revision);
   preview.append(el("pre", data.content));
   content.append(preview);
@@ -109,14 +113,14 @@ async function home(root) {
   const tiles = el("div", null, "tiles");
   for (const [label, value] of [
     ["승인 문서", data.approved], ["접수 원본", data.sources], ["검토 대기", data.pending],
-    ["수집 실패", data.failed], ["건강도", data.health ?? "미확정"], ["예약", data.schedule ?? "미관측"],
+    ["수집 실패", data.failed], ["건강도", data.health ?? "미확정"], ["예약", states[data.schedule] ?? "미관측"],
   ]) {
     const tile = el("div", label, "tile");
     tile.append(el("span", value));
     tiles.append(tile);
   }
   const recent = panel("최근 변경");
-  if (data.recent.length) recent.append(table(["문서", "갱신 시각"], data.recent.map(row => [docButton(row), row.updated_at])));
+  if (data.recent.length) recent.append(table(["문서", "갱신 시각(KST)"], data.recent.map(row => [docButton(row), clock(row.updated_at)])));
   else notice(recent, "승인된 문서 변경이 없습니다.");
   root.append(tiles, recent);
 }
@@ -228,8 +232,12 @@ async function documents(root) {
     box.append(button(item.name, async () => render(await api("documents?view=" + encodeURIComponent(item.name))), true));
   }
   const form = el("form");
+  const since = textField("시작 날짜", "since");
+  const until = textField("종료 날짜", "until");
+  for (const label of [since, until]) label.querySelector("input").type = "date";
   form.append(textField("뷰 이름", "name"), textField("프로젝트", "project"), textField("분야", "domain"),
-    textField("태그", "tag"), textField("엔티티", "entity"), textField("자료 유형", "source_type"), el("button", "뷰 저장"));
+    textField("태그", "tag"), textField("엔티티", "entity"), textField("자료 유형", "source_type"),
+    since, until, el("button", "뷰 저장"));
   submit(form, async fields => {
     const name = fields.get("name");
     fields.delete("name");
@@ -355,6 +363,11 @@ async function automation(root) {
   const data = await api("automation");
   const box = panel("예약 실행 상태");
   notice(box, data.status);
+  const periods = {daily: "일간", weekly: "주간", monthly: "월간"};
+  if (data.history.length) box.append(table(["회차", "예정 시각(KST)", "실행 환경", "상태", "결과 커밋"],
+    data.history.map(run => [periods[run.schedule_type], clock(run.scheduled_at),
+      run.execution_environment === "local" ? "로컬" : run.execution_environment,
+      states[run.status] || "미확정", run.result_commit])));
   root.append(box);
 }
 async function settings(root) {
@@ -368,7 +381,25 @@ async function settings(root) {
   const labels = panel("분류 규칙 후보");
   if (data.classification_proposals.length) labels.append(pretty(data.classification_proposals));
   else notice(labels, "일관된 승인 근거를 충족한 후보가 없습니다.");
-  root.append(box, labels);
+  const profile = panel("로컬 운영자 설정");
+  const form = el("form");
+  const fields = [["지식 관리 목적", "goals"], ["프로젝트 식별자", "projects"], ["수집 범위 메모", "scope"]];
+  for (const [label, name] of fields) {
+    const field = textField(label, name, true);
+    field.querySelector("textarea").value = (data.operator.profile[name] || []).join("\n");
+    form.append(field);
+  }
+  const detail = textField("답변 선호", "detail");
+  detail.querySelector("input").value = data.operator.profile.preferences?.detail || "";
+  form.append(detail, el("button", "설정 저장"));
+  submit(form, async values => {
+    const patch = {preferences: {detail: values.get("detail")}};
+    for (const [, name] of fields) patch[name] = values.get(name).split("\n").map(line => line.trim()).filter(Boolean);
+    await api("profile", patch);
+    status.textContent = "로컬 설정을 갱신했습니다.";
+  });
+  profile.append(form);
+  root.append(box, labels, profile);
 }
 const renderers = {home, inbox, search, documents, graph, projects, collection, qa, automation, settings};
 async function navigate() {

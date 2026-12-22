@@ -117,6 +117,33 @@ def signature(info):
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
+def approved_metadata(row):
+    metadata = json.loads(row["metadata"])
+    for name in ("aliases", "tags", "entities", "related_documents", "supersedes"):
+        values = metadata.get(name, [])
+        metadata[name] = [v for v in values if isinstance(v, str)] if isinstance(values, list) else []
+    for name in ("domain", "category", "project", "user_intent"):
+        value = metadata.get(name)
+        metadata[name] = value if isinstance(value, str) else None
+    for name, fallback in (("source_id", row["source"]), ("source_type", "local"),
+                           ("source_location", row["source"]), ("source_revision", row["source_hash"])):
+        value = metadata.get(name)
+        metadata[name] = value if isinstance(value, str) and value.strip() else fallback
+    confidence = metadata.get("confidence")
+    metadata["confidence"] = confidence if type(confidence) in {int, float} and 0 <= confidence <= 1 else None
+    metadata.update(
+        document_id=sha256(row["target"].encode()).hexdigest(),
+        candidate_id=row["id"],
+        title=row["title"],
+        created_at=row["created_at"],
+        updated_at=row["updated_at"],
+        content_hash=row["proposed_hash"],
+        approval_status="approved",
+        verification_status="revision-checked",
+    )
+    return metadata
+
+
 class Store:
     def __init__(self, root: Path, *, read_only: bool = False):
         if os.name != "posix" or not all(
@@ -581,6 +608,7 @@ class Store:
                     approved.append({
                         "id": row["id"], "path": row["target"], "title": row["title"],
                         "content": row["content"].decode(), "metadata": json.loads(row["metadata"]),
+                        "document_metadata": approved_metadata(row),
                         "hash": row["proposed_hash"], "updated_at": row["updated_at"],
                         "revision": row["snapshot"],
                     })

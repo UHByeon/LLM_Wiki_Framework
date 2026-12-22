@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -91,6 +91,68 @@ def reference_problems(root: Path, relative: str) -> list[dict]:
     return out
 
 
+def review_settings(root: Path):
+    path = root / ".wiki-runtime/review-settings.json"
+    if path.is_symlink() or not path.is_file():
+        return {}
+    if path.stat().st_size > 1024 * 1024:
+        raise ValueError("점검 설정이 크기 제한을 초과했습니다.")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(record, dict):
+        raise ValueError("점검 설정은 JSON 객체여야 합니다.")
+    return record
+
+
+def missing_inputs(root: Path, settings: dict):
+    expected = settings.get("expected_inputs")
+    if not isinstance(expected, list):
+        return None
+    def identities(items):
+        if any(not isinstance(record, list) or len(record) != 3
+               or any(not isinstance(value, str) or not value for value in record) for record in items):
+            raise ValueError("예정 자료는 출처·범위·항목 ID 세 값으로 지정하세요.")
+        return {tuple(record) for record in items}
+    intended = identities(expected) - identities(settings.get("excluded_inputs", []))
+    if not intended:
+        return 0
+    db_path = root / ".wiki-runtime/intake.sqlite3"
+    if not db_path.is_file() or db_path.is_symlink():
+        return None
+    with closing(sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)) as db:
+        observed = set(db.execute("SELECT name,scope FROM source WHERE enabled AND last_success IS NOT NULL"))
+        if any(item[:2] not in observed for item in intended):
+            return None
+        received = set(db.execute("SELECT source,scope,item FROM queue"))
+    return len(intended - received)
+
+
+def context_proposals(root: Path, invalid: list[dict], settings: dict):
+    options = [{"file": item["file"], "line": item["line"], "before": item["target"], "after": None,
+                "evidence": "로컬 상대 링크가 확인되지 않았습니다.", "view": None,
+                "estimated_lines": 0, "estimated_tokens": None} for item in invalid]
+    router = root / "AGENTS.md"
+    seen = {}
+    for number, line in enumerate(router.read_text(encoding="utf-8").splitlines(), 1):
+        value = re.sub(r"\s+", " ", line.strip())
+        if len(value) < 30 or not value.startswith("-"):
+            continue
+        if value in seen:
+            options.append({"file": "AGENTS.md", "line": number, "before": line, "after": "",
+                            "evidence": f"AGENTS.md:{seen[value]}에 같은 규칙이 있습니다.", "view": None,
+                            "estimated_lines": 1, "estimated_tokens": None})
+        else:
+            seen[value] = number
+    decisions = settings.get("context_decisions", {})
+    proposals = []
+    for option in options:
+        identity = hashlib.sha256(json.dumps([option[key] for key in ("file", "before", "after")],
+                                             ensure_ascii=False).encode()).hexdigest()
+        previous = decisions.get(identity)
+        if previous not in {"applied", "ignored"}:
+            proposals.append(option | {"id": identity, "previous": previous, "decision": "pending"})
+    return proposals[:5]
+
+
 class Views:
     def __init__(self, root: Path):
         from wiki_store import Store
@@ -99,9 +161,10 @@ class Views:
         self.path = self.root / ".wiki-runtime/views.sqlite3"
         if self.path.is_symlink():
             raise ValueError("저장 뷰의 심볼릭 링크는 허용하지 않습니다.")
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS views(name TEXT PRIMARY KEY, filters TEXT NOT NULL, "
                        "versions TEXT, summary TEXT)")
+            db.execute("UPDATE views SET summary='[]' WHERE summary IS NOT NULL AND summary!='[]'")
 
     def definitions(self) -> list[dict]:
         with closing(sqlite3.connect(self.path)) as db:
@@ -114,6 +177,14 @@ class Views:
         if not isinstance(filters, dict) or not set(filters) <= VIEW_FILTERS or not all(
                 isinstance(v, str) and len(v) <= 240 for v in filters.values()):
             raise ValueError("지원되는 조회 조건을 입력하세요.")
+        filters = {key: value.strip() for key, value in filters.items() if value.strip()}
+        try:
+            bounds = {key: date.fromisoformat(filters[key]) for key in ("since", "until") if key in filters}
+        except ValueError as error:
+            raise ValueError("기간은 YYYY-MM-DD 형식을 사용하세요.") from error
+        if bounds.get("since", date.min) > bounds.get("until", date.max):
+            raise ValueError("시작 날짜는 종료 날짜보다 늦을 수 없습니다.")
+        filters.update({key: value.isoformat() for key, value in bounds.items()})
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("INSERT INTO views(name,filters) VALUES (?,?) ON CONFLICT(name) DO UPDATE "
                        "SET filters=excluded.filters,versions=NULL,summary=NULL",
@@ -138,14 +209,17 @@ class Views:
             if invalid and name:
                 db.execute("UPDATE views SET summary=NULL WHERE name=?", (name,))
             needs_refresh = cached is None or invalid or added >= threshold
+            summary = []
             if refresh or name is None:
-                cached = json.dumps([extract_summary(doc) for doc in selected[:20]], ensure_ascii=False)
+                summary = [extract_summary(doc) for doc in selected[:20]]
                 if name:
                     db.execute("UPDATE views SET versions=?,summary=? WHERE name=?",
-                               (json.dumps(versions), cached, name))
+                               (json.dumps(versions), "[]", name))
                 needs_refresh = False
+            elif not needs_refresh:
+                summary = [extract_summary(doc) for doc in selected if doc["id"] in previous][:20]
             return {"name": name, "filters": filters, "count": len(selected), "changed": added,
-                    "refresh": needs_refresh, "summary": json.loads(cached) if cached and (refresh or not invalid) else [],
+                    "refresh": needs_refresh, "summary": summary,
                     "documents": [{key: doc[key] for key in ("id", "path", "title", "updated_at", "revision")}
                                   for doc in selected]}
 
@@ -200,6 +274,7 @@ def review(root: Path, *, now: datetime | None = None, inactive_days=30, view_th
 
     root = root.resolve(strict=True)
     now = now or datetime.now(timezone.utc)
+    settings = review_settings(root)
     documents = Store(root, read_only=True).approved_documents()
     aliases = defaultdict(set)
     for doc in documents:
@@ -231,6 +306,10 @@ def review(root: Path, *, now: datetime | None = None, inactive_days=30, view_th
               "links": len(missing_links), "orphan": len(orphan), "instructions": len(invalid)}
     unchecked = {"missing": "수집 예정 목록과 커넥터 관측이 필요합니다.",
                  "conflict": "주장과 원문을 대조하는 의미 검증이 필요합니다."}
+    missing = missing_inputs(root, settings)
+    if missing is not None:
+        counts["missing"] = missing
+        unchecked.pop("missing")
     runtime = root / ".wiki-runtime"
     if (runtime / "views.sqlite3").is_file() and not (runtime / "views.sqlite3").is_symlink():
         with closing(sqlite3.connect((runtime / "views.sqlite3").as_uri() + "?mode=ro", uri=True)) as db:
@@ -256,10 +335,7 @@ def review(root: Path, *, now: datetime | None = None, inactive_days=30, view_th
             counts.pop("inactive")
     else:
         counts["inactive"] = 0
-    proposals = [{"file": item["file"], "line": item["line"], "before": item["target"], "after": None,
-                  "evidence": "로컬 상대 링크가 확인되지 않았습니다.", "view": None,
-                  "estimated_lines": 0, "estimated_tokens": None, "previous": None, "decision": "pending"}
-                 for item in invalid[:5]]
+    proposals = context_proposals(root, invalid, settings)
     return {**score({"counts": counts}), "counts": counts, "unchecked_details": unchecked,
             "not_applicable": [key for key, condition in (("views", not (runtime / "views.sqlite3").is_file()),
                                                           ("inactive", not active)) if condition],

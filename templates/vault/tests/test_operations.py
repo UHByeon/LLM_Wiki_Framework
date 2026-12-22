@@ -93,6 +93,37 @@ class OperationsTests(unittest.TestCase):
         self.assertIsNone(result["score"])
         self.assertEqual(result["counts"]["instructions"], 0)
 
+    def test_expected_inputs_and_already_resolved_context(self):
+        profile = self.root / ".wiki-runtime/review-settings.json"
+        scope = RAW[0]
+        expected = {"expected_inputs": [["local", scope, self.raw], ["local", scope, "not-arrived"]],
+                    "excluded_inputs": [["local", scope, "user-excluded"]]}
+        profile.write_text(json.dumps(expected), encoding="utf-8")
+        self.assertNotIn("missing", review(self.root)["counts"])
+        intake = Intake(self.root)
+        intake.configure("local", scope, True)
+        intake.scan("local", scope)
+        router = self.root / "AGENTS.md"
+        text = "- 반복 운영 지침이 하위 문서와 일치하는지 실제 파일을 기준으로 검토한다.\n"
+        router.write_text("# 작업 안내\n" + text + text, encoding="utf-8")
+        result = review(self.root)
+        self.assertEqual(result["counts"]["missing"], 1)
+        self.assertEqual(len(result["proposals"]), 1)
+        expected["context_decisions"] = {result["proposals"][0]["id"]: "ignored"}
+        profile.write_text(json.dumps(expected), encoding="utf-8")
+        self.assertEqual(review(self.root)["proposals"], [])
+
+    def test_document_metadata_is_scoped_to_verified_revision(self):
+        first = self.submit_candidate(7)
+        self.store.decide(first["id"], "approve", "합성 문서", first["revision"])
+        document = self.store.approved_documents()[0]
+        metadata = document["document_metadata"]
+        self.assertEqual(metadata["candidate_id"], first["id"])
+        self.assertEqual(metadata["approval_status"], "approved")
+        self.assertEqual(metadata["verification_status"], "revision-checked")
+        self.assertEqual(metadata["content_hash"], document["hash"])
+        self.assertEqual(len(metadata["document_id"]), 64)
+
     def test_http_decision_requires_session_origin_revision_and_comment(self):
         candidate = self.submit_candidate()
         server = make_server(self.root, 0, "synthetic-passphrase")

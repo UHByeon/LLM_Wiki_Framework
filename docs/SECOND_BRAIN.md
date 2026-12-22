@@ -12,6 +12,8 @@ LLM Wiki의 원본·위키·프로젝트 구조, 출처와 증거, Obsidian 및 
 | Dashboard | Vault 루트에서 `python3 system/tools/wiki_dashboard.py`를 실행하고 로컬 주소를 연다. 확장 검색 런타임을 사용하려면 해당 Python으로 실행하고 `--vectors`를 지정한다. 홈과 검토함에서 후보를 확인하고, 문서·관계도·QA 메뉴에서 실제 자료를 조회한다. |
 | 컨텍스트와 점검 | 짧은 AGENTS에서 필요한 하위 지침과 프로필을 선택하고, 뷰→문단→원문 순서로 확인한다. 반복 실행은 [예약 안내](AUTOMATION.md)를 따른다. |
 
+[Wiki 메타데이터 계약](../schemas/wiki-document.json)은 조회 응답의 `document_metadata`에 있는 ID, 출처와 리비전을 정의한다. 기존 Markdown과 후보의 입력 메타데이터를 호환 형식으로 유지한다. `revision-checked`는 현재 승인 기록과 바이트를 확인했다는 뜻이다.
+
 ## 참고 기능의 적용
 
 | 기능 | 판단 | 적용 이유 |

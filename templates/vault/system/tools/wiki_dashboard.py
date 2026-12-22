@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from wiki_intake import Intake, fingerprint, raw_file
 from wiki_operations import Views, classify, review
+from wiki_profile import read_profile, update_profile
 from wiki_store import Store
 
 
@@ -33,7 +34,8 @@ def approval_action(store: Store, payload: dict) -> dict:
     return store.decide(payload["id"], payload["decision"], payload["comment"], payload["revision"])
 
 
-def make_server(root: Path, port: int, operator_password: str, *, vectors: bool = False) -> ThreadingHTTPServer:
+def make_server(root: Path, port: int, operator_password: str, *, vectors: bool = False,
+                framework_report: Path | None = None) -> ThreadingHTTPServer:
     if len(operator_password) < 12:
         raise ValueError("운영자 암호는 12자 이상이어야 합니다.")
     root = root.resolve(strict=True)
@@ -44,6 +46,19 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
     login_lock = threading.Lock()
     last_failure = 0.0
     search_engine = None
+
+    def schedule_rows():
+        if framework_report is None or framework_report.is_symlink() or not framework_report.is_file():
+            return []
+        if framework_report.stat().st_size > 2 * 1024 * 1024:
+            raise ValueError("Framework 예약 보고서가 크기 제한을 초과했습니다.")
+        raw = json.loads(framework_report.read_text(encoding="utf-8"))
+        fields = ("schedule_type", "scheduled_at", "completed_at", "status", "execution_environment",
+                  "source_commit", "result_commit")
+        return [{key: row.get(key) for key in fields} for row in raw.get("records", [])[:1000]
+                if isinstance(row, dict) and row.get("project_id") == "llm-wiki-framework"
+                and row.get("schedule_type") in {"daily", "weekly", "monthly"}
+                and all(isinstance(row.get(key), str) or row.get(key) is None for key in fields)]
 
     def search():
         nonlocal search_engine
@@ -130,13 +145,15 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
                 candidates = store.candidates()
                 approved = store.approved_documents()
                 observed = intake.state()
+                schedules = sorted(schedule_rows(), key=lambda row: row["scheduled_at"] or "", reverse=True)
+                recent = sorted(approved, key=lambda row: row["updated_at"], reverse=True)[:5]
                 return {"approved": len(approved), "candidates": len(candidates),
                         "sources": len({candidate["source"] for candidate in candidates}),
                         "pending": sum(c["status"] in {"pending", "held", "hold", "changes_requested", "request_changes"}
                                        for c in candidates),
                         "failed": len(observed["failed"]),
-                        "recent": sorted(approved, key=lambda row: row["updated_at"], reverse=True)[:5],
-                        "health": None, "schedule": None}
+                        "recent": [{key: doc[key] for key in ("id", "path", "title", "updated_at")} for doc in recent],
+                        "health": review(root)["score"], "schedule": schedules[0]["status"] if schedules else None}
             if path == "/api/candidates":
                 return {"candidates": store.candidates()}
             if path == "/api/candidate":
@@ -154,7 +171,11 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
                 filters = {key: query[key] for key in ("project", "domain", "type", "tag") if query.get(key)}
                 return search().query(query["q"], query.get("mode", "hybrid"), filters, 20)
             if path == "/api/documents":
-                return {"definitions": views.definitions(), **views.show(query.get("view"))}
+                name = query.get("view")
+                result = views.show(name)
+                if name and result["refresh"]:
+                    result = views.show(name, refresh=True)
+                return {"definitions": views.definitions(), **result}
             if path == "/api/document":
                 document = next((doc for doc in store.approved_documents() if doc["id"] == query["id"]), None)
                 if document is None:
@@ -175,10 +196,13 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
             if path == "/api/qa":
                 return review(root)
             if path == "/api/automation":
-                return {"history": [], "status": "이 Vault의 연결된 예약 실행 기록이 관측되지 않았습니다."}
+                rows = sorted(schedule_rows(), key=lambda row: row["scheduled_at"] or "", reverse=True)
+                return {"history": rows[:50], "status": "선택한 공개 Framework 예약 기록" if rows
+                        else "이 Vault의 연결된 예약 실행 기록이 관측되지 않았습니다."}
             if path == "/api/settings":
                 return {"vault_version": (root / "system/wiki-version.txt").read_text().strip(),
-                        "vectors_requested": vectors, "classification_proposals": classify(store.approved_documents())}
+                        "vectors_requested": vectors, "classification_proposals": classify(store.approved_documents()),
+                        "operator": read_profile(root)}
             raise ValueError("지원하는 조회 경로가 아닙니다.")
 
         def do_POST(self):
@@ -229,6 +253,8 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
                     result = intake.state()
                 elif self.path == "/api/reindex":
                     result = search().rebuild()
+                elif self.path == "/api/profile":
+                    result = update_profile(root, payload)
                 else:
                     self.failure(HTTPStatus.NOT_FOUND, "지원하는 작업이 아닙니다.")
                     return
@@ -244,13 +270,15 @@ def main() -> int:
     parser.add_argument("--vault", type=Path, default=Path.cwd())
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--vectors", action="store_true")
+    parser.add_argument("--framework-report", type=Path, help="공개 Framework --history 출력 사본")
     args = parser.parse_args()
     if not sys.stdin.isatty():
         parser.error("운영자 암호 입력을 위한 대화형 터미널이 필요합니다.")
     password = getpass("대시보드 운영자 암호(12자 이상): ")
     if password != getpass("운영자 암호 확인: "):
         parser.error("운영자 암호가 일치하지 않습니다.")
-    with make_server(args.vault, args.port, password, vectors=args.vectors) as server:
+    with make_server(args.vault, args.port, password, vectors=args.vectors,
+                     framework_report=args.framework_report) as server:
         print(f"로컬 대시보드 http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()

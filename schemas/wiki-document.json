@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "현재 승인된 Wiki 문서 메타데이터",
+  "type": "object",
+  "required": [
+    "document_id", "source_id", "candidate_id", "title", "aliases", "domain",
+    "category", "tags", "project", "entities", "source_type", "source_location",
+    "source_revision", "created_at", "updated_at", "content_hash", "approval_status",
+    "verification_status", "related_documents", "supersedes", "user_intent", "confidence"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "source_id": { "type": "string" },
+    "candidate_id": { "type": "string" },
+    "title": { "type": "string" },
+    "aliases": { "$ref": "#/$defs/strings" },
+    "domain": { "type": ["string", "null"] },
+    "category": { "type": ["string", "null"] },
+    "tags": { "$ref": "#/$defs/strings" },
+    "project": { "type": ["string", "null"] },
+    "entities": { "$ref": "#/$defs/strings" },
+    "source_type": { "type": "string" },
+    "source_location": { "type": "string" },
+    "source_revision": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "approval_status": { "const": "approved" },
+    "verification_status": { "const": "revision-checked" },
+    "related_documents": { "$ref": "#/$defs/strings" },
+    "supersedes": { "$ref": "#/$defs/strings" },
+    "user_intent": { "type": ["string", "null"] },
+    "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+  },
+  "$defs": { "strings": { "type": "array", "items": { "type": "string" } } }
+}

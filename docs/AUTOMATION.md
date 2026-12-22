@@ -16,6 +16,8 @@ python3 -B .ops/scripts/scheduled_review.py --history
 python3 -B .ops/scripts/scheduled_review.py --reconcile --publish
 ```
 
+운영자가 `--history` 또는 `--history --publish` 출력을 보존하고 Vault Dashboard에 `--framework-report FILE`로 넘기면 확인한 회차와 환경, 공개 결과 커밋을 표시한다. 이 화면의 기록은 다음 실행 시각을 보장하는 호스트 목록과 구분한다.
+
 공개 결과를 공유할 때는 허용된 Framework origin과 이미 공개된 리비전을 확인한 뒤 `--publish`를 사용한다. 로컬과 클라우드는 동일 회차와 원본 커밋·트리의 실행 리스 및 완결 판정을 공유한다. 유예 시간 이후 실행 증거를 확인하고 미완료 검사를 이어서 처리한다. 공개 결과 브랜치에는 고정 형식의 검사 상태와 수치만 올린다.
 
 격리된 `release/framework-cloud-rehearsal` 브랜치의 푸시에서는 작업 브랜치의 고정 SHA로 같은 클라우드 기록 경로를 시험한다. 실제 기본 브랜치의 반복 일정과 구분해 기록한다.
