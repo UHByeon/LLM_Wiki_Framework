@@ -26,7 +26,7 @@ python3 system/tools/doctor.py
 
 ## 3. 사용할 범위 확인
 
-QMD를 쓸 때 Vault 루트에서 `qmd init`을 최초 한 번 실행하고, 현재 컬렉션 이름과 경로를 확인한다. `llm_wiki_knowledge/wiki`, `llm_wiki_project/wiki`, 읽기 권한이 있는 `llm_wiki_knowledge/project`와 `llm_wiki_project/project/<slug>` 중 필요한 Markdown을 컬렉션으로 추가한다. 여러 프로젝트를 한 컬렉션으로 설정한다면 동일한 파일을 중복 등록했는지 확인한다. `qmd collection add <path> --name <name> --mask '**/*.md'` 형식을 사용한다. `system/`과 `archive/`는 별도 요청 시 조회한다. 일반 검색에서는 미해결 질문과 원본 목록 등 운영 파일을 제외하고, 실제 색인된 파일을 확인한다. 별칭·제목·본문 검색 결과에서 파일을 열어 근거를 확인한다.
+통합 검색은 현재 승인 저장소가 반환한 문서와 버전을 적용한다. 기존 QMD 컬렉션은 이름과 경로를 먼저 확인한다. 승인 범위와 버전 검증을 적용할 수 있는 컬렉션만 사용자 조회에 연결한다. 검색 결과는 현재 Markdown의 근거와 승인 상태를 확인한 후 반환한다. 기존 Graphify 그래프에는 같은 조회 경계를 적용한다.
 
 이전 번호 폴더를 사용하던 Mac은 기존 QMD 컬렉션의 이름과 범위는 확인한 상태에서 경로를 새 폴더로 갱신한다. Graphify의 입력 경로도 새 폴더에 맞추고 필요할 때 다시 구축한다. [폴더 변경 안내](./releases/1.0.0.md)
 

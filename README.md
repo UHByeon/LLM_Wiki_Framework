@@ -10,3 +10,7 @@ LLM Wiki Framework는 사용 승인을 받은 원본을 서로 연결된 Markdow
 4. `python3 .ops/scripts/vault_structure.py check ../KnowledgeVault`를 실행해 Vault 구조를 확인한다. 이 명령은 파일을 읽기 전용으로 검사한다.
 
 `python3 -m unittest discover -s tests`를 실행해 템플릿, 스키마, 원본 접수 동작을 검증한다. [Vault 표준](docs/VAULT_STRUCTURE.md), [아키텍처](docs/ARCHITECTURE.md), [현재 버전](VERSION)을 참고한다.
+
+## 새 검토판
+
+[세컨드브레인 운영](docs/SECOND_BRAIN.md)은 증분 접수, 사용자 승인, 통합 검색, 로컬 Dashboard를 연결한다. 설치된 Vault를 옮기거나 갱신할 때는 [마이그레이션 안내](docs/MIGRATION.md)에서 기존 파일과 승인 기록의 보존 절차를 확인한다. 공개 Framework의 [예약과 클라우드 검증](docs/AUTOMATION.md) 및 [검증 범위](docs/RELEASE_CHECKLIST.md)는 별도로 확인할 수 있다.

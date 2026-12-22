@@ -23,3 +23,16 @@ Vault 루트에서 python3 system/tools/wiki_review.py 뒤에 아래 명령 하�
 - score — counts에 주간 점검의 아홉 키와 실제 건수를 전달한다. 미검사 키는 생략한다.
 
 승인 자료 공통 입력은 id, revision, approved_revision, readable, status, comment다. 두 버전이 같고 readable이 true이며 status가 approved이고 사용자 이유가 있어야 한다. 뷰에는 updated(동일 시간대 ISO 8601), summary, 필터 대상 필드를 추가한다. 미승인·거절·철회 자료는 일반 뷰, 검색, 그래프와 RAG에 전달하지 않는다. 입력 예시는 tests/test_review.py를 참조한다.
+
+## 실제 접수 큐
+
+위 JSON 함수는 이전 작업과의 호환용 계산 인터페이스다. 일반 조회와 게시 판정은 [승인 저장소](approval.md)의 기록만 사용한다. 외부 연결을 사용한 경우 선택한 범위와 페이지를 [출처 어댑터](tools/wiki_sources.py)에서 검증하고 Vault raw의 증거 파일과 대조한다. 승인 범위 변경 시 큐에서 해당 출처를 비활성화한다.
+
+```sh
+python3 system/tools/wiki_intake.py enable local llm_wiki_knowledge/raw
+python3 system/tools/wiki_intake.py scan local llm_wiki_knowledge/raw
+python3 system/tools/wiki_intake.py process --limit 20
+python3 system/tools/wiki_intake.py status
+```
+
+접수는 로컬 해시와 버전을 기록한다. 실패한 항목은 일정 시간 후 재시도되며, 반복 실패하면 실패 대기열에 남는다. PDF에서는 승인된 페이지 범위와 원본 파일을 대조한다. 실제 서비스 연결 성공은 접수 데이터가 있다는 이유로 확정하지 않는다.
