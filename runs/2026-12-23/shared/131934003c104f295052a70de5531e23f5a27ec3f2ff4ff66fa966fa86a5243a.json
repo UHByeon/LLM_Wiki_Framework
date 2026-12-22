@@ -1,14 +1,55 @@
 {
   "attempt": 1,
-  "checked_scope": [],
-  "checks": {},
-  "completed_at": null,
+  "checked_scope": [
+    "framework_tests",
+    "instructions",
+    "references",
+    "starter_tests"
+  ],
+  "checks": {
+    "framework_tests": "passed",
+    "instructions": "passed",
+    "references": "passed",
+    "starter_tests": "passed"
+  },
+  "completed_at": "2026-12-22T18:07:22.127951+00:00",
   "error": null,
   "execution_environment": "local",
-  "expires_at": "2026-12-22T18:26:58.602586+00:00",
-  "heartbeat_at": "2026-12-22T18:06:58.602586+00:00",
-  "instruction_metrics": {},
-  "next_action": "리스가 만료되거나 실행이 완료될 때까지 기다린다.",
+  "expires_at": "2026-12-22T18:27:19.380339+00:00",
+  "heartbeat_at": "2026-12-22T18:07:19.380339+00:00",
+  "instruction_metrics": {
+    "framework": {
+      "blank": 5,
+      "bytes": 2067,
+      "detail": 1,
+      "duplicate": 0,
+      "examples": 2,
+      "headings": 2,
+      "instructions": 1,
+      "lines": 26,
+      "navigation_fraction": 0.789,
+      "recommendation": "현재 구조 유지 권장",
+      "references": 6,
+      "tokens": null,
+      "tree": 9
+    },
+    "vault_template": {
+      "blank": 5,
+      "bytes": 1885,
+      "detail": 1,
+      "duplicate": 0,
+      "examples": 2,
+      "headings": 2,
+      "instructions": 0,
+      "lines": 24,
+      "navigation_fraction": 0.824,
+      "recommendation": "현재 구조 유지 권장",
+      "references": 6,
+      "tokens": null,
+      "tree": 8
+    }
+  },
+  "next_action": "미검사 항목을 허용된 환경에서 확인한다.",
   "project_id": "llm-wiki-framework",
   "result_commit": null,
   "run_id": "12f1a9da7455b000ec564a2bfa39538f",
@@ -17,17 +58,13 @@
   "source_commit": "f3a30db2ae7b1f17963d9b5812b84364ff72701f",
   "source_tree": "50248abbcf94cb6c07e1495354da00f13e5a62ad",
   "started_at": "2026-12-22T18:06:58.602586+00:00",
-  "status": "running",
+  "status": "completed",
   "task_id": "framework-static-v1",
   "unchecked_scope": [
     "device_search",
-    "framework_tests",
-    "instructions",
     "live_connectors",
     "native_automation",
     "private_vault",
-    "references",
-    "semantic_review",
-    "starter_tests"
+    "semantic_review"
   ]
 }
