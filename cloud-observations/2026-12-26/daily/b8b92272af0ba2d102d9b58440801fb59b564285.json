@@ -1,0 +1,22 @@
+{
+  "schedule_type": "daily",
+  "execution_environment": "chatgpt-cloud",
+  "scheduled_at": "2026-12-26T03:00:00+09:00",
+  "completed_at": "2026-12-25T19:21:16+00:00",
+  "source_commit": "b8b92272af0ba2d102d9b58440801fb59b564285",
+  "source_tree": "a977c4502b9ee09f76cfede7795e1921d5715730",
+  "status": "completed",
+  "checked_scope": {
+    "references": "passed",
+    "instructions": "passed",
+    "framework_tests": "passed",
+    "starter_tests": "passed"
+  },
+  "unchecked_scope": [
+    "device_search",
+    "live_connectors",
+    "native_automation",
+    "private_vault",
+    "semantic_review"
+  ]
+}
