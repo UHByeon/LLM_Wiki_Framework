@@ -1,18 +1,20 @@
 {
   "attempt": 1,
   "checked_scope": [
+    "framework_tests",
     "instructions",
     "references"
   ],
   "checks": {
+    "framework_tests": "passed",
     "instructions": "passed",
     "references": "passed"
   },
   "completed_at": null,
   "error": null,
   "execution_environment": "local",
-  "expires_at": "2026-12-25T03:02:11.459138+00:00",
-  "heartbeat_at": "2026-12-25T02:42:11.459138+00:00",
+  "expires_at": "2026-12-25T03:03:50.698100+00:00",
+  "heartbeat_at": "2026-12-25T02:43:50.698100+00:00",
   "instruction_metrics": {
     "framework": {
       "blank": 5,
@@ -58,7 +60,6 @@
   "task_id": "framework-static-v1",
   "unchecked_scope": [
     "device_search",
-    "framework_tests",
     "live_connectors",
     "native_automation",
     "private_vault",
