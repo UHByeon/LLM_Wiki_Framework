@@ -310,7 +310,7 @@ class Store:
             db.row_factory = sqlite3.Row
             try:
                 row = db.execute(
-                    """SELECT q.source,q.scope,q.item,q.version FROM queue q
+                    """SELECT q.source,q.scope,q.item,q.version,q.attributes FROM queue q
                        JOIN source s ON q.source=s.name AND q.scope=s.scope
                        WHERE q.id=? AND q.path=? AND q.hash=? AND s.enabled=1
                          AND q.status IN ('running', 'proposed')
@@ -324,6 +324,12 @@ class Store:
             raise StoreError("수집 범위와 원본 버전을 확인할 수 없습니다.") from error
         if row is None:
             raise StoreError("현재 허용된 수집 범위의 원본 버전이 아닙니다.")
+        from wiki_intake import check_scope
+        try:
+            check_scope(row["source"], row["scope"], relative, row["item"], row["version"],
+                        source_hash, json.loads(row["attributes"]))
+        except ValueError as error:
+            raise StoreError("수집 범위 또는 검증 기록이 유효하지 않습니다.") from error
         return row
 
     def _submit(self, source, target, title, content, metadata, intake_id):

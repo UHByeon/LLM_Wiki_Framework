@@ -2,12 +2,14 @@ from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import runpy
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 
 TOOLS = Path(__file__).resolve().parents[1] / "system/tools"
+sys.path.insert(0, str(TOOLS))
 ops = runpy.run_path(str(TOOLS / "wiki_store.py"))
 Store = ops["Store"]
 StoreError = ops["StoreError"]

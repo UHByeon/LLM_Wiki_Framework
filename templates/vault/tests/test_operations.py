@@ -66,6 +66,63 @@ class OperationsTests(unittest.TestCase):
         intake.configure("local", scope, False)
         self.assertFalse(self.store.approved_documents())
 
+    def test_project_scan_routes_to_project_and_reverted_bytes_are_reprocessed(self):
+        intake = Intake(self.root)
+        raw = RAW[1] + "/fixture.md"
+        path = self.root / raw
+        path.write_text("# A", encoding="utf-8")
+        intake.configure("local", RAW[1], True)
+        for content in ("# A", "# B", "# A"):
+            path.write_text(content, encoding="utf-8")
+            self.assertEqual(intake.scan("local", RAW[1]), 1)
+            self.assertEqual(intake.process()["proposed"], 1)
+            rows = [c for c in self.store.candidates() if c["status"] == "pending"]
+            self.assertEqual(len(rows), 1)
+            candidate = rows[0]
+            self.assertTrue(candidate["target"].startswith("llm_wiki_project/wiki/"))
+            self.store.decide(candidate["id"], "approve", "revision confirmed", candidate["revision"])
+            approved = self.store.approved_documents()
+            self.assertEqual(len(approved), 1)
+            self.assertEqual(approved[0]["content"], content)
+        self.assertEqual(intake.scan("local", RAW[1]), 0)
+
+    def test_identical_new_revision_reopens_review_and_uses_same_wiki_path(self):
+        intake = Intake(self.root)
+        intake.configure("drive", "fixture", True)
+        item = dict(id="1", revision="1", path=self.raw)
+        self.assertEqual(intake.receive("drive", "fixture", [item], None, "1", complete=True), 1)
+        self.assertEqual(intake.process()["proposed"], 1)
+        candidate = self.store.candidates()[0]
+        self.store.decide(candidate["id"], "approve", "revision confirmed", candidate["revision"])
+        self.assertEqual(intake.receive("drive", "fixture", [item | {"revision": "2"}], "1", "2", complete=True), 1)
+        self.assertFalse(self.store.approved_documents())
+        self.assertEqual(intake.process()["proposed"], 1)
+        updated = [c for c in self.store.candidates() if c["status"] == "pending"][0]
+        self.assertEqual(updated["target"], candidate["target"])
+        self.store.decide(updated["id"], "approve", "revision confirmed", updated["revision"])
+        self.assertEqual(len(self.store.approved_documents()), 1)
+
+    def test_rc_queue_migration_preserves_queue_ids_and_approved_records(self):
+        from wiki_intake import QUEUE_SCHEMA
+        intake = Intake(self.root)
+        intake.configure("local", RAW[0], True)
+        intake.scan("local", RAW[0])
+        intake.process()
+        candidate = self.store.candidates()[0]
+        self.store.decide(candidate["id"], "approve", "revision confirmed", candidate["revision"])
+        with sqlite3.connect(intake.db_path) as db:
+            db.execute("ALTER TABLE queue RENAME TO queue_new")
+            db.execute(QUEUE_SCHEMA.replace("error TEXT, candidate TEXT", "error TEXT, candidate TEXT, "
+                                            "UNIQUE(source, scope, item, version, hash)"))
+            db.execute("INSERT INTO queue SELECT * FROM queue_new")
+            original = db.execute("SELECT id, candidate FROM queue").fetchone()
+            db.execute("DROP TABLE queue_new")
+        migrated = Intake(self.root)
+        with sqlite3.connect(migrated.db_path) as db:
+            self.assertEqual(db.execute("SELECT id, candidate FROM queue").fetchone(), original)
+            self.assertFalse(any(row[3] == "u" for row in db.execute("PRAGMA index_list(queue)")))
+        self.assertEqual(len(self.store.approved_documents()), 1)
+
     def test_saved_views_invalidate_and_patterns_require_distinct_approvals(self):
         views = Views(self.root)
         views.save("연구", {})

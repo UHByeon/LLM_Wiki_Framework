@@ -5,6 +5,7 @@ import argparse
 import fnmatch
 import json
 from pathlib import Path, PurePosixPath
+import runpy
 import shutil
 import subprocess
 import sys
@@ -60,7 +61,18 @@ def validate(vault: Path, schema: dict) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    if len(sys.argv) == 1 or sys.argv[1] in ("setup", "paths"):
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        doctor = runpy.run_path(str(TEMPLATE / "system/tools/doctor.py"))
+        return doctor["configure_paths"](
+            sys.argv[1:] or ["setup"], framework=ROOT,
+            check=lambda path: validate(path, schema),
+        )
+
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="setup: 기기별 두 경로 연결 (기본값), paths: 저장된 경로 검사",
+    )
     parser.add_argument("action", choices=["create", "check"])
     parser.add_argument("path", type=Path)
     args = parser.parse_args()

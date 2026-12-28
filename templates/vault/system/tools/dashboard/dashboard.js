@@ -144,6 +144,8 @@ function renderCandidate(candidate, detail) {
   notice(box, "AI 추천 이유 " + (candidate.metadata.recommendation || "기록 없음"));
   if (candidate.metadata.user_intent) notice(box, "활용처 " + candidate.metadata.user_intent);
   if (candidate.metadata.related_documents?.length) notice(box, "관련 문서 " + candidate.metadata.related_documents.join(", "));
+  if (candidate.metadata.extraction_limit === "pdf-page-preview") notice(box, "PDF 페이지 범위 텍스트 미리보기 — 전체 원본 변환이 아닙니다.");
+  if (candidate.metadata.draft_truncated) notice(box, "24,000자 제한: 변경안은 원본 전체가 아닙니다.");
   if (candidate.metadata.duplicate_candidates?.length) notice(box, "중복 후보 " + candidate.metadata.duplicate_candidates.join(", "));
   const compares = el("div", null, "compare");
   for (const [title, body] of [

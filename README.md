@@ -5,11 +5,11 @@ LLM Wiki Framework는 사용 승인을 받은 원본을 서로 연결된 Markdow
 ## 시작하기
 
 1. 이 저장소를 복제하거나 내려받고 Python 3.10 이상을 사용한다.
-2. `python3 .ops/scripts/vault_structure.py create ../KnowledgeVault`를 실행한다. 생성 경로는 아직 존재하지 않는 곳으로 지정한다.
-3. Obsidian에서 새 폴더를 열고 [Vault 최초 실행 안내](templates/vault/bootstrap/FIRST_RUN.md)를 따른다. 의존성 확인과 기존 Vault 연결은 [초기 구성 안내](bootstrap/README.md)를 참고한다.
+2. `python3 .ops/scripts/vault_structure.py setup`을 실행한다. 기기별 RawStore와 KnowledgeVault의 루트를 입력한다. 기존 Vault는 검사하고 그대로 사용하며, 새 폴더 생성은 확인 후 진행한다.
+3. Obsidian에서 선택한 KnowledgeVault를 열고 [Vault 최초 실행 안내](templates/vault/bootstrap/FIRST_RUN.md)를 따른다. 의존성 확인과 기존 Vault 연결은 [초기 구성 안내](bootstrap/README.md)를 참고한다.
 4. `python3 .ops/scripts/vault_structure.py check ../KnowledgeVault`를 실행해 Vault 구조를 확인한다. 이 명령은 파일을 읽기 전용으로 검사한다.
 
-`python3 -m unittest discover -s tests`를 실행해 템플릿, 스키마, 원본 접수 동작을 검증한다. [Vault 표준](docs/VAULT_STRUCTURE.md), [아키텍처](docs/ARCHITECTURE.md), [현재 버전](VERSION)을 참고한다.
+`python3 -m unittest discover -s tests`, `python3 -m unittest discover -s templates/vault/tests`, `python3 -m unittest discover -s examples/wiki-review`로 템플릿, 기기별 경로, 지식 처리, 기존 원본 접수 및 예제를 검증한다. [Vault 표준](docs/VAULT_STRUCTURE.md), [아키텍처](docs/ARCHITECTURE.md), [현재 버전](VERSION)을 참고한다.
 
 ## 새 검토판
 

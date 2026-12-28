@@ -294,7 +294,7 @@ def receive_export(intake, source, expected_scope, export):
         if row["id"] in normalized and normalized[row["id"]] != row:
             raise ValueError("같은 항목에 서로 다른 버전 또는 미러 경로가 있습니다.")
         normalized[row["id"]] = row
-    received = intake.receive(source, key, list(normalized.values()), previous, cursor, complete=True)
+    received = intake.receive(source, key, list(normalized.values()), previous, cursor, complete=True, validated_export=True)
     return {
         "received": received,
         "complete": True,

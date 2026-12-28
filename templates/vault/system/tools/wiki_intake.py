@@ -24,13 +24,14 @@ CREATE TABLE IF NOT EXISTS source (
   item_limit INTEGER NOT NULL, cursor TEXT, last_success INTEGER,
   PRIMARY KEY(name, scope)
 );
+"""
+QUEUE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS queue (
   id INTEGER PRIMARY KEY, source TEXT NOT NULL, scope TEXT NOT NULL,
   item TEXT NOT NULL, version TEXT NOT NULL, path TEXT NOT NULL, hash TEXT NOT NULL,
   attributes TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
   attempts INTEGER NOT NULL DEFAULT 0, available INTEGER NOT NULL DEFAULT 0,
-  lease TEXT, expires INTEGER, error TEXT, candidate TEXT,
-  UNIQUE(source, scope, item, version, hash)
+  lease TEXT, expires INTEGER, error TEXT, candidate TEXT
 );
 """
 
@@ -57,6 +58,39 @@ def fingerprint(path: Path) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def check_scope(name, scope, relative, item, version, data_hash, attributes):
+    """Verify structured scope and on-disk boundary again at receipt and approval."""
+    path = PurePosixPath(relative)
+    if scope.lstrip().startswith("{"):
+        from wiki_sources import normalize_scope
+        approved = normalize_scope(name, json.loads(scope))
+        base = PurePosixPath(approved["mirror_root"])
+        if attributes.get("_validated_export") is not True:
+            raise ValueError("구조화된 범위는 출처 어댑터에서 검증해야 합니다.")
+        if name == "pdf":
+            start, end = attributes.get("page_start"), attributes.get("page_end")
+            if (type(start) is not int or type(end) is not int
+                    or not approved["page_start"] <= start <= end <= approved["page_end"]
+                    or end - start >= 100 or item != f'{approved["document_id"]}:{start}-{end}'
+                    or version != data_hash):
+                raise ValueError("승인된 PDF 페이지 범위 또는 버전을 벗어났습니다.")
+        elif name == "local" and (item != relative or version != data_hash):
+            raise ValueError("로컬 원본 경로 또는 해시가 일치하지 않습니다.")
+    elif name in {"local", "pdf"} and any(PurePosixPath(scope).is_relative_to(raw) for raw in RAW):
+        base = PurePosixPath(scope)
+        if str(base) != scope or ".." in base.parts:
+            raise ValueError("정규화된 raw 디렉터리를 지정하세요.")
+    else:
+        # Historical opaque scopes are trusted in-process imports, not provider validation.
+        return
+    if path == base or not path.is_relative_to(base):
+        raise ValueError("승인된 raw 디렉터리 범위를 벗어났습니다.")
+    if name == "pdf" and path.suffix.lower() != ".pdf":
+        raise ValueError("PDF 원본만 허용합니다.")
+    if name == "local" and path.suffix.lower() not in {".md", ".txt"}:
+        raise ValueError("로컬 텍스트 원본만 허용합니다.")
+
+
 class Intake:
     def __init__(self, root: Path):
         self.root = root.resolve(strict=True)
@@ -69,7 +103,16 @@ class Intake:
             raise ValueError("로컬 운영 경로의 심볼릭 링크는 허용하지 않습니다.")
         runtime.mkdir(mode=0o700, exist_ok=True)
         with closing(self.connect()) as db:
-            db.executescript(SCHEMA)
+            db.executescript(SCHEMA + QUEUE_SCHEMA)
+            # Migrate the RC queue without changing IDs referenced by approval records.
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                if any(index["origin"] == "u" for index in db.execute("PRAGMA index_list(queue)")):
+                    db.execute("ALTER TABLE queue RENAME TO queue_previous")
+                    db.execute(QUEUE_SCHEMA)
+                    db.execute("INSERT INTO queue SELECT * FROM queue_previous")
+                    db.execute("DROP TABLE queue_previous")
+                db.execute("CREATE INDEX IF NOT EXISTS queue_identity_latest ON queue(source,scope,item,id)")
 
     def connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.db_path, timeout=15)
@@ -95,12 +138,15 @@ class Intake:
             )
 
     def receive(self, name: str, scope: str, items: list[dict], previous: str | None, cursor: str | None,
-                *, complete: bool) -> int:
+                *, complete: bool, validated_export: bool = False) -> int:
         if not isinstance(items, list) or len(items) > 1000:
             raise ValueError("수집 페이지는 최대 1000개 항목입니다.")
         if any(value is not None and (not isinstance(value, str) or len(value) > 1024)
                for value in (previous, cursor)):
             raise ValueError("페이지 커서 형식이 잘못됐습니다.")
+        structured = scope.lstrip().startswith("{")
+        if structured and not validated_export:
+            raise ValueError("구조화된 범위는 wiki_sources.py로 접수하세요.")
         staged = []
         for entry in items:
             item, version, relative = (entry[k] for k in ("id", "revision", "path"))
@@ -120,6 +166,9 @@ class Intake:
                         or not 1 <= start <= end <= 10000 or end - start >= 100):
                     raise ValueError("허용된 PDF 페이지 범위를 확인하세요.")
                 fields.update(page_start=start, page_end=end)
+            if structured:
+                fields["_validated_export"] = True
+            check_scope(name, scope, relative, item, version, data_hash, fields)
             staged.append((name, scope, item, version, relative, data_hash, json.dumps(fields)))
         with self.transaction() as db:
             state = db.execute("SELECT * FROM source WHERE name=? AND scope=?", (name, scope)).fetchone()
@@ -131,10 +180,15 @@ class Intake:
                 raise ValueError("완료되지 않은 페이지에는 진행한 다음 커서가 필요합니다.")
             before = db.total_changes
             for row in staged:
-                previous_bytes = db.execute("SELECT 1 FROM queue WHERE source=? AND scope=? AND item=? AND hash=?",
-                                            (*row[:3], row[5])).fetchone()
-                db.execute("INSERT OR IGNORE INTO queue(source,scope,item,version,path,hash,attributes,status) "
-                           "VALUES (?,?,?,?,?,?,?,?)", (*row, "duplicate" if previous_bytes else "pending"))
+                latest = db.execute(
+                    "SELECT version,path,hash,attributes FROM queue WHERE source=? AND scope=? AND item=? "
+                    "ORDER BY id DESC LIMIT 1", row[:3]).fetchone()
+                same_evidence = (latest is not None and (latest["path"], latest["hash"],
+                                 json.loads(latest["attributes"])) == (row[4], row[5], json.loads(row[6])))
+                if same_evidence and latest["version"] == row[3]:
+                    continue
+                db.execute("INSERT INTO queue(source,scope,item,version,path,hash,attributes,status) "
+                           "VALUES (?,?,?,?,?,?,?,?)", (*row, "duplicate" if same_evidence else "pending"))
             inserted = db.total_changes - before
             db.execute("UPDATE source SET cursor=?, last_success=CASE WHEN ? THEN ? ELSE last_success END "
                        "WHERE name=? AND scope=?", (cursor, complete, int(time.time()), name, scope))
@@ -155,8 +209,8 @@ class Intake:
             state = db.execute("SELECT * FROM source WHERE name=? AND scope=?", (name, scope)).fetchone()
             if state is None or not state["enabled"]:
                 raise ValueError("운영자가 출처 범위를 먼저 활성화해야 합니다.")
-            known = {(row[0], row[1]) for row in db.execute(
-                "SELECT item,hash FROM queue WHERE source=? AND scope=?", (name, scope))}
+            known = {row[0]: row[1] for row in db.execute(
+                "SELECT item,hash FROM queue WHERE source=? AND scope=? ORDER BY id", (name, scope))}
         items = []
         suffixes = {".pdf"} if name == "pdf" else {".md", ".txt"}
         for path in sorted(folder.rglob("*")):
@@ -164,7 +218,7 @@ class Intake:
                 continue
             relative = path.relative_to(self.root).as_posix()
             current = fingerprint(raw_file(self.root, relative))
-            if (relative, current) not in known:
+            if known.get(relative) != current:
                 items.append(dict(id=relative, revision=current, path=relative))
             if len(items) == state["item_limit"]:
                 break
@@ -177,9 +231,14 @@ class Intake:
         with self.transaction() as db:
             db.execute("UPDATE queue SET status=CASE WHEN attempts>=3 THEN 'dead' ELSE 'retry' END,"
                        "lease=NULL,expires=NULL,error='처리 시간 만료' WHERE status='running' AND expires<=?", (now,))
+            db.execute("UPDATE queue AS q SET status='superseded' WHERE status IN ('pending','retry','duplicate') "
+                       "AND EXISTS (SELECT 1 FROM queue newer WHERE newer.source=q.source "
+                       "AND newer.scope=q.scope AND newer.item=q.item AND newer.id>q.id)")
             row = db.execute(
                 "SELECT q.* FROM queue q JOIN source s ON s.name=q.source AND s.scope=q.scope "
-                "WHERE s.enabled AND q.status IN ('pending','retry') AND q.available<=? ORDER BY q.id LIMIT 1", (now,),
+                "WHERE s.enabled AND q.status IN ('pending','retry','duplicate') AND q.available<=? "
+                "AND NOT EXISTS (SELECT 1 FROM queue newer WHERE newer.source=q.source "
+                "AND newer.scope=q.scope AND newer.item=q.item AND newer.id>q.id) ORDER BY q.id LIMIT 1", (now,),
             ).fetchone()
             if row is None:
                 return None
@@ -215,6 +274,9 @@ class Intake:
         if fingerprint(path) != row["hash"]:
             raise ValueError("원본이 변경됐습니다. 새 버전을 접수하세요.")
         attributes = json.loads(row["attributes"])
+        check_scope(row["source"], row["scope"], row["path"], row["item"], row["version"],
+                    row["hash"], attributes)
+        attributes.pop("_validated_export", None)
         if path.suffix.lower() == ".pdf":
             start, end = attributes.get("page_start", 1), attributes.get("page_end", 10)
             tool = shutil.which("pdftotext")
@@ -231,7 +293,7 @@ class Intake:
                     reader = PdfReader(stream)
                     if reader.is_encrypted:
                         raise ValueError("암호화된 PDF는 운영자가 읽기 권한을 먼저 확인해야 합니다.")
-                    content = "\n".join(page.extract_text() for page in reader.pages[start - 1:end])[:24000]
+                    content = "\n".join(page.extract_text() for page in reader.pages[start - 1:end])
         else:
             content = path.read_text(encoding="utf-8")
         title = next((line[2:].strip() for line in content.splitlines() if line.startswith("# ")), path.stem)
@@ -241,11 +303,14 @@ class Intake:
         prior = store.approved_documents()
         duplicate = [doc["id"] for doc in prior if doc["content"].strip() == content.strip()]
         related = [doc["id"] for doc in prior if set(entities) & set(doc["metadata"].get("entities", []))][:10]
-        metadata = attributes | dict(source_id=row["item"], source_revision=row["version"], source_type=row["source"],
+        metadata = attributes | dict(extraction_limit=("pdf-page-preview" if path.suffix.lower() == ".pdf" else "text"),
+                                     draft_truncated=len(content) > 24000,
+                                     source_id=row["item"], source_revision=row["version"], source_type=row["source"],
                                      tags=tags, entities=entities, related_documents=related,
                                      duplicate_candidates=duplicate,
                                      recommendation="원본 제목, 태그, 위키 링크와 기존 승인 지식을 대조했습니다.")
-        preset = "llm_wiki_project" if attributes.get("project") else "llm_wiki_knowledge"
+        preset = ("llm_wiki_project" if (attributes.get("project")
+                  or PurePosixPath(row["path"]).is_relative_to(RAW[1])) else "llm_wiki_knowledge")
         name = hashlib.sha256((row["source"] + "\0" + row["item"]).encode()).hexdigest()[:16]
         target = f"{preset}/wiki/{name}.md"
         draft = content[:24000]
@@ -307,6 +372,9 @@ def main() -> int:
         elif args.action == "scan":
             result = {"received": intake.scan(args.source, args.scope)}
         elif args.action == "receive":
+            if (args.source not in {"local", "pdf"}
+                    or not any(PurePosixPath(args.scope).is_relative_to(raw) for raw in RAW)):
+                raise ValueError("출처 어댑터 wiki_sources.py 또는 로컬 raw 경로를 사용하세요.")
             page = json.load(sys.stdin)
             if type(page.get("complete")) is not bool:
                 raise ValueError("페이지 완료 여부를 명시하세요.")

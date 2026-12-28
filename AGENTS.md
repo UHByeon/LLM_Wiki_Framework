@@ -15,11 +15,13 @@ LLM Wiki Framework는 재사용 가능한 위키 운영 규칙과 Vault 템플�
 ├── .ops/  · AAPF, 예약, Hook과 복구
 ├── bootstrap/  · 초기 설치와 업그레이드 인수인계
 ├── docs/  · 공통 설계·운영 목차
+├── examples/wiki-review/  · 독립 실행 예제
 ├── schemas/  · Vault 구조 계약
 ├── templates/vault/  · 신규 Vault와 지식 처리 도구
 └── tests/  · Framework 회귀 테스트
 ```
 
+- Wiki 설치·복원 시 신규 기기·복제 위치의 RawStore와 KnowledgeVault 경로를 둘 다 사용자에게 묻는다. 코드 검토·테스트에서는 설치를 시작하지 않는다.
 - 설치·복원은 [README](README.md)와 [초기 설정](bootstrap/README.md), 업데이트는 [마이그레이션 안내](docs/MIGRATION.md)를 본다.
 - 기능 구현은 [설계와 운영 목차](docs/index.md), 위키 작업은 [Vault 진입점](templates/vault/AGENTS.md)과 `wiki-ingest`·`wiki-query`·`wiki-lint`를 본다.
 - 검증과 예약은 [평가](EVALUATION.md), [검토](REVIEW.md), [자동화](docs/AUTOMATION.md)를 본다. 중단·재개는 [인수인계](HANDOFF.md)와 [Hook·복구](docs/AAPF_HOOKS.md)를 확인한다.

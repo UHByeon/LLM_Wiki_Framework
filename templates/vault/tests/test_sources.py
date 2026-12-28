@@ -194,6 +194,37 @@ class SourceAdapterTests(unittest.TestCase):
                     receive_export(self.intake, name, scope, export(scope, [item]))
                 self.assertIsNone(self.state(name, scope)["cursor"])
 
+    def test_direct_receive_cannot_bypass_structured_or_plain_scope(self):
+        for name in ("pdf", "local", "drive"):
+            with self.subTest(source=name):
+                scope, item, stable, revision = self.setup_fixture(name)
+                unsafe = dict(id=stable, revision=revision, path=item["path"])
+                if name == "pdf":
+                    unsafe.update(id="demo-pdf:1-1", page_start=1, page_end=1)
+                with self.assertRaises(ValueError):
+                    self.intake.receive(name, scope_key(name, scope), [unsafe], None, "bypass", complete=True)
+                self.assertIsNone(self.state(name, scope)["cursor"])
+                self.assertEqual(receive_export(self.intake, name, scope, export(scope, [item]))["received"], 1)
+        base, _ = self.mirror("allowed")
+        _, outside = self.mirror("outside")
+        self.intake.configure("local", base, True)
+        with self.assertRaises(ValueError):
+            self.intake.receive("local", base, [dict(id=outside, revision=HASH, path=outside)],
+                                None, "bypass", complete=True)
+
+    def test_unverified_legacy_structured_row_cannot_be_proposed(self):
+        from wiki_store import Store, StoreError
+        scope, item, _, _ = self.setup_fixture("local")
+        receive_export(self.intake, "local", scope, export(scope, [item]))
+        with self.intake.transaction() as db:
+            db.execute("UPDATE queue SET attributes='{}'")
+        row = self.intake.claim()
+        with self.assertRaises(ValueError):
+            self.intake.propose(row)
+        with self.assertRaises(StoreError):
+            Store(self.root).submit(item["path"], "llm_wiki_knowledge/wiki/test.md",
+                                    "title", "draft", intake_id=row["id"])
+
     def test_cli_accepts_json_and_rejects_duplicate_keys(self):
         scope, item, _, _ = self.setup_fixture("notion")
         args = [sys.executable, "-B", str(TOOLS / "wiki_sources.py"), "--vault", str(self.root),
