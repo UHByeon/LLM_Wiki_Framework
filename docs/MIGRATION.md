@@ -1,0 +1,10 @@
+# Framework 업데이트와 Vault 복구
+
+1. 현재 Framework와 Vault 버전·체크아웃 경로를 확인한다. Vault MAIN은 자기 저장소의 커밋, 미커밋 파일과 로컬 운영 DB의 보존본을 비공개로 남긴다.
+2. Framework에서 `python3 .ops/scripts/vault_structure.py check VAULT`를 실행한다. 기기별 기존 설정과 원본 위치를 확인한다.
+3. 로컬 릴리스 체크아웃에서 `python3 .ops/scripts/vault_update.py VAULT --from-ref REF`로 변경 대상을 검토한다. `REF`는 실제 적용한 Framework 이전 리비전이다. 사용자가 수정한 파일과 운영 데이터는 별도로 검토한다.
+4. 적용은 명시적으로 `--apply`를 지정한다. 생성된 기록 ID로 `--rollback UPDATE_ID`를 먼저 확인한 뒤 필요한 경우 `--apply`를 붙인다. 적용 뒤 사용자가 수정한 경로는 복구 프로그램이 충돌로 표시한다.
+5. 현행 승인 정책을 사용자에게 확인하고, 기존 위키는 필요한 문서만 `wiki_candidate.py migrate`로 검토 후보에 올린다. 개별 결정 후 검색을 재구축한다.
+6. 구조·링크·회귀와 실제 범위의 승인 취소를 확인한다. 초기화 또는 복구에 영향을 준 하위 경로만 재실행한다.
+
+[KnowledgeVault MAIN용 적용 프롬프트](../bootstrap/KNOWLEDGEVAULT_UPDATE.md)

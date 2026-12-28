@@ -6,7 +6,7 @@
 
 1. 프로젝트의 질문에 필요한 분야·버전·범위만 검색한다. 근거 있는 답을 찾으면 위키 노트와 출처를 원래 작업에 연결한다.
 2. 답이 없거나, 이해·적용·검증에 꼭 필요한 관련 지식이 빠졌다면 [요청 양식](./templates/wiki-request.md)을 작성한다. 확인한 자료와 검색어, 예상한 지식, 지금 필요한 이유를 적는다. 색인 지연이나 권한 문제일 때는 그 상태를 별도로 표시한다. 같은 질문의 열린 요청에는 필요한 프로젝트 맥락을 추가한다.
-3. 지정된 **비공개 GitHub Issues**를 쓰는 경우 승인된 요청 범위에서 이슈를 남기고 번호를 원래 프로젝트에 반환한다. 경로가 설정되지 않았거나 연결이 끊기면 원래 프로젝트의 MAIN이 `.ops/wiki-requests/`에 요청 파일을 보관하고 전달 대기로 표시한다. 연결이 복구되면 같은 요청을 연계 에이전트에 넘긴다.
+3. 지정된 **비공개 GitHub 이슈**를 쓰는 경우 승인된 요청 범위에서 이슈를 남기고 번호를 원래 프로젝트에 반환한다. 경로가 설정되지 않았거나 연결이 끊기면 원래 프로젝트의 MAIN이 `.ops/wiki-requests/`에 요청 파일을 보관하고 전달 대기로 표시한다. 연결이 복구되면 같은 요청을 연계 에이전트에 넘긴다.
 4. 연결된 Orca 대상 Chat이 있으면 요청 번호와 짧은 질문을 알림에 사용한다. GitHub 이슈는 오프라인에도 보존되는 접수 기록이다. 위키 MAIN이 실행될 때 요청을 조회하고, 명시적으로 구성한 자동 실행이 있으면 그 경로를 쓴다. GitHub CLI에서 실행할 경우 접수에는 `gh issue create --repo <owner/repo> --title <title> --body-file <request.md>`를 사용한다. 실제로 연결된 Orca Chat의 알림에는 `orca agent send orca_session_id:<id> <notification> --json`을 사용한다.
 
 요청에는 공유가 허용된 문제 설명과 답변 조건을 적는다. 제한된 원본은 별도 허용 경로에서 사용자와 위키 MAIN이 다룬다. 연계 에이전트는 요청 프로젝트에 허용된 위키 범위와 지정된 요청함을 사용한다. Contributor 자료에는 [GitHub 원본 제출 경로](./github-sync.md)를 적용한다. 승인된 raw의 통합, Wiki 편집, 색인 갱신은 위키 MAIN이 맡는다.
@@ -26,5 +26,5 @@
 
 기본 경로는 `접수 → 검토 → 자료 대기 → 확인·반영 → 해결`이다. 부분 반영은 자료 대기의 이유와 확인된 근거를 함께 남기는 상태로 처리한다. 외부 이슈와 위키의 열린 질문은 ID로 이어서 다룬다.
 
-- [GitHub Issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues) · [GitHub CLI 이슈 접수](https://cli.github.com/manual/gh_issue_create)
-- [Orca CLI](https://orca.dev/docs/cli/reference)
+- [GitHub 이슈 안내](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues) · [GitHub CLI 이슈 접수](https://cli.github.com/manual/gh_issue_create)
+- [Orca CLI 명령 참조](https://orca.dev/docs/cli/reference)

@@ -11,6 +11,8 @@ python3 .ops/scripts/vault_structure.py setup
 3. 기존 Vault는 [구조 계약](../docs/VAULT_STRUCTURE.md)을 읽기 전용으로 검사한다. 기존 폴더가 비어 있거나 구조가 다르면 덮어쓰지 않는다. 새로 만들 때는 상위 경로가 존재하고 마지막 폴더가 없는 경로를 입력한다. 생성 확인 후 새 Vault에 전체 템플릿을 복사한다. 새 RawStore는 빈 폴더로 만든다.
 4. 선택한 Vault의 [최초 실행 절차](../templates/vault/bootstrap/FIRST_RUN.md)로 이어간다. [도구 확인](../templates/vault/system/setup.md), [Mac 복원](../templates/vault/bootstrap/MAC_SETUP.md), [Git 비교](../templates/vault/bootstrap/VERIFY_ORCA.md)를 참고한다.
 
+이 절차는 에이전트를 실행하지 않고도 사용할 수 있다.
+
 ## 기기별 동작
 
 - 설정은 사용자 홈의 `~/.config/llm-wiki-framework/paths-<호스트명 해시>.json`에 저장한다. Framework 위치별로 선택한 Vault를, Vault 위치별로 RawStore를 기억한다. 같은 Vault를 선택한 여러 Framework는 해당 Vault의 원본 경로를 공유한다. 경로 설정 파일과 실제 절대경로를 저장소·공유 로그에 복사하지 않는다.

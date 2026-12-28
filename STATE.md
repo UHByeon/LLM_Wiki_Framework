@@ -7,3 +7,4 @@
 - GUI QA와 MAIN을 각각 생성하고 MAIN이 실제 루트, 승인 문서 및 역할을 검증해 실행 책임을 인수했다. 읽기 전용 예약 검토를 활성화했고 주간·월간 시험 실행이 성공했다.
 - Codex `hooks/list`가 프로젝트 Hook 9개를 발견했고 9개 모두 `untrusted`다. 사용자가 해시를 검토해 신뢰를 승인하고 네이티브 이벤트를 시험하기 전까지 Phase 6 및 READY는 보류한다.
 - [작업](TASKS.md), [예약 및 Hook](REVIEW.md), [검증](EVALUATION.md)을 확인한다.
+- 1.2.0-rc.1의 공개 PR #2를 차기 검토판에 통합했다. 1.2.0-rc.2 구현과 미검증 상태는 [릴리스 체크리스트](docs/RELEASE_CHECKLIST.md)에서 이어간다.

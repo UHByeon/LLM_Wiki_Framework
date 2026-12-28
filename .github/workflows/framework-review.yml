@@ -1,0 +1,54 @@
+name: Framework 정적 점검
+
+on:
+  push:
+    branches:
+      - main
+      - 'release/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '7 19 * * *'
+    - cron: '7 1 * * 1'
+    - cron: '20 1 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: 고정 트리와 합성 Vault 검사
+        run: python3 -B .ops/scripts/scheduled_review.py daily --cloud --dry-run
+
+  fallback:
+    if: github.repository == 'UHByeon/LLM_Wiki_Framework' && (github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/release/framework-cloud-rehearsal'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: 유예 시간 이후 공개 범위를 검사하고 기록
+        env:
+          REVIEW_CRON: ${{ github.event.schedule }}
+          PINNED_REVISION: ${{ github.sha }}
+        run: |
+          case "$REVIEW_CRON" in
+            '7 19 * * *') period=daily ;;
+            '7 1 * * 1') period=weekly ;;
+            '20 1 1 * *') period=monthly ;;
+            '') [ "$GITHUB_REF" = refs/heads/release/framework-cloud-rehearsal ] || exit 2
+                period=daily ;;
+            *) exit 2 ;;
+          esac
+          python3 -B .ops/scripts/scheduled_review.py "$period" --cloud --publish --revision "$PINNED_REVISION"

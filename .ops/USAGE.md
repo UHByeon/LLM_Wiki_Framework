@@ -1,3 +1,3 @@
-# Usage
+# 사용량
 
-Record actual usage and evidence source when a runtime exposes metrics. This repository ships no metering or scheduled collection. See [review](REVIEW.md) for release acceptance.
+실행 환경에서 계측값을 제공하면 실제 사용량과 근거 출처를 기록한다. 이 저장소의 배포본에는 사용량 계측이나 예약 수집 기능이 포함되지 않는다. 배포 승인 기준은 [배포 검토](REVIEW.md)를 참고한다.

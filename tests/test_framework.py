@@ -17,7 +17,8 @@ TEMPLATE = ROOT / "templates/vault"
 class FrameworkTests(unittest.TestCase):
     def test_template_and_links(self):
         for path in ROOT.rglob("*.md"):
-            if ".git" in path.relative_to(ROOT).parts or path.relative_to(ROOT).parts[:2] == (".ops", "aapf"):
+            parts = path.relative_to(ROOT).parts
+            if set(parts) & {".git", ".wiki-runtime", ".venv", ".local", "node_modules"} or parts[:2] == (".ops", "aapf"):
                 continue
             for link in re.findall(r"\]\(([^\n)]+)\)", path.read_text(encoding="utf-8")):
                 link = link.split("#", 1)[0]

@@ -1,5 +1,5 @@
-# Evaluation
+# 검증
 
-Run `python3 -m unittest discover -s tests` from the framework root. It checks starter links, Python syntax and FTS5, path policy and safe existing-folder refusal, and correct and incorrect raw-batch manifests from isolated Git fixtures.
+프레임워크 루트에서 `python3 -m unittest discover -s tests`를 실행한다. 이 테스트는 초기 템플릿의 링크, Python 문법과 FTS5, 경로 정책과 기존 폴더에 대한 생성 거부, 격리된 Git 테스트 데이터의 정상 및 비정상 원본 배치 매니페스트를 검사한다.
 
-During Vault activation, also confirm remote and local trees, representative Obsidian links, scoped real keyword search and Graphify structural result. Record tool versions and actual source or fixture used. Evaluate optional Zotero Connector, PDF conversion, semantic tools and original-source hashes only where the inputs are available. Keep device-only artifacts out of Git.
+Vault를 활성화할 때는 원격과 로컬의 파일 트리, 대표 Obsidian 링크, 실제 키워드의 범위 제한 검색, Graphify 구조 분석 결과도 확인한다. 도구 버전과 사용한 원본 또는 테스트 데이터를 기록한다. 선택 항목인 Zotero Connector, PDF 변환, 의미 분석 도구, 원본 해시는 필요한 입력을 확보한 경우에만 검증한다. 기기 전용 산출물은 Git에서 제외한다.
