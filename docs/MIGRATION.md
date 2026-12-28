@@ -8,3 +8,7 @@
 6. 구조·링크·회귀와 실제 범위의 승인 취소를 확인한다. 초기화 또는 복구에 영향을 준 하위 경로만 재실행한다.
 
 [KnowledgeVault MAIN용 적용 프롬프트](../bootstrap/KNOWLEDGEVAULT_UPDATE.md)
+
+## 1.3.0-rc.1
+
+기존 Vault의 구조 버전은 그대로이며 사용자 whoami/프로필·raw 원문은 자동 이전하지 않는다. 관리 파일 업데이트 후 [신규 저장소 계약](PERSONAL_RAWSTORE.md)에 따라 별도 경로와 ID를 등록한다. RawStore/Personal DB의 복구점과 실제 원본을 별도 백업한다.

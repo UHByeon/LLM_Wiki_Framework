@@ -6,3 +6,5 @@
 4. 이번 초기화의 현재 승인 범위에는 읽기 전용 정기 QA와 이전 Orca 전용 등록 정리가 포함된다. 새 프로젝트와 로컬 원본, 백업, GitHub 및 공용 스킬은 보호한다.
 
 차기 검토판 작업은 [릴리스 검증표](docs/RELEASE_CHECKLIST.md)와 [자동화 검증](docs/AUTOMATION.md)을 대조한다. 실제 Vault 적용은 [전용 인수인계 프롬프트](bootstrap/KNOWLEDGEVAULT_UPDATE.md)를 사용한다.
+
+- 다음 운영자는 [PersonalVault/RawStore 확장](docs/PERSONAL_RAWSTORE.md)을 적용하기 전에 별도 저장소 경로와 백업·외장 파일 시스템을 확인한다. 개인값과 기존 원본 자동 이전을 하지 않는다.

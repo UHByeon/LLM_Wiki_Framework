@@ -8,3 +8,5 @@
 | 환경 업데이트와 롤백 | [마이그레이션](MIGRATION.md), [Hook과 복구](AAPF_HOOKS.md) |
 | 점검 예약과 클라우드 | [자동화](AUTOMATION.md), [독립 검증](EVALUATION.md) |
 | 진행 및 인수인계 | [요구사항 체크리스트](RELEASE_CHECKLIST.md), [기존 인수인계](HANDOFF.md), [스킬 등록부](SKILL_REGISTRY.md) |
+
+- [PersonalVault 및 중앙 RawStore](PERSONAL_RAWSTORE.md): 별도 로컬 저장소, 전체 PDF 추출, 중복 관리 및 AAPF 연계.

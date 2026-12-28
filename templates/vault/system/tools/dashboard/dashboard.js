@@ -384,6 +384,11 @@ async function settings(root) {
   if (data.classification_proposals.length) labels.append(pretty(data.classification_proposals));
   else notice(labels, "일관된 승인 근거를 충족한 후보가 없습니다.");
   const profile = panel("로컬 운영자 설정");
+  if (data.personal_registered) {
+    notice(profile, "PersonalVault 등록됨: 이전 프로필은 읽기 전용으로 보존합니다. 개인 관측은 로컬 승인 절차에서 관리하세요.");
+    root.append(box, labels, profile);
+    return;
+  }
   const form = el("form");
   const fields = [["지식 관리 목적", "goals"], ["프로젝트 식별자", "projects"], ["수집 범위 메모", "scope"]];
   for (const [label, name] of fields) {

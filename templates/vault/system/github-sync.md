@@ -2,7 +2,7 @@
 
 ## 처음 게시
 
-1. 사용할 계정과 비공개 위키 저장소의 정확한 `OWNER/REPO`를 확인한다. 게시 범위는 프로필·Markdown·필요한 원본/원본 참조·설정·스킬·`bootstrap/`이다. 회사 자료, 토큰, 로컬 캐시·SQLite 인덱스·Graphify 생성물은 허용된 로컬 경로에서 관리한다.
+1. 사용할 계정과 비공개 위키 저장소의 정확한 `OWNER/REPO`를 확인한다. 게시 범위는 사용자 승인된 Markdown·원본 참조·설정·스킬·`bootstrap/`이다. 실제 개인 프로필과 신규 RawStore 원본은 제외한다. 회사 자료, 토큰, 로컬 캐시·SQLite 인덱스·Graphify 생성물은 허용된 로컬 경로에서 관리한다.
 2. 기존 저장소라면 접근과 `origin`을 먼저 확인하고, 게시할 현재 커밋의 파일을 검토한다. 새 저장소가 필요한 경우, 대상 이름과 첫 게시가 정해진 상태에서 `gh repo create OWNER/REPO --private --source . --remote origin --push`를 사용할 수 있다.
 3. 별도 호스트에서는 접근 가능한 비공개 저장소를 `gh repo clone OWNER/REPO` 또는 승인된 원격 URL로 복제한다. Orca에서 내려받은 폴더를 프로젝트로 열고 Codex Chat에 [최초 실행 프롬프트](../bootstrap/FIRST_RUN.md) 전체를 입력한다.
 4. 게시 및 복원에서는 GitHub의 브랜치 커밋, `bootstrap/FIRST_RUN.md`, 대표 노트·원본 배치가 같은 리비전에 있는지 확인한다. 변경은 Git으로 받고 SQLite와 Graphify는 각 기기에서 구축한다.
@@ -23,3 +23,7 @@ Mac에서 기준 상태를 내려받아 검증된 설정을 다시 게시할 때
 - [GitHub CLI 저장소 생성](https://cli.github.com/manual/gh_repo_create)
 - [GitHub CLI PR 생성](https://cli.github.com/manual/gh_pr_create)
 - [Orca 프로젝트와 첫 채팅](https://orca.dev/docs/first-session)
+
+## 별도 저장소 게시 경계
+
+[PersonalVault·RawStore](personal-rawstore.md)의 실제 원본, 중앙 카탈로그 및 개인 사실은 게시하지 않는다. 기존 프로필/원본의 자동 이전·게시를 금지하고 허용 범위를 별도로 검토한다. 승인된 비공개 KnowledgeVault의 추출 Markdown·매니페스트와 정본 ID만 선별 게시한다.

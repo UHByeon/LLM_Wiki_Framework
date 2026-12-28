@@ -26,3 +26,5 @@ LLM Wiki Framework는 재사용 가능한 위키 운영 규칙과 Vault 템플�
 - 기능 구현은 [설계와 운영 목차](docs/index.md), 위키 작업은 [Vault 진입점](templates/vault/AGENTS.md)과 `wiki-ingest`·`wiki-query`·`wiki-lint`를 본다.
 - 검증과 예약은 [평가](EVALUATION.md), [검토](REVIEW.md), [자동화](docs/AUTOMATION.md)를 본다. 중단·재개는 [인수인계](HANDOFF.md)와 [Hook·복구](docs/AAPF_HOOKS.md)를 확인한다.
 - 파일을 추가·이동·삭제하면 관련 목차, 경로, 실행기와 검증을 함께 갱신한다. 미검사 상태와 사용량은 [관측 기준](USAGE.md)에 따라 기록한다.
+
+- 별도 개인 볼트와 중앙 원본 저장소는 [확장 계약](docs/PERSONAL_RAWSTORE.md)을 따른다. 운영 데이터 및 접근권한을 공개 저장소 테스트/게시 대상으로 사용하지 않는다.

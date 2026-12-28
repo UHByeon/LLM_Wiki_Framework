@@ -10,3 +10,5 @@
 |6 운영 검증|부분 검증 · 네이티브 Hook 신뢰 대기|QA|[평가](EVALUATION.md), 신뢰 게이트 및 예약 실행 권한 확인|
 
 차기 검토판의 요구별 구현·부분 검증·후속 확인은 [릴리스 체크리스트](docs/RELEASE_CHECKLIST.md)를 사용한다.
+
+- 신규 별도 저장소 [확장 계약](docs/PERSONAL_RAWSTORE.md): 합성 회귀 및 독립 검증 후 PR 검토; 실제 Mac, 한국어 OCR, AAPF 각 프로젝트 적용 검증 대기.

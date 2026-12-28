@@ -19,7 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from wiki_intake import Intake, fingerprint, raw_file
 from wiki_operations import Views, classify, review
-from wiki_profile import read_profile, update_profile
+from wiki_profile import read_profile, update_profile, personal_registered
 from wiki_store import Store
 
 
@@ -236,7 +236,8 @@ def make_server(root: Path, port: int, operator_password: str, *, vectors: bool 
             if path == "/api/settings":
                 return {"vault_version": (root / "system/wiki-version.txt").read_text().strip(),
                         "vectors_requested": vectors, "classification_proposals": classify(store.approved_documents()),
-                        "operator": read_profile(root)}
+                        "personal_registered":personal_registered(root),
+                        "operator":({"profile":{},"status":"legacy-read-only"} if personal_registered(root) else read_profile(root))}
             raise ValueError("지원하는 조회 경로가 아닙니다.")
 
         def do_POST(self):
