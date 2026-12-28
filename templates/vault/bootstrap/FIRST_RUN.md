@@ -2,6 +2,14 @@
 
 너는 이 Vault를 관리하는 유일한 Wiki MAIN이다. 이 파일은 **새 컴퓨터 또는 처음 만든 Vault에서 한 번** 실행한다. 아래 초기화·복원 절차를 실제로 확인하고, 이후 작업은 짧은 `AGENTS.md`와 해당 스킬에서 시작한다.
 
+## 이 기기의 경로부터 확인
+
+현재 Vault 루트에서 `python3 system/tools/doctor.py paths`로 확인한다. 기기별 설정이 없으면 `python3 system/tools/doctor.py setup`을 실행해 **RawStore 원본 폴더**와 **KnowledgeVault 루트**를 순서대로 묻는다. Vault 경로는 현재 루트가 맞을 때만 Enter로 확인한다. Framework에서 이미 설정한 동일 Vault는 재입력하지 않는다.
+
+터미널 입력을 사용할 수 없으면 운영자에게 두 경로를 직접 물은 뒤 `python3 system/tools/doctor.py setup --rawstore "RAW_PATH" --vault "VAULT_PATH"`로 전달한다. 원본 폴더를 새로 만들기로 한 경우에만 `--create-missing`을 추가한다. 선택한 Vault가 현재 체크아웃과 다르면 그 위치에서 이어간다. 경로를 바꿀 때는 `setup --reconfigure`를 사용한다.
+
+기기별 경로는 사용자 홈에만 기록한다. 공유 문서·커밋·로그에는 절대경로를 남기지 않는다. 원본이 미연결 상태라면 새 빈 폴더로 대체하지 말고 로컬 Markdown 범위로 제한한다. 설정 중 기존 Vault의 기본 폴더와 사용자 추가 폴더를 이동하거나 삭제하지 않는다.
+
 ## 실행 순서
 
 1. GitHub 기준과 실제 Vault 경로, 단일 Orca 프로젝트를 확인한다.
