@@ -90,8 +90,15 @@ def read_profile(root: Path):
         return _state(_load(connection))
 
 
+def personal_registered(root):
+    from doctor import read_settings,settings_file
+    return str(Path(root).resolve()) in read_settings(settings_file()).get("personal",{})
+
+
 def update_profile(root: Path, patch: dict):
     """입력한 설정만 적용하며 출처 등록이나 접근 권한을 변경하지 않는다."""
+    if personal_registered(root):
+        raise ValueError("PersonalVault 등록 후 기존 프로필은 읽기 전용입니다. 개인 관측 제안 경로를 사용하세요.")
     changes = _values(patch)
     if not changes:
         return read_profile(root)

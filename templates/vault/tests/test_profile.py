@@ -1,9 +1,11 @@
 from pathlib import Path
 import runpy
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"system/tools"))
 ops = runpy.run_path(str(Path(__file__).resolve().parents[1] / "system/tools/wiki_profile.py"))
 read_profile = ops["read_profile"]
 update_profile = ops["update_profile"]

@@ -325,10 +325,14 @@ class Store:
         if row is None:
             raise StoreError("현재 허용된 수집 범위의 원본 버전이 아닙니다.")
         from wiki_intake import check_scope
+        from wiki_managed_raw import metadata as managed_metadata
         try:
-            check_scope(row["source"], row["scope"], relative, row["item"], row["version"],
-                        source_hash, json.loads(row["attributes"]))
-        except ValueError as error:
+            attributes=json.loads(row["attributes"])
+            managed=managed_metadata(self.root,relative,source_hash)
+            if managed and any(attributes.get(k)!=v for k,v in managed.items()):
+                raise ValueError("RawStore 매니페스트가 변경됐습니다.")
+            check_scope(row["source"], row["scope"], relative, row["item"], row["version"],source_hash,attributes)
+        except (ValueError,OSError) as error:
             raise StoreError("수집 범위 또는 검증 기록이 유효하지 않습니다.") from error
         return row
 
@@ -348,6 +352,11 @@ class Store:
             if source_hash is None:
                 raise StoreError("원본 파일을 읽을 수 없습니다.")
             metadata = dict(metadata or {})
+            from wiki_managed_raw import metadata as managed_metadata
+            try:
+                metadata.update(managed_metadata(self.root,source,source_hash))
+            except (ValueError,OSError) as error:
+                raise StoreError("RawStore 원본 배치 검증 실패") from error
             if intake_id is not None:
                 intake = self._intake_record(intake_id, source, source_hash)
                 metadata.update(
@@ -462,6 +471,13 @@ class Store:
             return self._status(db, row, "stale", "원본 또는 게시 대상을 안전하게 읽을 수 없습니다.")
         if source_hash != row["source_hash"]:
             return self._status(db, row, "stale", "원본의 내용 또는 읽기 권한이 변경되었습니다.")
+        try:
+            from wiki_managed_raw import metadata as managed_metadata
+            managed=managed_metadata(self.root,row["source"],source_hash)
+            saved=json.loads(row["metadata"])
+            if managed and any(saved.get(k)!=v for k,v in managed.items()): raise ValueError("RawStore 매니페스트 변경")
+        except (ValueError,OSError):
+            return self._status(db,row,"stale","RawStore 매니페스트 또는 추출본 변경")
         if row["intake_id"] is not None:
             try:
                 self._intake_record(row["intake_id"], row["source"], source_hash)
@@ -573,6 +589,13 @@ class Store:
                     or self._read_at(parent, name)[0] != row["before_hash"]
                 ):
                     raise ConflictError("게시 직전에 원본 또는 대상 파일이 변경되었습니다.")
+                try:
+                    from wiki_managed_raw import metadata as managed_metadata
+                    managed=managed_metadata(self.root,row["source"],row["source_hash"])
+                    saved=json.loads(row["metadata"])
+                    if managed and any(saved.get(k)!=v for k,v in managed.items()): raise ValueError("RawStore 매니페스트 변경")
+                except (ValueError,OSError) as error:
+                    raise ConflictError("게시 직전 RawStore 배치 검증 실패") from error
                 if row["intake_id"] is not None:
                     try:
                         self._intake_record(row["intake_id"], row["source"], row["source_hash"])

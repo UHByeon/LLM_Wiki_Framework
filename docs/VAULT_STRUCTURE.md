@@ -155,3 +155,7 @@ KnowledgeVault/
 ├── log.md
 └── whoami.md
 ```
+
+## 별도 확장 저장소
+
+KnowledgeVault의 구조 1.0.0은 변경하지 않는다. 새 PersonalVault·RawStore 및 추가 도구/폴더는 [확장 계약](PERSONAL_RAWSTORE.md)을 참조한다.

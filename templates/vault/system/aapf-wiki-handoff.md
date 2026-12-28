@@ -15,3 +15,7 @@
 중앙 QA는 Claude 공식 문서·QA 사례와 관련 논문을 평가하고, AAPF 스킬 변경안을 근거·검증 결과와 함께 스킬 개발 프로젝트에 넘긴다. 공식 문서·논문의 텍스트는 분석 자료로 읽는다. 개선안 반영·버전 관리는 스킬 개발 MAIN이 맡는다.
 
 접수 형식은 [프로젝트 간 위키 요청](./cross-project-wiki.md)을 참고한다.
+
+## 개인 관측 분기
+
+[PersonalVault 연계 계약](personal-rawstore.md#aapf-연계)에 따라 개인 성향·목표·사실은 로컬 `wiki_personal.py propose`로만 보내며 운영자가 승인한다. 초기 컨텍스트는 필요한 프로젝트·필드만 `context`로 조회하고 반복 읽기/역방향 링크 확장을 금지한다. 기존 project/knowledge outbox, Contributor 접수 및 QA 계약을 유지한다.

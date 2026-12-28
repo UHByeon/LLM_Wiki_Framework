@@ -61,7 +61,7 @@ def validate(vault: Path, schema: dict) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) == 1 or sys.argv[1] in ("setup", "paths"):
+    if len(sys.argv) == 1 or sys.argv[1] in ("setup", "paths", "personal-setup", "personal-paths"):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
         doctor = runpy.run_path(str(TEMPLATE / "system/tools/doctor.py"))
         return doctor["configure_paths"](

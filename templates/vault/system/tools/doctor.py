@@ -55,8 +55,17 @@ def read_settings(file: Path) -> dict:
             not isinstance(v, str) or not Path(v).is_absolute() for v in data[group].values()
         ):
             raise ValueError("설정에 저장된 경로를 확인하세요.")
+    if not isinstance(data.get("rawstore_ids",{}),dict) or not isinstance(data.get("personal",{}),dict):
+        raise ValueError("추가 저장소 설정 형식 오류")
+    for path, ident in data.get("rawstore_ids", {}).items():
+        if not Path(path).is_absolute() or not isinstance(ident,str) or len(ident)!=32 or any(c not in "0123456789abcdef" for c in ident):
+            raise ValueError("RawStore 식별자 설정 오류")
+    for path, item in data.get("personal", {}).items():
+        if (not Path(path).is_absolute() or not isinstance(item,dict) or set(item)!={"path","id"}
+                or not isinstance(item["path"],str) or not Path(item["path"]).is_absolute()
+                or not isinstance(item["id"],str) or len(item["id"])!=32 or any(c not in "0123456789abcdef" for c in item["id"])):
+            raise ValueError("PersonalVault 설정 오류")
     return data
-
 
 def write_settings(file: Path, data: dict) -> None:
     file.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -136,8 +145,68 @@ def check_standalone(vault: Path) -> list[str]:
     return problems
 
 
+def configure_personal(argv, *, framework=None):
+    """Opt-in PersonalVault setup; the legacy two-path contract remains unchanged."""
+    from wiki_local import distinct, root_path
+    from wiki_personal import initialize, check_personal
+    parser = argparse.ArgumentParser(description="별도 PersonalVault 경로 설정")
+    parser.add_argument("action", choices=("personal-setup","personal-paths"))
+    parser.add_argument("--personal-vault")
+    parser.add_argument("--create-missing", action="store_true")
+    parser.add_argument("--reconfigure", action="store_true")
+    args=parser.parse_args(argv)
+    try:
+        file=settings_file(); data=read_settings(file)
+        here=Path(__file__).resolve().parents[2]
+        known=data["frameworks"].get(str(framework)) if framework else str(here)
+        if not known or known not in data["vaults"]:
+            raise ValueError("먼저 기존 RawStore 및 KnowledgeVault 경로를 설정하세요.")
+        vault=root_path(known); raw=Path(data["vaults"][known])
+        check_locations(raw,vault,file,framework,data["vaults"])
+        mapping=data.setdefault("personal",{})
+        saved=mapping.get(known)
+        reuse=saved and not args.reconfigure and args.personal_vault is None
+        if args.action=="personal-paths" and not reuse:
+            raise ValueError("개인 볼트가 등록되지 않았습니다.")
+        path=user_path(saved["path"] if reuse else args.personal_vault or input("PersonalVault 루트 경로: "))
+        distinct(raw,vault,path,file.parent,framework)
+        for other_vault,other_raw in data["vaults"].items():
+            if other_vault!=known:
+                distinct(path,Path(other_vault),Path(other_raw))
+        for other_vault,item in mapping.items():
+            if other_vault!=known and Path(item["path"])!=path:
+                distinct(path,Path(item["path"]))
+        if not path.exists():
+            if reuse or not path.parent.is_dir() or path.parent==Path("/Volumes"):
+                raise ValueError("PersonalVault 연결 또는 상위 폴더를 확인하세요.")
+            if not args.create_missing and input("개인 볼트를 로컬에 만들까요? [y/N] ").strip().lower() not in {"y","yes","예"}:
+                return 2
+            path.mkdir(mode=0o700)
+        if reuse:
+            ident=check_personal(path)[1]
+            if ident!=saved["id"]: raise ValueError("등록한 개인 볼트 식별자가 다릅니다.")
+        elif (path/"system/personal-vault.json").exists():
+            ident=check_personal(path)[1]
+        else:
+            if any(path.iterdir()): raise ValueError("개인 볼트 생성은 빈 폴더에서만 진행합니다.")
+            ident=initialize(path)
+        if not reuse:
+            mapping[known]={"path":str(path),"id":ident}
+            write_settings(file,data)
+        print(json.dumps({"personal_vault":str(path),"id":ident},ensure_ascii=False))
+        return 0
+    except (EOFError,KeyboardInterrupt):
+        return 2
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        print("개인 볼트 설정 실패:",error,file=sys.stderr)
+        return 1
+
+
 def configure_paths(argv, *, framework=None, check=check_standalone) -> int:
     """Set device paths from the Framework or an already checked-out Vault."""
+    if argv and argv[0] in {"personal-setup","personal-paths"}:
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        return configure_personal(argv,framework=framework)
     parser = argparse.ArgumentParser(description="기기별 RawStore 및 KnowledgeVault 설정")
     parser.add_argument("action", choices=("setup", "paths"))
     parser.add_argument("--rawstore")
@@ -173,6 +242,10 @@ def configure_paths(argv, *, framework=None, check=check_standalone) -> int:
         if not framework and vault != here:
             raise ValueError("선택한 KnowledgeVault의 루트에서 다시 실행하세요.")
         check_locations(raw, vault, file, framework, data["vaults"])
+        for owner,item in data.get("personal",{}).items():
+            personal=Path(item["path"]).resolve()
+            if any(a.is_relative_to(personal) or personal.is_relative_to(a) for a in (raw,vault)):
+                raise ValueError("등록된 PersonalVault와 경로가 겹칩니다.")
         if reuse and not vault.is_dir():
             raise ValueError("KnowledgeVault 미연결. 이동했다면 setup --reconfigure 를 실행하세요.")
         source = vault

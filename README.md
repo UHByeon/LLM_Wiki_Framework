@@ -14,3 +14,7 @@ LLM Wiki Framework는 사용 승인을 받은 원본을 서로 연결된 Markdow
 ## 새 검토판
 
 [세컨드브레인 운영](docs/SECOND_BRAIN.md)은 증분 접수, 사용자 승인, 통합 검색, 로컬 Dashboard를 연결한다. 설치된 Vault를 옮기거나 갱신할 때는 [마이그레이션 안내](docs/MIGRATION.md)에서 기존 파일과 승인 기록의 보존 절차를 확인한다. 공개 Framework의 [예약과 클라우드 검증](docs/AUTOMATION.md) 및 [검증 범위](docs/RELEASE_CHECKLIST.md)는 별도로 확인할 수 있다.
+
+## PersonalVault와 원본 중앙 보관
+
+[PersonalVault·RawStore 설치/운영](docs/PERSONAL_RAWSTORE.md)을 참고하여 기존 두 경로 설정 후 별도 개인 볼트를 등록한다. 원본과 개인 관측은 자동 GitHub 게시하지 않는다.

@@ -31,7 +31,7 @@
 
 ## 2. 한 번 환경 구성
 
-`AGENTS.md`에 따라 `whoami.md`를 읽는다. [설치 절차](../system/setup.md)와 `python3 system/tools/doctor.py`로 이 기기의 SQLite FTS5·QMD 또는 기존 검색기·Graphify를 확인한다. 누락된 도구를 설치하고 같은 저장소의 지식 노트에서 검색 인덱스와 필요한 그래프를 생성한다. 각 도구가 실제로 동작하는지 작은 샘플로 확인한다.
+`AGENTS.md`에 따라 PersonalVault 등록 시 필요한 승인 컨텍스트만 조회하며, 미등록 시 기존 `whoami.md` 허용 범위를 읽는다. [설치 절차](../system/setup.md)와 `python3 system/tools/doctor.py`로 이 기기의 SQLite FTS5·QMD 또는 기존 검색기·Graphify를 확인한다. 누락된 도구를 설치하고 같은 저장소의 지식 노트에서 검색 인덱스와 필요한 그래프를 생성한다. 각 도구가 실제로 동작하는지 작은 샘플로 확인한다.
 
 비공개 저장소에 있는 Markdown, 프로젝트별 raw 배치, 노트 링크, 템플릿과 스킬을 기준으로 복원한다. 외부 PDF·동영상 등은 `raw/` 배치의 위치 키나 출처를 따라 이 기기의 저장 위치와 연결한다. 연결할 때 원본 해시를 확인한다. 원본을 연결하기 전에는 Markdown과 확인 가능한 근거 범위에서 작업한다.
 
@@ -55,3 +55,7 @@
 ## 기존 설치 및 신규 기기 공통
 
 [확장 검색 설치](../system/setup.md#확장-검색-설치와-확인)를 실행한다. 미설치·비호환 항목만 설치하고 재검사 결과를 기록한다. [수집·뷰·분류](../system/review-inputs.md)와 [정기 점검](../system/weekly-review.md)을 확인한다.
+
+## PersonalVault와 중앙 원본 추가 연결
+
+[별도 개인 볼트와 중앙 RawStore](../system/personal-rawstore.md)를 참고한다. 실제 초기화와 경로 등록은 운영자가 확인할 때만 한다. 신규 기기에서 미연결 상태를 자동 초기화하지 않는다.

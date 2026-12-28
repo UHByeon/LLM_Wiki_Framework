@@ -295,3 +295,7 @@ LLM_Wiki_Framework/
 ├── VERSION
 └── skills-lock.json
 ```
+
+## 추가 확장 모듈 (1.3.0-rc.1)
+
+`templates/vault/system/tools/wiki_local.py`, `wiki_pdf.py`, `wiki_rawstore.py`, `wiki_personal.py`, `wiki_managed_raw.py`와 `templates/vault/tests/test_personal_rawstore.py`를 기존 트리에 추가한다. [별도 저장소 운영](PERSONAL_RAWSTORE.md)을 참조한다.

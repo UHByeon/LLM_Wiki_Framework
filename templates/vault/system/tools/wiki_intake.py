@@ -166,6 +166,8 @@ class Intake:
                         or not 1 <= start <= end <= 10000 or end - start >= 100):
                     raise ValueError("허용된 PDF 페이지 범위를 확인하세요.")
                 fields.update(page_start=start, page_end=end)
+            from wiki_managed_raw import metadata as managed_metadata
+            fields.update(managed_metadata(self.root,relative,data_hash))
             if structured:
                 fields["_validated_export"] = True
             check_scope(name, scope, relative, item, version, data_hash, fields)
@@ -217,7 +219,10 @@ class Intake:
             if path.is_symlink() or not path.is_file() or path.suffix.lower() not in suffixes:
                 continue
             relative = path.relative_to(self.root).as_posix()
+            from wiki_managed_raw import metadata as managed_metadata
             current = fingerprint(raw_file(self.root, relative))
+            if managed_metadata(self.root,relative,current,allow_incomplete=True) is None:
+                continue
             if known.get(relative) != current:
                 items.append(dict(id=relative, revision=current, path=relative))
             if len(items) == state["item_limit"]:
@@ -274,6 +279,10 @@ class Intake:
         if fingerprint(path) != row["hash"]:
             raise ValueError("원본이 변경됐습니다. 새 버전을 접수하세요.")
         attributes = json.loads(row["attributes"])
+        from wiki_managed_raw import metadata as managed_metadata
+        managed=managed_metadata(self.root,row["path"],row["hash"])
+        if managed and any(attributes.get(k)!=v for k,v in managed.items()):
+            raise ValueError("RawStore 매니페스트가 변경됐습니다. 다시 접수하세요.")
         check_scope(row["source"], row["scope"], row["path"], row["item"], row["version"],
                     row["hash"], attributes)
         attributes.pop("_validated_export", None)
