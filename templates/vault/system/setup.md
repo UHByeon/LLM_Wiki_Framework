@@ -4,6 +4,8 @@ Vault 루트의 MAIN에서 수행한다. 이전 실행 상태는 [state.md](./st
 
 ## 1. 확인
 
+[첫 실행](../bootstrap/FIRST_RUN.md)에서 먼저 `python3 system/tools/doctor.py paths`로 RawStore와 KnowledgeVault의 기기별 연결을 확인한다. 미설정이면 `python3 system/tools/doctor.py setup`으로 두 경로를 받는다. 도구 진단 명령 자체는 사용자 입력을 요구하지 않는다.
+
 MAIN은 최초 실행마다 OS/CPU, Git, Python 3, 패키지 관리자, Obsidian, Zotero 및 브라우저용 Zotero Connector의 설치·실행 여부를 확인한다. 기존 정상 설치는 재사용하고 누락된 필수 도구만 공식 배포 경로에서 설치한다. 설치 권한이나 GUI 승인이 필요하면 해당 단계만 사용자에게 요청한다.
 
 ```sh
