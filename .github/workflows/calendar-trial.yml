@@ -1,0 +1,50 @@
+name: Calendar integration retest
+on:
+  push:
+    branches: [ci/calendar-retest-20261229]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: trial
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: UHByeon/AAPF
+          ref: 7e80057b632b2d00da0fd35e47882914370cf538
+          path: aapf
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f84adc1052f85f3b5a72e97f6c1e81e6f20f68cb
+          path: framework
+          persist-credentials: false
+      - name: Verify pinned sources
+        run: |
+          test "$(git -C aapf rev-parse HEAD^{tree})" = "1bbeac2d5e4e52c96ef5e67a2b09923c810fab9d"
+          test "$(git -C framework rev-parse HEAD^{tree})" = "43d4671fa97e6cfd87006399a19d7c7d1fb161fa"
+          python3 --version
+      - name: Native QA, regression, Wiki publication, search and revocation
+        run: python3 -B trial/.ci/calendar/native.py aapf framework "$RUNNER_TEMP/calendar" --native-qa
+      - name: Install, resume, and RAW checker
+        if: always()
+        run: |
+          python3 -B aapf/tests/smoke.py
+          python3 -B aapf/tests/wiki_test.py framework/templates/vault/system/tools/check-raw-intake.py
+      - name: AAPF regression tests
+        if: always()
+        run: cd aapf && python3 -B -m unittest discover -s tests
+      - name: Framework regression tests
+        if: always()
+        run: cd framework && python3 -B -m unittest discover -s tests
+      - name: Synthetic Vault regression tests
+        if: always()
+        run: cd framework/templates/vault && python3 -B -m unittest discover -s tests
