@@ -299,3 +299,8 @@ LLM_Wiki_Framework/
 ## 추가 확장 모듈 (1.3.0-rc.1)
 
 `templates/vault/system/tools/wiki_local.py`, `wiki_pdf.py`, `wiki_rawstore.py`, `wiki_personal.py`, `wiki_managed_raw.py`와 `templates/vault/tests/test_personal_rawstore.py`를 기존 트리에 추가한다. [별도 저장소 운영](PERSONAL_RAWSTORE.md)을 참조한다.
+
+
+## 추가 확장 모듈 (1.3.1-rc.1)
+
+[개인 백업](PERSONAL_BACKUP.md), `templates/vault/system/personal-backup.md`, `templates/vault/system/tools/wiki_backup.py`, `templates/vault/system/releases/1.3.1-rc.1.md`, 합성 회귀 테스트를 추가한다. 기존 구조 계약은 변경하지 않는다.

@@ -28,3 +28,6 @@ LLM Wiki Framework는 재사용 가능한 위키 운영 규칙과 Vault 템플�
 - 파일을 추가·이동·삭제하면 관련 목차, 경로, 실행기와 검증을 함께 갱신한다. 미검사 상태와 사용량은 [관측 기준](USAGE.md)에 따라 기록한다.
 
 - 별도 개인 볼트와 중앙 원본 저장소는 [확장 계약](docs/PERSONAL_RAWSTORE.md)을 따른다. 운영 데이터 및 접근권한을 공개 저장소 테스트/게시 대상으로 사용하지 않는다.
+
+
+- [PersonalVault 전용 암호화 백업](docs/PERSONAL_BACKUP.md)은 운영자 opt-in, 공개 검토는 합성 자료만. Google Drive 계정·원본·암호 접근을 자동 승인하지 않는다.

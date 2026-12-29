@@ -12,3 +12,8 @@
 ## 1.3.0-rc.1
 
 기존 Vault의 구조 버전은 그대로이며 사용자 whoami/프로필·raw 원문은 자동 이전하지 않는다. 관리 파일 업데이트 후 [신규 저장소 계약](PERSONAL_RAWSTORE.md)에 따라 별도 경로와 ID를 등록한다. RawStore/Personal DB의 복구점과 실제 원본을 별도 백업한다.
+
+
+## 1.3.1-rc.1
+
+기존 적용 rev/tag의 복구지점 확보 후 업데이트 계획에서 개인 백업 도구만 추가·갱신하고 사용자 수정은 보존한다. [PersonalVault 전용 백업](PERSONAL_BACKUP.md)은 기본 미활성. 기존 PersonalVault/RawStore를 다시 만들지 않는다. 계정 등록·예약·암호 설정·실제 백업은 운영자 승인 시에만 진행한다.

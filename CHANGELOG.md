@@ -27,3 +27,9 @@
 - 별도 로컬 PersonalVault와 승인 기반 최소 컨텍스트. 기존 프로필 자동 이전 없음.
 - 중앙 RawStore SHA-256 원본, 중복 정본, 전 페이지 PDF/분할 Markdown, 완성 매니페스트 검증.
 - AAPF 기존 검사기·두 Vault 구조 보존, 개인 제안 로컬 인계 계약 추가.
+
+## 1.3.1-rc.1
+
+- 기본 미활성 PersonalVault 전용 암호화 Google Drive 스냅샷·복원, 승인 개인 원본 선택 및 제한 복구.
+- SQLite 일관된 백업, 전체 매니페스트 검증, 실패/중단·경계 테스트, 일/주/월 로컬 예약과 무결성 점검.
+- 기존 KnowledgeVault·RawStore·AAPF 접수 검사기·승인 데이터를 유지.

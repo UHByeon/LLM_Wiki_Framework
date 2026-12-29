@@ -59,3 +59,8 @@
 ## PersonalVault와 중앙 원본 추가 연결
 
 [별도 개인 볼트와 중앙 RawStore](../system/personal-rawstore.md)를 참고한다. 실제 초기화와 경로 등록은 운영자가 확인할 때만 한다. 신규 기기에서 미연결 상태를 자동 초기화하지 않는다.
+
+
+## PersonalVault 전용 백업 선택
+
+운영자에게 [Google Drive 개인 백업](../system/personal-backup.md) 사용 여부를 묻는다. 사용하지 않으면 기존 로컬 운영 그대로. 새 기기에서는 개인 ID·복원 암호를 운영자가 확인 후 새 경로에 restore-remote, personal-setup과 검증을 이어간다. 신규 계정·암호·원격 repo·예약은 자동 생성 또는 승인하지 않는다.

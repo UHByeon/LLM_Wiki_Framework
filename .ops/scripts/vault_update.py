@@ -40,6 +40,7 @@ MANAGED = frozenset({
     "system/tools/dashboard/dashboard.css", "system/tools/dashboard/dashboard.js",
     "system/tools/dashboard/index.html",
     "system/personal-rawstore.md", "system/releases/1.3.0-rc.1.md",
+    "system/personal-backup.md", "system/releases/1.3.1-rc.1.md", "system/tools/wiki_backup.py", "tests/test_personal_backup.py",
     "system/tools/wiki_local.py", "system/tools/wiki_pdf.py", "system/tools/wiki_rawstore.py",
     "system/tools/wiki_personal.py", "system/tools/wiki_managed_raw.py", "tests/test_personal_rawstore.py",
     "tests/test_operations.py", "tests/test_profile.py", "tests/test_review.py",

@@ -13,3 +13,6 @@
 | 운영 버전 | [1.3.0-rc.1](releases/1.3.0-rc.1.md), [1.2.0-rc.2](releases/1.2.0-rc.2.md), [구조 1.0.0](releases/1.0.0.md) |
 
 - [PersonalVault 및 RawStore 운영](personal-rawstore.md): 개인 컨텍스트, 원본 보관과 PDF 전체 추출, 로컬 승인.
+
+
+- [개인 백업 및 복원](personal-backup.md), [wiki_backup.py](tools/wiki_backup.py), [1.3.1-rc.1](releases/1.3.1-rc.1.md)

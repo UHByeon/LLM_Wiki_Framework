@@ -18,3 +18,8 @@ LLM Wiki Framework는 사용 승인을 받은 원본을 서로 연결된 Markdow
 ## PersonalVault와 원본 중앙 보관
 
 [PersonalVault·RawStore 설치/운영](docs/PERSONAL_RAWSTORE.md)을 참고하여 기존 두 경로 설정 후 별도 개인 볼트를 등록한다. 원본과 개인 관측은 자동 GitHub 게시하지 않는다.
+
+
+## PersonalVault 전용 백업 (선택)
+
+[개인 백업 및 복원](docs/PERSONAL_BACKUP.md)으로 PersonalVault만 Google Drive 암호화 백업을 선택할 수 있다. RawStore 전체 및 일반·프로젝트 지식은 클라우드 백업 대상이 아니다. 선택 원본, 무결성 검증, 새 기기 복원, 예약은 운영자 승인 후 사용한다.

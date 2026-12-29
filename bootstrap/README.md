@@ -20,3 +20,8 @@ python3 .ops/scripts/vault_structure.py setup
 - 경로 변경은 `python3 .ops/scripts/vault_structure.py setup --reconfigure`를 쓴다. 외장 SSD가 분리되면 기존 위치를 자동 생성하지 않는다. Markdown 작업만 이어가고 원본 대조는 다시 연결한 뒤 수행한다.
 - 대화식 터미널이 없는 에이전트는 먼저 `paths`로 상태를 확인한다. 미설정이면 두 경로를 사용자에게 물어 `setup --rawstore "RAW_PATH" --vault "VAULT_PATH"`로 전달한다. 신규 폴더 생성도 확인한 경우에만 `--create-missing`을 추가한다. 초기화 결과는 0 성공, 1 오류, 2 설정 대기·원본 미연결·취소로 구분한다.
 - 기존 `create PATH`는 새 폴더에 템플릿만 복사하며 `check PATH`는 구조만 검사한다. 두 명령은 경로 설정을 바꾸지 않는다. 이 설정은 원본 이동·자동 수집·Git 게시를 실행하지 않는다.
+
+
+## 개인 볼트 클라우드 백업/복원 (선택)
+
+기존 경로 입력 계약을 유지한다. 신규/다른 PC에서 [PersonalVault 백업](../docs/PERSONAL_BACKUP.md)을 안내하고 사용 여부를 확인한다. 이전 개인 ID와 복원 암호를 알고 있으면 새 개인 볼트를 만들기 전 격리된 경로에 restore-remote로 복원한 뒤 personal-setup 연결을 수행한다.

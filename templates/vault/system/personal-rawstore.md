@@ -74,3 +74,8 @@ python3 system/tools/wiki_personal.py revoke --project example-project --key goa
 [기존 인계 계약](aapf-wiki-handoff.md)의 프로젝트 기록, 지식 카드, Contributor Git 검사와 기존 스킬 역할은 그대로 둔다. 신규 개인 관측 경로만 로컬 제안으로 분기한다. 기존 AAPF 3.3.0의 checker SHA는 변경하지 않는다. AAPF project/knowledge outbox는 기존 배치 방식으로 동작하며 프로젝트 MAIN이 정본 소유권을 구분해 후속 Wiki 정리를 요청한다. 신규 원본 첨부는 RawStore를 통해 운영자가 직접 관리한다. 신규 RawStore marker는 배치 PR 전에 기준 커밋에서 별도로 초기화/승인한다.
 
 AAPF 시작/작업 종료 때 실제 개인 컨텍스트의 필요성이 확인되면 단일 `context` 호출을 사용하고, 작업에서 새로 관찰한 개인 사실은 `propose`로만 요청한다. 개인 데이터를 AAPF의 INTENT/STATE/HANDOFF/PR/log에 복제하지 않는다. AAPF 저장소 자체와 실제 프로젝트별 설치 에이전트는 별도 승인 후 연동 설정할 사항이다.
+
+
+## 개인 볼트 선택 백업
+
+[PersonalVault 전용 Google Drive 백업](personal-backup.md) 참조. 개인 추출본과 승인 DB는 암호화하고 완료된 소유 원본만 SHA별 선택한다. 전체 RawStore/카탈로그나 KnowledgeVault는 업로드하지 않는다.
