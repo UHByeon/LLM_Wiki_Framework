@@ -1,0 +1,57 @@
+name: Host compatibility and integration
+on:
+  push:
+    branches: [ci/host-retest-20261229]
+permissions:
+  contents: read
+jobs:
+  apple:
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: UHByeon/AAPF
+          ref: d2f7385e9d2ff73258675631f37a9cdd584030d6
+          persist-credentials: false
+      - name: Host-specific tests
+        run: |
+          test -x /usr/bin/sandbox-exec
+          python3 -B -m unittest discover -s tests -p test_central_host.py -v
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: trial
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: UHByeon/AAPF
+          ref: d2f7385e9d2ff73258675631f37a9cdd584030d6
+          path: aapf
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b2bc83f1d78491e7a7b326d247166d40075fa810
+          path: framework
+          persist-credentials: false
+      - name: Verify pinned sources
+        run: |
+          test "$(git -C aapf rev-parse HEAD^{tree})" = "9f13569cdaeb3ff4f071536efb0e9042699bb214"
+          test "$(git -C framework rev-parse HEAD^{tree})" = "43d4671fa97e6cfd87006399a19d7c7d1fb161fa"
+          python3 --version
+      - name: Native QA, regression, Wiki publication, search and revocation
+        run: python3 -B trial/.ci/calendar/native.py aapf framework "$RUNNER_TEMP/calendar" --native-qa
+      - name: Install, resume, and RAW checker
+        if: always()
+        run: |
+          python3 -B aapf/tests/smoke.py
+          python3 -B aapf/tests/wiki_test.py framework/templates/vault/system/tools/check-raw-intake.py
+      - name: AAPF regression tests
+        if: always()
+        run: cd aapf && python3 -B -m unittest discover -s tests
