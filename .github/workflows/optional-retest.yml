@@ -1,4 +1,4 @@
-name: Supplemental platform checks
+name: macOS 15 host validation
 on:
   push:
     branches: [ci/optional-retest-20261229]
@@ -6,53 +6,16 @@ permissions:
   contents: read
 jobs:
   apple:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: UHByeon/AAPF
-          ref: b628a467cf41020d54262eb7ae214dc187e9efc8
+          ref: d2f7385e9d2ff73258675631f37a9cdd584030d6
           persist-credentials: false
       - name: Host-specific tests
         run: |
+          python3 -c "import ssl,sys; print(sys.version,ssl.OPENSSL_VERSION)"
           test -x /usr/bin/sandbox-exec
           python3 -B -m unittest discover -s tests -p test_central_host.py -v
-  pdf:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: b2bc83f1d78491e7a7b326d247166d40075fa810
-          persist-credentials: false
-      - name: PDF extraction on a synthetic document
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends poppler-utils
-          which pdfinfo pdftotext
-          python3 -B -m unittest discover -s templates/vault/tests -p test_personal_rawstore.py -k test_pdf_all_pages_and_scan_review -v
-  retrieval:
-    runs-on: ubuntu-latest
-    timeout-minutes: 14
-    env:
-      HF_HUB_DISABLE_TELEMETRY: "1"
-      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
-      HF_HUB_DISABLE_XET: "1"
-      OMP_NUM_THREADS: "2"
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: b2bc83f1d78491e7a7b326d247166d40075fa810
-          persist-credentials: false
-      - name: Install repository search requirements in the temporary runner
-        run: |
-          /usr/bin/python3 -m venv "$RUNNER_TEMP/search"
-          py="$RUNNER_TEMP/search/bin/python"
-          "$py" -m pip install --disable-pip-version-check --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3'
-          "$py" -m pip install --disable-pip-version-check --only-binary=:all: 'sqlite-vec>=0.1.6,<0.2' 'sentence-transformers>=3.4,<6'
-      - name: Load pinned local BGE-M3 and run the opt-in hybrid search case
-        run: |
-          py="$RUNNER_TEMP/search/bin/python"
-          "$py" -B templates/vault/system/tools/search_setup.py --probe --download
-          LLM_WIKI_TEST_REAL_MODELS=1 HF_HUB_OFFLINE=1 "$py" -B -m unittest discover -s templates/vault/tests -p test_search.py -k test_real_bge_m3_and_sqlite_vec -v
