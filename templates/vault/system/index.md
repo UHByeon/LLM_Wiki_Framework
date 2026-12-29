@@ -8,6 +8,7 @@
 | QA와 복구 | [주간 검토](weekly-review.md), [지식 범위](coverage.md), [배포와 복구](wiki-release.md), [로그 규칙](logging.md) |
 | 로컬 환경 확인 | [doctor.py](tools/doctor.py), [search_setup.py](tools/search_setup.py), [wiki_profile.py](tools/wiki_profile.py) |
 | 원본 접수, 후보·권한 | [wiki_intake.py](tools/wiki_intake.py), [wiki_sources.py](tools/wiki_sources.py), [wiki_candidate.py](tools/wiki_candidate.py), [wiki_store.py](tools/wiki_store.py) |
+| AAPF 배치 구분과 원본 검증 | [wiki_aapf.py](tools/wiki_aapf.py), [wiki_managed_raw.py](tools/wiki_managed_raw.py), [분류 검사](../tests/test_aapf_intake.py) |
 | 질의, 뷰와 평가 | [wiki_search.py](tools/wiki_search.py), [wiki_operations.py](tools/wiki_operations.py), [wiki_review.py](tools/wiki_review.py), [wiki_benchmark.py](tools/wiki_benchmark.py) |
 | 대시보드 | [서버](tools/wiki_dashboard.py), [화면 구성](tools/dashboard/index.html) |
 | 운영 버전 | [1.3.0-rc.1](releases/1.3.0-rc.1.md), [1.2.0-rc.2](releases/1.2.0-rc.2.md), [구조 1.0.0](releases/1.0.0.md) |

@@ -10,6 +10,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+REQUIRED_DOCS = ("INTENT.md", "SPEC.md", "PLAN.md", "STATE.md", "TASKS.md", "REVIEW.md")
+ROUTERS = ("AGENTS.md", "templates/vault/AGENTS.md")
 TREE_ENTRY = re.compile(r"^([ │]*)(?:├──|└──)\s+(.+?)(?:\s+·\s+.*)?$")
 
 
@@ -114,22 +116,23 @@ def run(period: str) -> dict:
         "origin_main": baseline,
         "dirty": bool(git("status", "--porcelain", "--untracked-files=all")),
         "state": manifest["initialization_status"],
-        "references_ok": not mismatches,
+        "references_ok": bool(manifest["files"]) and not mismatches,
         "reference_mismatches": mismatches,
         "instruction_metrics": {
             name: instruction_metrics(ROOT / name)
-            for name in ("AGENTS.md", "templates/vault/AGENTS.md")
+            for name in ROUTERS
             if (ROOT / name).is_file()
         },
         "missing_instruction_paths": {
             name: missing_tree_entries(ROOT / name)
-            for name in ("AGENTS.md", "templates/vault/AGENTS.md")
+            for name in ROUTERS
             if (ROOT / name).is_file()
         },
         "checked_documents": [
-            name for name in ("INTENT.md", "SPEC.md", "PLAN.md", "STATE.md", "TASKS.md", "REVIEW.md")
+            name for name in REQUIRED_DOCS
             if (ROOT / name).is_file()
         ],
+        "missing_documents": [name for name in (*REQUIRED_DOCS, *ROUTERS) if not (ROOT / name).is_file()],
     }
     if period == "monthly":
         result["framework_pin_present"] = (ROOT / "system/framework.json").is_file()
@@ -142,7 +145,11 @@ def main() -> int:
     parser.add_argument("period", choices=["daily", "weekly", "monthly"])
     args = parser.parse_args()
     try:
-        print(json.dumps(run(args.period), ensure_ascii=False))
+        result = run(args.period)
+        print(json.dumps(result, ensure_ascii=False))
+        if (not result["references_ok"] or result["missing_documents"]
+                or any(result["missing_instruction_paths"].values())):
+            return 1
     except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
         print(f"점검 증거 수집 실패 ({type(error).__name__})", file=sys.stderr)
         return 1

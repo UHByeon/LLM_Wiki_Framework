@@ -211,8 +211,8 @@ class Intake:
             state = db.execute("SELECT * FROM source WHERE name=? AND scope=?", (name, scope)).fetchone()
             if state is None or not state["enabled"]:
                 raise ValueError("운영자가 출처 범위를 먼저 활성화해야 합니다.")
-            known = {row[0]: row[1] for row in db.execute(
-                "SELECT item,hash FROM queue WHERE source=? AND scope=? ORDER BY id", (name, scope))}
+            known = {row["item"]: (row["hash"], row["attributes"]) for row in db.execute(
+                "SELECT item,hash,attributes FROM queue WHERE source=? AND scope=? ORDER BY id", (name, scope))}
         items = []
         suffixes = {".pdf"} if name == "pdf" else {".md", ".txt"}
         for path in sorted(folder.rglob("*")):
@@ -221,9 +221,12 @@ class Intake:
             relative = path.relative_to(self.root).as_posix()
             from wiki_managed_raw import metadata as managed_metadata
             current = fingerprint(raw_file(self.root, relative))
-            if managed_metadata(self.root,relative,current,allow_incomplete=True) is None:
+            managed = managed_metadata(self.root, relative, current, allow_incomplete=True)
+            if managed is None:
                 continue
-            if known.get(relative) != current:
+            previous_hash, previous_metadata = known.get(relative, (None, "{}"))
+            if (previous_hash != current or
+                    (managed and not managed.items() <= json.loads(previous_metadata).items())):
                 items.append(dict(id=relative, revision=current, path=relative))
             if len(items) == state["item_limit"]:
                 break
@@ -282,7 +285,7 @@ class Intake:
         from wiki_managed_raw import metadata as managed_metadata
         managed=managed_metadata(self.root,row["path"],row["hash"])
         if managed and any(attributes.get(k)!=v for k,v in managed.items()):
-            raise ValueError("RawStore 매니페스트가 변경됐습니다. 다시 접수하세요.")
+            raise ValueError("원본 배치의 매니페스트가 변경됐습니다. 다시 접수하세요.")
         check_scope(row["source"], row["scope"], row["path"], row["item"], row["version"],
                     row["hash"], attributes)
         attributes.pop("_validated_export", None)
@@ -322,6 +325,14 @@ class Intake:
                   or PurePosixPath(row["path"]).is_relative_to(RAW[1])) else "llm_wiki_knowledge")
         name = hashlib.sha256((row["source"] + "\0" + row["item"]).encode()).hexdigest()[:16]
         target = f"{preset}/wiki/{name}.md"
+        if managed.get("aapf_kind"):
+            from wiki_aapf import proposal_target
+            target = proposal_target(managed)
+            metadata["recommendation"] = (
+                "검증된 AAPF 프로젝트 기록입니다. 프로젝트의 결정과 근거를 검토하세요."
+                if managed["aapf_kind"] == "project"
+                else "검증된 AAPF 지식 카드입니다. 공통 교훈과 적용 범위를 검토하세요."
+            )
         draft = content[:24000]
         if not draft.strip():
             raise ValueError("추출한 텍스트가 없습니다.")

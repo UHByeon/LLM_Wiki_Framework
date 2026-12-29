@@ -1,4 +1,8 @@
 import json
+import io
+from contextlib import redirect_stdout
+from unittest.mock import patch
+import hashlib
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -10,6 +14,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 from qa_journal import CHECKS, REF, GitJournal, JournalError, LocalJournal, git, git_text
 from qa_review import instruction_metrics, missing_tree_entries
+import qa_review
 from scheduled_review import LEASE, SEOUL, archive, assert_source, due, execute, new_record, reconcile, scope_key, slot_key
 
 
@@ -24,6 +29,44 @@ def successful(root, commit, checkpoints, heartbeat):
 
 
 class ScheduledReviewTests(unittest.TestCase):
+    def test_reference_integrity_controls_exit_status_and_keeps_evidence(self):
+        from uuid import uuid4
+        from tempfile import gettempdir
+        import shutil
+        root = Path(gettempdir()) / ("wiki-check-" + uuid4().hex)
+        root.mkdir()
+        self.addCleanup(shutil.rmtree, root)
+        folder = root / ".ops/aapf"
+        folder.mkdir(parents=True)
+        expected = b"approved fixture"
+        for name in (*qa_review.REQUIRED_DOCS, *qa_review.ROUTERS):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"# Fixture\n")
+        note = folder / "reference.md"
+        (folder / "manifest.json").write_text(json.dumps({
+            "initialization_status": "INITIALIZING",
+            "files": {"reference.md": {"sha256": hashlib.sha256(expected).hexdigest()}},
+        }), encoding="utf8")
+        with patch.object(qa_review, "ROOT", root), patch.object(qa_review, "git", return_value=""):
+            for period in ("daily", "weekly", "monthly"):
+                for data, code in ((expected, 0), (b"changed", 1), (expected, 0)):
+                    note.write_bytes(data)
+                    stream = io.StringIO()
+                    with patch.object(sys, "argv", ["qa_review.py", period]), redirect_stdout(stream):
+                        self.assertEqual(qa_review.main(), code)
+                    evidence = json.loads(stream.getvalue())
+                    self.assertEqual(evidence["references_ok"], code == 0)
+                    self.assertEqual(evidence["reference_mismatches"], ["reference.md"] if code else [])
+            for name in ("AGENTS.md", "PLAN.md"):
+                path = root / name
+                path.unlink()
+                stream = io.StringIO()
+                with patch.object(sys, "argv", ["qa_review.py", "weekly"]), redirect_stdout(stream):
+                    self.assertEqual(qa_review.main(), 1)
+                self.assertEqual(json.loads(stream.getvalue())["missing_documents"], [name])
+                path.write_bytes(b"# Fixture\n")
+
     def test_schedule_in_seoul(self):
         self.assertEqual(due("weekly", MONDAY.astimezone(timezone.utc)), MONDAY)
         self.assertEqual(due("weekly", MONDAY - timedelta(seconds=1)), MONDAY - timedelta(days=7))

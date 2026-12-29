@@ -24,7 +24,18 @@ class Extensions(unittest.TestCase):
     def setUp(self):
         tmp=TemporaryDirectory(); self.addCleanup(tmp.cleanup)
         self.base=Path(tmp.name).resolve()
-        self.vault=self.base/"vault"; shutil.copytree(ROOT,self.vault)
+        self.vault = self.base / "vault"
+        # Create only test inputs. Never duplicate an operator's live Vault, Git history or approval database.
+        vault = self.vault
+        for domain in ("llm_wiki_knowledge", "llm_wiki_project"):
+            for area in ("raw", "wiki", "project"):
+                (vault / domain / area).mkdir(parents=True)
+        (vault / "system").mkdir()
+        (vault / "system/vault-structure-version.txt").write_bytes(b"1.0.0\n")
+        (vault / ".gitignore").write_bytes(b".wiki-runtime/\n")
+        (vault / "system/projects.json").write_bytes(b'{"projects":{"example-project":"Contributor"}}\n')
+        (vault / "AGENTS.md").write_bytes(b"# Synthetic test guide\n")
+        (vault / "README.md").write_bytes(b"# Synthetic test notes\n")
         self.raw=self.base/"raw"; self.raw.mkdir(mode=0o700); raw_init(self.raw)
         self.private=self.base/"personal"; self.private.mkdir(mode=0o700); personal_init(self.private)
         self.store=RawStore(self.raw)

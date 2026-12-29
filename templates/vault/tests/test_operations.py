@@ -2,7 +2,6 @@ import http.client
 import json
 from pathlib import Path
 import sqlite3
-import shutil
 import sys
 from tempfile import TemporaryDirectory
 import threading
@@ -22,7 +21,17 @@ class OperationsTests(unittest.TestCase):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name) / "vault"
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns("__pycache__", ".wiki-runtime"))
+        # Create only test inputs. Never duplicate an operator's live Vault, Git history or approval database.
+        vault = self.root
+        for domain in ("llm_wiki_knowledge", "llm_wiki_project"):
+            for area in ("raw", "wiki", "project"):
+                (vault / domain / area).mkdir(parents=True)
+        (vault / "system").mkdir()
+        (vault / "system/vault-structure-version.txt").write_bytes(b"1.0.0\n")
+        (vault / ".gitignore").write_bytes(b".wiki-runtime/\n")
+        (vault / "system/projects.json").write_bytes(b'{"projects":{"example-project":"Contributor"}}\n')
+        (vault / "AGENTS.md").write_bytes(b"# Synthetic test guide\n")
+        (vault / "README.md").write_bytes(b"# Synthetic test notes\n")
         self.raw = RAW[0] + "/evidence.md"
         (self.root / self.raw).write_text("# 후보 시험\n\n검토 근거 #표본 [[연계]]", encoding="utf-8")
         self.store = Store(self.root)
