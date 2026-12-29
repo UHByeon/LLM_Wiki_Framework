@@ -330,7 +330,7 @@ class Store:
             attributes=json.loads(row["attributes"])
             managed=managed_metadata(self.root,relative,source_hash)
             if managed and any(attributes.get(k)!=v for k,v in managed.items()):
-                raise ValueError("RawStore 매니페스트가 변경됐습니다.")
+                raise ValueError("원본 배치의 매니페스트가 변경됐습니다.")
             check_scope(row["source"], row["scope"], relative, row["item"], row["version"],source_hash,attributes)
         except (ValueError,OSError) as error:
             raise StoreError("수집 범위 또는 검증 기록이 유효하지 않습니다.") from error
@@ -356,7 +356,7 @@ class Store:
             try:
                 metadata.update(managed_metadata(self.root,source,source_hash))
             except (ValueError,OSError) as error:
-                raise StoreError("RawStore 원본 배치 검증 실패") from error
+                raise StoreError("원본 배치 검증 실패") from error
             if intake_id is not None:
                 intake = self._intake_record(intake_id, source, source_hash)
                 metadata.update(
@@ -475,9 +475,9 @@ class Store:
             from wiki_managed_raw import metadata as managed_metadata
             managed=managed_metadata(self.root,row["source"],source_hash)
             saved=json.loads(row["metadata"])
-            if managed and any(saved.get(k)!=v for k,v in managed.items()): raise ValueError("RawStore 매니페스트 변경")
+            if managed and any(saved.get(k)!=v for k,v in managed.items()): raise ValueError("원본 배치 매니페스트 변경")
         except (ValueError,OSError):
-            return self._status(db,row,"stale","RawStore 매니페스트 또는 추출본 변경")
+            return self._status(db,row,"stale","원본 배치의 매니페스트 또는 자료 변경")
         if row["intake_id"] is not None:
             try:
                 self._intake_record(row["intake_id"], row["source"], source_hash)
@@ -593,9 +593,9 @@ class Store:
                     from wiki_managed_raw import metadata as managed_metadata
                     managed=managed_metadata(self.root,row["source"],row["source_hash"])
                     saved=json.loads(row["metadata"])
-                    if managed and any(saved.get(k)!=v for k,v in managed.items()): raise ValueError("RawStore 매니페스트 변경")
+                    if managed and any(saved.get(k)!=v for k,v in managed.items()): raise ValueError("원본 배치 매니페스트 변경")
                 except (ValueError,OSError) as error:
-                    raise ConflictError("게시 직전 RawStore 배치 검증 실패") from error
+                    raise ConflictError("게시 직전 원본 배치 검증 실패") from error
                 if row["intake_id"] is not None:
                     try:
                         self._intake_record(row["intake_id"], row["source"], row["source_hash"])

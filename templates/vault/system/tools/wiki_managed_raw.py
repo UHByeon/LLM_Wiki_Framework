@@ -1,4 +1,4 @@
-"""Validate completed RawStore batch receipts independently of external disk availability."""
+"""Validate AAPF and completed RawStore batch receipts from the Vault."""
 from pathlib import PurePosixPath
 import hashlib
 import json
@@ -17,7 +17,9 @@ def batch_path(relative):
     return None
 def metadata(root,relative,expected_hash=None,*,allow_incomplete=False):
     batch=batch_path(relative)
-    if not batch: return {}
+    if not batch:
+        from wiki_aapf import metadata as aapf_metadata
+        return aapf_metadata(root,relative,expected_hash,allow_incomplete=allow_incomplete)
     parts,sha,project=batch
     path=PurePosixPath(relative); folder=subdir(root,*parts)
     if not PART.fullmatch(path.name): raise ValueError("RawStore 파트 이름 오류")

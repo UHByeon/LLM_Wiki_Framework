@@ -36,7 +36,7 @@ MANAGED = frozenset({
     "system/tools/wiki_benchmark.py", "system/tools/wiki_candidate.py", "system/tools/wiki_dashboard.py",
     "system/tools/wiki_intake.py", "system/tools/wiki_operations.py", "system/tools/wiki_profile.py",
     "system/tools/wiki_review.py", "system/tools/wiki_search.py", "system/tools/wiki_sources.py",
-    "system/tools/wiki_store.py",
+    "system/tools/wiki_store.py", "system/tools/wiki_aapf.py", "tests/test_aapf_intake.py",
     "system/tools/dashboard/dashboard.css", "system/tools/dashboard/dashboard.js",
     "system/tools/dashboard/index.html",
     "system/personal-rawstore.md", "system/releases/1.3.0-rc.1.md",
