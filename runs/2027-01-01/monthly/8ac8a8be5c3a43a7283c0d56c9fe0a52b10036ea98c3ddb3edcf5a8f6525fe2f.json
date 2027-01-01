@@ -1,12 +1,16 @@
 {
   "attempt": 1,
-  "checked_scope": [],
-  "checks": {},
+  "checked_scope": [
+    "framework_tests"
+  ],
+  "checks": {
+    "framework_tests": "reused"
+  },
   "completed_at": null,
   "error": null,
   "execution_environment": "github-actions",
-  "expires_at": "2027-01-01T08:49:01.376593+00:00",
-  "heartbeat_at": "2027-01-01T08:29:01.376593+00:00",
+  "expires_at": "2027-01-01T08:49:03.361674+00:00",
+  "heartbeat_at": "2027-01-01T08:29:03.361674+00:00",
   "instruction_metrics": {},
   "next_action": "리스가 만료되거나 실행이 완료될 때까지 기다린다.",
   "project_id": "llm-wiki-framework",
@@ -21,7 +25,6 @@
   "task_id": "framework-static-v1",
   "unchecked_scope": [
     "device_search",
-    "framework_tests",
     "instructions",
     "live_connectors",
     "native_automation",
