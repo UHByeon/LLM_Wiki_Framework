@@ -2,17 +2,19 @@
   "attempt": 1,
   "checked_scope": [
     "framework_tests",
-    "instructions"
+    "instructions",
+    "references"
   ],
   "checks": {
     "framework_tests": "reused",
-    "instructions": "reused"
+    "instructions": "reused",
+    "references": "reused"
   },
   "completed_at": null,
   "error": null,
   "execution_environment": "github-actions",
-  "expires_at": "2027-01-01T08:49:04.942962+00:00",
-  "heartbeat_at": "2027-01-01T08:29:04.942962+00:00",
+  "expires_at": "2027-01-01T08:49:06.436070+00:00",
+  "heartbeat_at": "2027-01-01T08:29:06.436070+00:00",
   "instruction_metrics": {
     "framework": {
       "blank": 8,
@@ -61,7 +63,6 @@
     "live_connectors",
     "native_automation",
     "private_vault",
-    "references",
     "semantic_review",
     "starter_tests"
   ]
