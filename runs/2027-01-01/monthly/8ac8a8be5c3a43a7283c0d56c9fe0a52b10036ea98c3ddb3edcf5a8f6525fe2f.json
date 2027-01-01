@@ -1,17 +1,50 @@
 {
   "attempt": 1,
   "checked_scope": [
-    "framework_tests"
+    "framework_tests",
+    "instructions"
   ],
   "checks": {
-    "framework_tests": "reused"
+    "framework_tests": "reused",
+    "instructions": "reused"
   },
   "completed_at": null,
   "error": null,
   "execution_environment": "github-actions",
-  "expires_at": "2027-01-01T08:49:03.361674+00:00",
-  "heartbeat_at": "2027-01-01T08:29:03.361674+00:00",
-  "instruction_metrics": {},
+  "expires_at": "2027-01-01T08:49:04.942962+00:00",
+  "heartbeat_at": "2027-01-01T08:29:04.942962+00:00",
+  "instruction_metrics": {
+    "framework": {
+      "blank": 8,
+      "bytes": 2743,
+      "detail": 1,
+      "duplicate": 0,
+      "examples": 2,
+      "headings": 2,
+      "instructions": 2,
+      "lines": 33,
+      "navigation_fraction": 0.783,
+      "recommendation": "현재 구조 유지 권장",
+      "references": 8,
+      "tokens": null,
+      "tree": 10
+    },
+    "vault_template": {
+      "blank": 8,
+      "bytes": 2525,
+      "detail": 1,
+      "duplicate": 0,
+      "examples": 2,
+      "headings": 2,
+      "instructions": 0,
+      "lines": 29,
+      "navigation_fraction": 0.842,
+      "recommendation": "현재 구조 유지 권장",
+      "references": 8,
+      "tokens": null,
+      "tree": 8
+    }
+  },
   "next_action": "리스가 만료되거나 실행이 완료될 때까지 기다린다.",
   "project_id": "llm-wiki-framework",
   "result_commit": null,
@@ -25,7 +58,6 @@
   "task_id": "framework-static-v1",
   "unchecked_scope": [
     "device_search",
-    "instructions",
     "live_connectors",
     "native_automation",
     "private_vault",
